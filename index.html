@@ -93,7 +93,7 @@
       <div class="flex items-center gap-2 overflow-x-auto">
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-medium">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          
+          • newborns.et
         </span>
         <span class="text-slate-400 hidden sm:inline">|</span>
         <span class="font-mono text-slate-300 truncate" id="current-url-display">https://newborns.et/#/</span>
@@ -138,7 +138,7 @@
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+        <nav class="hidden lg:flex items-center gap-1 flex-wrap" id="desktop-nav">
           <a href="#/" onclick="navigateTo('#/'); return false;" data-route="#/" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition" data-i18n="navHome">Home</a>
           <a href="#/parents" onclick="navigateTo('#/parents'); return false;" data-route="#/parents" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition" data-i18n="navParents">For Parents</a>
           <a href="#/nurses" onclick="navigateTo('#/nurses'); return false;" data-route="#/nurses" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition" data-i18n="navNurses">Nurses & Students</a>
@@ -146,6 +146,7 @@
             <i class="fa-solid fa-graduation-cap text-brand-600"></i>
             <span data-i18n="navLms">LMS Courses</span>
           </a>
+          <span id="desktop-custom-nav-items" class="contents"></span>
         </nav>
 
         <!-- Right Controls: Bilingual Toggle + Auth Button + Mobile Menu -->
@@ -185,6 +186,7 @@
       <a href="#/parents" onclick="navigateTo('#/parents'); toggleMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700" data-i18n="navParents">For Parents</a>
       <a href="#/nurses" onclick="navigateTo('#/nurses'); toggleMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700" data-i18n="navNurses">Nurses & Students</a>
       <a href="#/lms" onclick="navigateTo('#/lms'); toggleMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700" data-i18n="navLms">LMS Courses</a>
+      <div id="mobile-custom-nav-items" class="space-y-1"></div>
       <div class="pt-2 border-t border-slate-100 flex gap-2">
         <button onclick="navigateTo('#/login'); toggleMobileMenu();" class="flex-1 py-2.5 rounded-xl bg-brand-700 text-white font-semibold text-sm" data-i18n="navLogin">LMS Login / Register</button>
         <button onclick="navigateTo('#/admin'); toggleMobileMenu();" class="px-4 py-2.5 rounded-xl bg-slate-800 text-amber-300 font-semibold text-sm">Admin</button>
@@ -246,12 +248,13 @@
 
         <div>
           <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3" data-i18n="footerLinks">Platform Routes</h4>
-          <ul class="space-y-2 text-sm">
+          <ul class="space-y-2 text-sm" id="footer-routes-list">
             <li><a href="#/" onclick="navigateTo('#/'); return false;" class="hover:text-brand-400 transition" data-i18n="navHome">Home</a></li>
             <li><a href="#/parents" onclick="navigateTo('#/parents'); return false;" class="hover:text-brand-400 transition" data-i18n="navParents">For Parents & Families</a></li>
             <li><a href="#/nurses" onclick="navigateTo('#/nurses'); return false;" class="hover:text-brand-400 transition" data-i18n="navNurses">Nurses & Students</a></li>
             <li><a href="#/lms" onclick="navigateTo('#/lms'); return false;" class="hover:text-brand-400 transition" data-i18n="navLms">LMS Portal</a></li>
           </ul>
+          <div id="footer-custom-links-area" class="mt-3 pt-3 border-t border-slate-800 space-y-2 text-sm"></div>
         </div>
 
         <div>
@@ -262,6 +265,9 @@
                 <i class="fa-solid fa-lock"></i>
                 <span data-i18n="adminUrlLabel">Admin Portal (#/admin)</span>
               </a>
+            </li>
+            <li class="text-xs text-slate-500 pt-1 font-mono">
+              Domain: https://newborns.et
             </li>
           </ul>
         </div>
@@ -638,6 +644,8 @@
       LANG: "tenaye_lang_v2",
       MATERIALS: "tenaye_materials_v2",
       COURSES: "tenaye_courses_v2",
+      CUSTOM_PAGES: "tenaye_custom_pages_v2",
+      CUSTOM_LINKS: "tenaye_custom_links_v2",
       USERS: "tenaye_users_v2",
       SESSION: "tenaye_session_v2",
       ADMIN_AUTH: "tenaye_admin_auth_v2",
@@ -659,6 +667,8 @@
       route: window.location.hash || "#/",
       materials: loadJsonStorage(STORAGE_KEYS.MATERIALS, DEFAULT_MATERIALS),
       courses: loadJsonStorage(STORAGE_KEYS.COURSES, DEFAULT_LMS_COURSES),
+      customPages: loadJsonStorage(STORAGE_KEYS.CUSTOM_PAGES, []),
+      customLinks: loadJsonStorage(STORAGE_KEYS.CUSTOM_LINKS, []),
       users: loadJsonStorage(STORAGE_KEYS.USERS, []),
       currentUser: loadJsonStorage(STORAGE_KEYS.SESSION, null),
       isAdminAuthenticated: localStorage.getItem(STORAGE_KEYS.ADMIN_AUTH) === "true",
@@ -669,8 +679,10 @@
       quizAnswers: {},
       activeLmsLessonId: null,
       activeLmsQuizAnswers: {},
-      adminTab: "posts", // "posts" | "courses" | "students" | "sync"
+      adminTab: "posts", // "posts" | "pages" | "courses" | "students" | "sync"
       editingMaterialId: null,
+      editingPageId: null,
+      editingLinkId: null,
       editingCourseId: null,
       editingLessonContext: null, // { courseId, lessonId } or { courseId, lessonId: null }
       studentSearchQuery: ""
@@ -682,6 +694,14 @@
 
     function saveCourses() {
       localStorage.setItem(STORAGE_KEYS.COURSES, JSON.stringify(state.courses));
+    }
+
+    function saveCustomPages() {
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_PAGES, JSON.stringify(state.customPages));
+    }
+
+    function saveCustomLinks() {
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_LINKS, JSON.stringify(state.customLinks));
     }
 
     function saveUsers() {
@@ -827,6 +847,7 @@
       }
 
       // Highlight nav links
+      renderDynamicNavigation();
       document.querySelectorAll(".nav-link").forEach(link => {
         if (link.getAttribute("data-route") === cleanRoute) {
           link.classList.add("bg-brand-50", "text-brand-700");
@@ -858,6 +879,82 @@
             <span>${t("navLogin")}</span>
           </button>
         `;
+      }
+    }
+
+    function renderDynamicNavigation() {
+      const isAm = state.lang === "am";
+      const desktopContainer = document.getElementById("desktop-custom-nav-items");
+      const mobileContainer = document.getElementById("mobile-custom-nav-items");
+      const footerCustomArea = document.getElementById("footer-custom-links-area");
+
+      const navPages = [...state.customPages]
+        .filter(p => p.showInNav)
+        .sort((a, b) => (Number(a.navOrder) || 99) - (Number(b.navOrder) || 99));
+
+      const navLinks = [...state.customLinks]
+        .filter(l => l.showInNav)
+        .sort((a, b) => (Number(a.navOrder) || 99) - (Number(b.navOrder) || 99));
+
+      if (desktopContainer) {
+        const pageAnchors = navPages.map(p => {
+          const routeHash = `#/page/${p.slug}`;
+          const label = isAm ? (p.navLabelAm || p.titleAm) : (p.navLabelEn || p.titleEn);
+          return `<a href="${routeHash}" onclick="navigateTo('${routeHash}'); return false;" data-route="${routeHash}" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)}</a>`;
+        }).join("");
+
+        const linkAnchors = navLinks.map(l => {
+          const label = isAm ? (l.labelAm || l.labelEn) : l.labelEn;
+          const isExternal = /^https?:\/\//i.test(l.url) && !l.url.startsWith("https://newborns.et/#");
+          if (isExternal) {
+            return `<a href="${escapeAttr(l.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition inline-flex items-center gap-1.5 ${isAm ? "ethiopic-text" : ""}"><span>${escapeHtml(label)}</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-70"></i></a>`;
+          }
+          const targetHash = l.url.startsWith("#") ? l.url : (l.url.includes("#") ? "#" + l.url.split("#")[1] : l.url);
+          return `<a href="${escapeAttr(targetHash)}" onclick="navigateTo('${escapeAttr(targetHash)}'); return false;" data-route="${escapeAttr(targetHash)}" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)}</a>`;
+        }).join("");
+
+        desktopContainer.innerHTML = pageAnchors + linkAnchors;
+      }
+
+      if (mobileContainer) {
+        const mobilePages = navPages.map(p => {
+          const routeHash = `#/page/${p.slug}`;
+          const label = isAm ? (p.navLabelAm || p.titleAm) : (p.navLabelEn || p.titleEn);
+          return `<a href="${routeHash}" onclick="navigateTo('${routeHash}'); toggleMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)}</a>`;
+        }).join("");
+
+        const mobileLinks = navLinks.map(l => {
+          const label = isAm ? (l.labelAm || l.labelEn) : l.labelEn;
+          const isExternal = /^https?:\/\//i.test(l.url) && !l.url.startsWith("https://newborns.et/#");
+          if (isExternal) {
+            return `<a href="${escapeAttr(l.url)}" target="_blank" rel="noopener noreferrer" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)} <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i></a>`;
+          }
+          const targetHash = l.url.startsWith("#") ? l.url : (l.url.includes("#") ? "#" + l.url.split("#")[1] : l.url);
+          return `<a href="${escapeAttr(targetHash)}" onclick="navigateTo('${escapeAttr(targetHash)}'); toggleMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)}</a>`;
+        }).join("");
+
+        mobileContainer.innerHTML = mobilePages + mobileLinks;
+      }
+
+      if (footerCustomArea) {
+        const allFooterItems = [
+          ...state.customPages.map(p => {
+            const label = isAm ? (p.navLabelAm || p.titleAm) : (p.navLabelEn || p.titleEn);
+            return `<div><a href="#/page/${escapeAttr(p.slug)}" onclick="navigateTo('#/page/${escapeAttr(p.slug)}'); return false;" class="hover:text-brand-400 transition ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)}</a></div>`;
+          }),
+          ...state.customLinks.map(l => {
+            const label = isAm ? (l.labelAm || l.labelEn) : l.labelEn;
+            const isExternal = /^https?:\/\//i.test(l.url) && !l.url.startsWith("https://newborns.et/#");
+            if (isExternal) {
+              return `<div><a href="${escapeAttr(l.url)}" target="_blank" rel="noopener noreferrer" class="hover:text-brand-400 transition inline-flex items-center gap-1 ${isAm ? "ethiopic-text" : ""}"><span>${escapeHtml(label)}</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></div>`;
+            }
+            const targetHash = l.url.startsWith("#") ? l.url : (l.url.includes("#") ? "#" + l.url.split("#")[1] : l.url);
+            return `<div><a href="${escapeAttr(targetHash)}" onclick="navigateTo('${escapeAttr(targetHash)}'); return false;" class="hover:text-brand-400 transition ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)}</a></div>`;
+          })
+        ];
+        footerCustomArea.innerHTML = allFooterItems.length
+          ? `<p class="text-[11px] uppercase tracking-wider text-slate-500 font-bold mb-1">${isAm ? "ተጨማሪ ገጾች እና ሊንኮች" : "Pages & Quick Links"}</p>` + allFooterItems.join("")
+          : "";
       }
     }
 
@@ -974,6 +1071,12 @@
       const viewport = document.getElementById("app-viewport");
       const route = state.route.split("?")[0];
 
+      if (route.startsWith("#/page/")) {
+        const slug = decodeURIComponent(route.slice("#/page/".length)).trim();
+        viewport.innerHTML = renderCustomPageView(slug);
+        return;
+      }
+
       switch (route) {
         case "#/parents":
           viewport.innerHTML = renderParentsPage();
@@ -995,6 +1098,143 @@
           viewport.innerHTML = renderHomePage();
           break;
       }
+    }
+
+    /* ---------------- CUSTOM ADMIN-CREATED PAGE (#/page/<slug>) ---------------- */
+    function renderCustomPageView(slug) {
+      const isAm = state.lang === "am";
+      const page = state.customPages.find(p => p.slug === slug);
+
+      if (!page) {
+        return `
+          <div class="max-w-3xl mx-auto px-4 py-16 text-center space-y-4 animate-fade-slide">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center text-2xl">
+              <i class="fa-regular fa-file-circle-question"></i>
+            </div>
+            <h1 class="text-2xl font-extrabold text-slate-900">${isAm ? "ገጹ አልተገኘም" : "Page Not Found"}</h1>
+            <p class="text-sm text-slate-600">
+              ${isAm ? "የጠየቁት ገጽ ገና አልተፈጠረም ወይም ተሰርዟል።" : `No custom page exists at https://newborns.et/#/page/${escapeHtml(slug)} yet.`}
+            </p>
+            <div class="pt-2 flex justify-center gap-3">
+              <button onclick="navigateTo('#/')" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white text-xs font-bold shadow">
+                ${isAm ? "ወደ መነሻ ገጽ ይመለሱ" : "Back to Home"}
+              </button>
+              ${state.isAdminAuthenticated ? `
+                <button onclick="state.adminTab = 'pages'; navigateTo('#/admin');" class="px-5 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold shadow">
+                  Create This Page in Admin
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }
+
+      const badge = isAm ? (page.audienceBadgeAm || page.audienceBadgeEn || "መረጃ") : (page.audienceBadgeEn || "Resource Page");
+      const title = isAm ? (page.titleAm || page.titleEn) : page.titleEn;
+      const subtitle = isAm ? (page.subtitleAm || page.subtitleEn) : page.subtitleEn;
+      const bodyHtml = isAm ? (page.bodyAm || page.bodyEn) : page.bodyEn;
+
+      let videoSection = "";
+      if (page.videoUrl && page.videoUrl.trim() !== "") {
+        const embedUrl = formatVideoEmbedUrl(page.videoUrl.trim());
+        if (embedUrl.startsWith("blob:") || embedUrl.endsWith(".mp4") || embedUrl.endsWith(".webm")) {
+          videoSection = `
+            <div class="rounded-3xl overflow-hidden bg-black aspect-video shadow-lg border border-slate-200">
+              <video src="${embedUrl}" controls class="w-full h-full"></video>
+            </div>
+          `;
+        } else {
+          videoSection = `
+            <div class="rounded-3xl overflow-hidden bg-slate-900 aspect-video shadow-lg border border-slate-200">
+              <iframe src="${embedUrl}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          `;
+        }
+      }
+
+      const resources = Array.isArray(page.externalLinks) ? page.externalLinks : [];
+
+      return `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 animate-fade-slide">
+          <!-- Page Hero Banner -->
+          <div class="bg-gradient-to-br from-brand-800 via-brand-700 to-teal-800 rounded-3xl p-8 sm:p-10 text-white shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider ${isAm ? "ethiopic-text" : ""}">
+                ${escapeHtml(badge)}
+              </span>
+              <div class="flex items-center gap-2">
+                <button onclick="readCustomPageAloud('${page.id}')" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-volume-high"></i>
+                  <span>${t("listenAudio")}</span>
+                </button>
+                ${state.isAdminAuthenticated ? `
+                  <button onclick="startEditCustomPage('${page.id}'); navigateTo('#/admin');" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold">
+                    <i class="fa-solid fa-pen mr-1"></i> Edit Page
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight ${isAm ? "ethiopic-text" : ""}">${escapeHtml(title)}</h1>
+            ${subtitle ? `<p class="text-brand-100 mt-2.5 max-w-3xl text-sm sm:text-base leading-relaxed ${isAm ? "ethiopic-text" : ""}">${escapeHtml(subtitle)}</p>` : ""}
+          </div>
+
+          ${videoSection}
+
+          <!-- Main Page Body -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm">
+            <div class="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4 ${isAm ? "ethiopic-text text-base" : ""}">
+              ${bodyHtml}
+            </div>
+          </div>
+
+          <!-- Optional Attached Resource Links -->
+          ${resources.length > 0 ? `
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+              <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2 ${isAm ? "ethiopic-text" : ""}">
+                <i class="fa-solid fa-link text-brand-700"></i>
+                <span>${isAm ? "ተያያዥ ሊንኮች እና መርጃዎች" : "Helpful Links & Resources"}</span>
+              </h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${resources.map(r => {
+                  const rLabel = isAm ? (r.labelAm || r.labelEn) : r.labelEn;
+                  const isExt = /^https?:\/\//i.test(r.url) && !r.url.startsWith("https://newborns.et/#");
+                  return `
+                    <a href="${escapeAttr(r.url)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : `onclick="navigateTo('${escapeAttr(r.url)}'); return false;"`}
+                      class="p-4 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50 hover:bg-brand-50/40 transition flex items-center justify-between gap-3">
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm text-slate-900 truncate ${isAm ? "ethiopic-text" : ""}">${escapeHtml(rLabel)}</p>
+                        <p class="text-xs text-slate-500 font-mono truncate mt-0.5">${escapeHtml(r.url)}</p>
+                      </div>
+                      <i class="fa-solid ${isExt ? "fa-arrow-up-right-from-square" : "fa-arrow-right"} text-brand-700 shrink-0"></i>
+                    </a>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function readCustomPageAloud(pageId) {
+      const page = state.customPages.find(p => p.id === pageId);
+      if (!page || !("speechSynthesis" in window)) {
+        showToast("Speech synthesis not supported in this browser.", "info");
+        return;
+      }
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        showToast("Audio stopped.", "info");
+        return;
+      }
+      const isAm = state.lang === "am";
+      const raw = isAm ? `${page.titleAm}. ${page.subtitleAm || ""} ${page.bodyAm}` : `${page.titleEn}. ${page.subtitleEn || ""} ${page.bodyEn}`;
+      const plain = raw.replace(/<[^>]*>?/gm, " ");
+      const utter = new SpeechSynthesisUtterance(plain);
+      utter.lang = isAm ? "am-ET" : "en-US";
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+      showToast(isAm ? "ንባብ ተጀምሯል..." : "Reading page aloud...", "success");
     }
 
     /* ---------------- HOME PAGE (#/) ---------------- */
@@ -1867,10 +2107,10 @@
           </div>
         `;
       }
-
-      // 2. Authenticated Admin Studio with Tabs: Posts & Videos | LMS Courses & Lessons | Students & Grades | GitHub Sync
+      // 2. Authenticated Admin Studio with Tabs: Posts & Videos | Pages & Links | LMS Courses & Lessons | Students & Grades | GitHub Sync
       const tabs = [
         { id: "posts", label: "Posts & Videos", icon: "fa-file-lines", count: state.materials.length },
+        { id: "pages", label: "Pages & Links", icon: "fa-sitemap", count: state.customPages.length + state.customLinks.length },
         { id: "courses", label: "LMS Courses & Lessons", icon: "fa-graduation-cap", count: state.courses.reduce((a, c) => a + c.lessons.length, 0) },
         { id: "students", label: "Students & Grades", icon: "fa-users-gear", count: state.users.length },
         { id: "sync", label: "GitHub & Backup", icon: "fa-brands fa-github", count: null }
@@ -1916,6 +2156,7 @@
 
           <!-- Active Admin Tab Body -->
           ${state.adminTab === "posts" ? renderAdminPostsTab() : ""}
+          ${state.adminTab === "pages" ? renderAdminPagesAndLinksTab() : ""}
           ${state.adminTab === "courses" ? renderAdminCoursesTab() : ""}
           ${state.adminTab === "students" ? renderAdminStudentsTab() : ""}
           ${state.adminTab === "sync" ? renderAdminSyncTab() : ""}
@@ -1925,6 +2166,464 @@
 
     function setAdminTab(tabId) {
       state.adminTab = tabId;
+      renderApp();
+    }
+
+    /* ---------- ADMIN TAB: CUSTOM PAGES & NAVIGATION LINKS BUILDER ---------- */
+    function renderAdminPagesAndLinksTab() {
+      const editingPage = state.editingPageId
+        ? state.customPages.find(p => p.id === state.editingPageId)
+        : null;
+
+      const editingLink = state.editingLinkId
+        ? state.customLinks.find(l => l.id === state.editingLinkId)
+        : null;
+
+      const plainPageBodyEn = editingPage ? htmlToPlainText(editingPage.bodyEn) : "";
+      const plainPageBodyAm = editingPage ? htmlToPlainText(editingPage.bodyAm) : "";
+      const existingExtLinksText = editingPage && Array.isArray(editingPage.externalLinks)
+        ? editingPage.externalLinks.map(r => `${r.labelEn} | ${r.labelAm || r.labelEn} | ${r.url}`).join("\n")
+        : "";
+
+      return `
+        <div class="space-y-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left 7 Cols: Create / Edit Custom Page Form -->
+            <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                  <i class="fa-solid ${editingPage ? "fa-pen-to-square text-amber-600" : "fa-file-circle-plus text-brand-700"}"></i>
+                  <span>${editingPage ? "Edit Custom Page" : "Create New Website Page"}</span>
+                </h2>
+                ${editingPage ? `
+                  <button type="button" onclick="state.editingPageId = null; renderApp();" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+                    Cancel Edit
+                  </button>
+                ` : ""}
+              </div>
+
+              <form onsubmit="handleAdminSaveCustomPage(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Page URL Slug *</label>
+                    <div class="flex items-center rounded-xl border border-slate-300 overflow-hidden bg-slate-50">
+                      <span class="px-2.5 text-[11px] font-mono text-slate-500 border-r border-slate-200">#/page/</span>
+                      <input type="text" id="page-slug" required value="${editingPage ? escapeAttr(editingPage.slug) : ""}"
+                        oninput="updateSlugPreview(this.value)"
+                        placeholder="breastfeeding-guide"
+                        class="w-full px-3 py-2.5 text-sm font-mono bg-white focus:outline-none" />
+                    </div>
+                    <p class="text-[11px] text-brand-700 font-mono mt-1 truncate" id="page-slug-preview">
+                      https://newborns.et/#/page/${editingPage ? escapeHtml(editingPage.slug) : "your-page"}
+                    </p>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Navigation Menu Order</label>
+                    <input type="number" id="page-nav-order" min="1" max="99" value="${editingPage ? (editingPage.navOrder || 10) : 10}"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                    <label class="inline-flex items-center gap-2 mt-2 cursor-pointer text-xs font-bold text-slate-700">
+                      <input type="checkbox" id="page-show-nav" ${!editingPage || editingPage.showInNav ? "checked" : ""} class="rounded text-brand-700 w-4 h-4" />
+                      <span>Show Page Link in Top Navbar</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Navbar Labels & Badges -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Navbar Link Label (EN) *</label>
+                    <input type="text" id="page-nav-en" required value="${editingPage ? escapeAttr(editingPage.navLabelEn) : ""}" placeholder="e.g., Nutrition"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Navbar Link Label (AM) *</label>
+                    <input type="text" id="page-nav-am" required value="${editingPage ? escapeAttr(editingPage.navLabelAm) : ""}" placeholder="ለምሳሌ፡ አመጋገብ"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm ethiopic-text" />
+                  </div>
+                </div>
+
+                <!-- English Page Content -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <span class="text-xs font-extrabold uppercase text-brand-700">1. English Page Content</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Page Heading (EN) *</label>
+                      <input type="text" id="page-title-en" required value="${editingPage ? escapeAttr(editingPage.titleEn) : ""}" placeholder="Newborn Nutrition & Feeding Guide"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Top Badge (EN)</label>
+                      <input type="text" id="page-badge-en" value="${editingPage ? escapeAttr(editingPage.audienceBadgeEn || "Resource Guide") : "Resource Guide"}"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Subtitle / Overview (EN)</label>
+                    <input type="text" id="page-subtitle-en" value="${editingPage ? escapeAttr(editingPage.subtitleEn || "") : ""}" placeholder="Short banner summary"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Full Page Content (EN) *</label>
+                    <textarea id="page-body-en" rows="4" required placeholder="Write paragraphs for this page..."
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">${escapeHtml(plainPageBodyEn)}</textarea>
+                  </div>
+                </div>
+
+                <!-- Amharic Page Content -->
+                <div class="p-4 rounded-2xl bg-brand-50/50 border border-brand-200 space-y-3">
+                  <span class="text-xs font-extrabold uppercase text-brand-800 ethiopic-text">2. የአማርኛ ገጽ ይዘት (Amharic Page Content)</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Page Heading (AM) *</label>
+                      <input type="text" id="page-title-am" required value="${editingPage ? escapeAttr(editingPage.titleAm) : ""}" placeholder="የጨቅላ ሕፃናት አመጋገብ መመሪያ"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white ethiopic-text" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Top Badge (AM)</label>
+                      <input type="text" id="page-badge-am" value="${editingPage ? escapeAttr(editingPage.audienceBadgeAm || "መመሪያ") : "መመሪያ"}"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white ethiopic-text" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Subtitle / Overview (AM)</label>
+                    <input type="text" id="page-subtitle-am" value="${editingPage ? escapeAttr(editingPage.subtitleAm || "") : ""}" placeholder="አጭር መግለጫ"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white ethiopic-text" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Full Page Content (AM) *</label>
+                    <textarea id="page-body-am" rows="4" required placeholder="ሙሉ የገጹን ጽሑፍ በአማርኛ እዚህ ይጻፉ..."
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white ethiopic-text">${escapeHtml(plainPageBodyAm)}</textarea>
+                  </div>
+                </div>
+
+                <!-- Video & Attached Resource Links -->
+                <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-3">
+                  <span class="text-xs font-extrabold uppercase text-amber-800">3. Optional Video & Attached Links on Page</span>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Video URL (YouTube / Vimeo / MP4)</label>
+                    <input type="text" id="page-video-url" value="${editingPage ? escapeAttr(editingPage.videoUrl || "") : ""}" placeholder="https://www.youtube.com/watch?v=..."
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Attached Resource Links (One per line: <code class="font-mono">English Label | Amharic Label | URL</code>)</label>
+                    <textarea id="page-ext-links" rows="3" placeholder="WHO Newborn Guidelines | የዓለም ጤና ድርጅት መመሪያ | https://www.who.int&#10;Enter LMS Courses | ወደ LMS ይግቡ | #/lms"
+                      class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-mono bg-white">${escapeHtml(existingExtLinksText)}</textarea>
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-2xl ${editingPage ? "bg-amber-500 hover:bg-amber-400 text-slate-950" : "bg-brand-700 hover:bg-brand-800 text-white"} font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                  <i class="fa-solid ${editingPage ? "fa-check" : "fa-globe"}"></i>
+                  <span>${editingPage ? "Save Changes to Page" : "Publish Custom Page to newborns.et"}</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Right 5 Cols: Standalone Navigation / Quick Link Builder + Existing Pages & Links -->
+            <div class="lg:col-span-5 space-y-6">
+              <!-- Add / Edit Quick Navigation Link Card -->
+              <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-link text-emerald-700"></i>
+                    <span>${editingLink ? "Edit Navigation / Quick Link" : "Add Navigation / External Link"}</span>
+                  </h3>
+                  ${editingLink ? `<button onclick="state.editingLinkId = null; renderApp();" class="text-xs font-bold text-slate-500">Cancel</button>` : ""}
+                </div>
+
+                <form onsubmit="handleAdminSaveCustomLink(event)" class="space-y-3">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Link Label (English) *</label>
+                      <input type="text" id="link-label-en" required value="${editingLink ? escapeAttr(editingLink.labelEn) : ""}" placeholder="e.g., WHO Guidelines"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-slate-700 mb-1">Link Label (Amharic) *</label>
+                      <input type="text" id="link-label-am" required value="${editingLink ? escapeAttr(editingLink.labelAm) : ""}" placeholder="የዓለም ጤና ድርጅት"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm ethiopic-text" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Destination URL or Route Hash *</label>
+                    <input type="text" id="link-url" required value="${editingLink ? escapeAttr(editingLink.url) : ""}" placeholder="https://www.who.int or #/page/nutrition"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono" />
+                  </div>
+                  <div class="flex items-center justify-between gap-3">
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-700">
+                      <input type="checkbox" id="link-show-nav" ${!editingLink || editingLink.showInNav ? "checked" : ""} class="rounded text-brand-700 w-4 h-4" />
+                      <span>Show in Top Navbar</span>
+                    </label>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs text-slate-500">Order:</span>
+                      <input type="number" id="link-order" min="1" max="99" value="${editingLink ? (editingLink.navOrder || 20) : 20}"
+                        class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs text-center" />
+                    </div>
+                  </div>
+                  <button type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow transition">
+                    ${editingLink ? "Update Link" : "Add Navigation Link"}
+                  </button>
+                </form>
+              </div>
+
+              <!-- Created Custom Pages List -->
+              <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3">
+                <h3 class="text-base font-extrabold text-slate-900">Created Custom Pages (${state.customPages.length})</h3>
+                ${state.customPages.length === 0 ? `
+                  <p class="text-xs text-slate-500 p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200">
+                    No custom pages created yet. Use the form on the left to publish a new page (e.g., <code class="font-mono">#/page/nutrition</code>).
+                  </p>
+                ` : `
+                  <div class="space-y-2.5 max-h-[300px] overflow-y-auto pr-1">
+                    ${state.customPages.map(p => `
+                      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-1.5 mb-1">
+                            <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-800 font-mono text-[10px] font-bold">#/page/${escapeHtml(p.slug)}</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${p.showInNav ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">
+                              ${p.showInNav ? "In Navbar" : "Hidden from Nav"}
+                            </span>
+                          </div>
+                          <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(p.titleEn)}</p>
+                          <p class="text-xs text-slate-500 truncate ethiopic-text">${escapeHtml(p.titleAm)}</p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                          <button onclick="navigateTo('#/page/${escapeAttr(p.slug)}')" title="Open Page" class="p-2 rounded-lg text-brand-700 hover:bg-brand-100 text-xs">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                          </button>
+                          <button onclick="toggleCustomPageNav('${p.id}')" title="Toggle Navbar Visibility" class="p-2 rounded-lg text-slate-600 hover:bg-slate-200 text-xs">
+                            <i class="fa-solid fa-bars"></i>
+                          </button>
+                          <button onclick="startEditCustomPage('${p.id}')" title="Edit Page" class="p-2 rounded-lg text-amber-700 hover:bg-amber-100 text-xs">
+                            <i class="fa-solid fa-pen"></i>
+                          </button>
+                          <button onclick="deleteCustomPage('${p.id}')" title="Delete Page" class="p-2 rounded-lg text-rose-600 hover:bg-rose-100 text-xs">
+                            <i class="fa-solid fa-trash"></i>
+                          </button>
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+                `}
+              </div>
+
+              <!-- Created Custom Links List -->
+              <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3">
+                <h3 class="text-base font-extrabold text-slate-900">Custom Navigation & Footer Links (${state.customLinks.length})</h3>
+                ${state.customLinks.length === 0 ? `
+                  <p class="text-xs text-slate-500 p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200">
+                    No standalone navigation links added yet.
+                  </p>
+                ` : `
+                  <div class="space-y-2 max-h-[240px] overflow-y-auto pr-1">
+                    ${state.customLinks.map(l => `
+                      <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                          <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(l.labelEn)} <span class="text-slate-400 font-normal ethiopic-text">(${escapeHtml(l.labelAm)})</span></p>
+                          <p class="text-[11px] font-mono text-brand-700 truncate">${escapeHtml(l.url)}</p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                          <button onclick="toggleCustomLinkNav('${l.id}')" title="Toggle Navbar" class="px-2 py-1 rounded text-[10px] font-bold ${l.showInNav ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">
+                            ${l.showInNav ? "Nav ON" : "Nav OFF"}
+                          </button>
+                          <button onclick="state.editingLinkId = '${l.id}'; renderApp();" title="Edit Link" class="p-1.5 rounded-lg text-amber-700 hover:bg-amber-100 text-xs">
+                            <i class="fa-solid fa-pen"></i>
+                          </button>
+                          <button onclick="deleteCustomLink('${l.id}')" title="Delete Link" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-100 text-xs">
+                            <i class="fa-solid fa-trash"></i>
+                          </button>
+                        </div>
+                      </div>
+                    `).join("")}
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function slugifyPageName(raw) {
+      return String(raw || "")
+        .toLowerCase()
+        .trim()
+        .replace(/^#?\/?page\//, "")
+        .replace(/[^a-z0-9-_]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function updateSlugPreview(val) {
+      const clean = slugifyPageName(val) || "your-page";
+      const el = document.getElementById("page-slug-preview");
+      if (el) el.textContent = `https://newborns.et/#/page/${clean}`;
+    }
+
+    function startEditCustomPage(pageId) {
+      state.editingPageId = pageId;
+      state.adminTab = "pages";
+      renderApp();
+    }
+
+    function handleAdminSaveCustomPage(e) {
+      e.preventDefault();
+      const slug = slugifyPageName(document.getElementById("page-slug").value);
+      if (!slug) {
+        showToast("Please enter a valid English URL slug (e.g., nutrition).", "error");
+        return;
+      }
+
+      // Check duplicate slug if creating new or renaming
+      const duplicate = state.customPages.find(p => p.slug === slug && p.id !== state.editingPageId);
+      if (duplicate) {
+        showToast(`A page with slug "${slug}" already exists.`, "error");
+        return;
+      }
+
+      const navOrder = Number(document.getElementById("page-nav-order").value) || 10;
+      const showInNav = document.getElementById("page-show-nav").checked;
+      const navLabelEn = document.getElementById("page-nav-en").value.trim();
+      const navLabelAm = document.getElementById("page-nav-am").value.trim();
+      const titleEn = document.getElementById("page-title-en").value.trim();
+      const badgeEn = document.getElementById("page-badge-en").value.trim() || "Resource Guide";
+      const subtitleEn = document.getElementById("page-subtitle-en").value.trim();
+      const bodyEnRaw = document.getElementById("page-body-en").value.trim();
+      const titleAm = document.getElementById("page-title-am").value.trim();
+      const badgeAm = document.getElementById("page-badge-am").value.trim() || "መመሪያ";
+      const subtitleAm = document.getElementById("page-subtitle-am").value.trim();
+      const bodyAmRaw = document.getElementById("page-body-am").value.trim();
+      const videoUrl = document.getElementById("page-video-url").value.trim();
+      const extLinksRaw = document.getElementById("page-ext-links").value.trim();
+
+      const externalLinks = extLinksRaw
+        ? extLinksRaw.split("\n").map(line => line.trim()).filter(Boolean).map(line => {
+            const parts = line.split("|").map(s => s.trim());
+            if (parts.length >= 3) {
+              return { labelEn: parts[0], labelAm: parts[1], url: parts[2] };
+            }
+            if (parts.length === 2) {
+              return { labelEn: parts[0], labelAm: parts[0], url: parts[1] };
+            }
+            return { labelEn: parts[0], labelAm: parts[0], url: parts[0] };
+          })
+        : [];
+
+      const bodyEn = `<p>${bodyEnRaw.replace(/\n\n+/g, "</p><p>").replace(/\n/g, "<br>")}</p>`;
+      const bodyAm = `<p>${bodyAmRaw.replace(/\n\n+/g, "</p><p>").replace(/\n/g, "<br>")}</p>`;
+
+      if (state.editingPageId) {
+        const idx = state.customPages.findIndex(p => p.id === state.editingPageId);
+        if (idx !== -1) {
+          state.customPages[idx] = {
+            ...state.customPages[idx],
+            slug,
+            navOrder,
+            showInNav,
+            navLabelEn,
+            navLabelAm,
+            titleEn,
+            titleAm,
+            subtitleEn,
+            subtitleAm,
+            audienceBadgeEn: badgeEn,
+            audienceBadgeAm: badgeAm,
+            bodyEn,
+            bodyAm,
+            videoUrl,
+            externalLinks
+          };
+          showToast(`Page "#/page/${slug}" updated!`, "success");
+        }
+        state.editingPageId = null;
+      } else {
+        state.customPages.push({
+          id: "page-" + Date.now(),
+          slug,
+          navOrder,
+          showInNav,
+          navLabelEn,
+          navLabelAm,
+          titleEn,
+          titleAm,
+          subtitleEn,
+          subtitleAm,
+          audienceBadgeEn: badgeEn,
+          audienceBadgeAm: badgeAm,
+          bodyEn,
+          bodyAm,
+          videoUrl,
+          externalLinks,
+          createdAt: new Date().toISOString().split("T")[0]
+        });
+        showToast(`New page published at #/page/${slug}!`, "success");
+      }
+
+      saveCustomPages();
+      renderApp();
+    }
+
+    function toggleCustomPageNav(pageId) {
+      const p = state.customPages.find(item => item.id === pageId);
+      if (!p) return;
+      p.showInNav = !p.showInNav;
+      saveCustomPages();
+      showToast(p.showInNav ? "Page added to navigation bar." : "Page hidden from navigation bar.", "info");
+      renderApp();
+    }
+
+    function deleteCustomPage(pageId) {
+      state.customPages = state.customPages.filter(p => p.id !== pageId);
+      if (state.editingPageId === pageId) state.editingPageId = null;
+      saveCustomPages();
+      showToast("Custom page deleted.", "info");
+      renderApp();
+    }
+
+    function handleAdminSaveCustomLink(e) {
+      e.preventDefault();
+      const labelEn = document.getElementById("link-label-en").value.trim();
+      const labelAm = document.getElementById("link-label-am").value.trim();
+      const url = document.getElementById("link-url").value.trim();
+      const showInNav = document.getElementById("link-show-nav").checked;
+      const navOrder = Number(document.getElementById("link-order").value) || 20;
+
+      if (state.editingLinkId) {
+        const idx = state.customLinks.findIndex(l => l.id === state.editingLinkId);
+        if (idx !== -1) {
+          state.customLinks[idx] = { ...state.customLinks[idx], labelEn, labelAm, url, showInNav, navOrder };
+          showToast("Navigation link updated!", "success");
+        }
+        state.editingLinkId = null;
+      } else {
+        state.customLinks.push({
+          id: "lnk-" + Date.now(),
+          labelEn,
+          labelAm,
+          url,
+          showInNav,
+          navOrder
+        });
+        showToast("Navigation link added!", "success");
+      }
+
+      saveCustomLinks();
+      renderApp();
+    }
+
+    function toggleCustomLinkNav(linkId) {
+      const l = state.customLinks.find(item => item.id === linkId);
+      if (!l) return;
+      l.showInNav = !l.showInNav;
+      saveCustomLinks();
+      showToast(l.showInNav ? "Link shown in navbar." : "Link hidden from navbar.", "info");
+      renderApp();
+    }
+
+    function deleteCustomLink(linkId) {
+      state.customLinks = state.customLinks.filter(l => l.id !== linkId);
+      if (state.editingLinkId === linkId) state.editingLinkId = null;
+      saveCustomLinks();
+      showToast("Link deleted.", "info");
       renderApp();
     }
 
@@ -2708,6 +3407,8 @@
         domain: "https://newborns.et",
         exportedAt: new Date().toISOString(),
         materials: state.materials,
+        customPages: state.customPages,
+        customLinks: state.customLinks,
         courses: state.courses,
         users: state.users,
         learnerRecords: state.learnerRecords
@@ -2732,6 +3433,14 @@
           if (Array.isArray(parsed.materials)) {
             state.materials = parsed.materials;
             saveMaterials();
+          }
+          if (Array.isArray(parsed.customPages)) {
+            state.customPages = parsed.customPages;
+            saveCustomPages();
+          }
+          if (Array.isArray(parsed.customLinks)) {
+            state.customLinks = parsed.customLinks;
+            saveCustomLinks();
           }
           if (Array.isArray(parsed.courses)) {
             state.courses = parsed.courses;
