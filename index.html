@@ -268,7 +268,7 @@
   const GOOGLE_APPS_SCRIPT_BACKEND_CODE = "See Code.gs — paste the backend file here.";
 
   /*************************************************************************
-   * 2. DEFAULT MATERIALS & COURSES
+   * 2. DEFAULT MATERIALS & COURSES (4-option quizzes)
    *************************************************************************/
   const DEFAULT_MATERIALS = [
     { id:"mat-101", audience:"parents", category:"Thermal Care", date:"2026-11-28", duration:"4 min read",
@@ -320,19 +320,28 @@
           summaryEn:"Clean birth environment, hand hygiene, and sterile cord instrument readiness.", summaryAm:"ንጹህ የወሊድ አካባቢ፣ የእጅ ንጽህና እና የንጹህ መሳሪያ ዝግጅት።",
           bodyEn:"<p>Ensure a warm delivery room (&ge;25°C), clean surfaces, sterile cord clamps/scissors, and bag-mask equipment checked before every birth.</p>",
           bodyAm:"<p>ከእያንዳንዱ ወሊድ በፊት የወሊድ ክፍሉ መሞቁን፣ ንጹህ መሳሪያዎች እና የአምቡ ባግ መሳሪያ ዝግጁ መሆኑን ያረጋግጡ።</p>",
-          quiz:{ questionEn:"What is the recommended minimum delivery room temperature to prevent cold stress?", questionAm:"የጨቅላ ሕፃን የሙቀት መቀነስን ለመከላከል የሚመከር አነስተኛ የወሊድ ክፍል ሙቀት ስንት ነው?", optionsEn:["18°C","25°C (or ≥25°C with no drafts)","15°C"], optionsAm:["18°C","25°C (ወይም ≥25°C)","15°C"], correctIndex:1 }
+          quiz:{ questionEn:"What is the recommended minimum delivery room temperature to prevent cold stress?", questionAm:"የጨቅላ ሕፃን የሙቀት መቀነስን ለመከላከል የሚመከር አነስተኛ የወሊድ ክፍል ሙቀት ስንት ነው?",
+            optionsEn:["18°C","25°C (or ≥25°C with no drafts)","15°C","30°C"],
+            optionsAm:["18°C","25°C (ወይም ≥25°C)","15°C","30°C"],
+            correctIndex:1 }
         },
         { id:"l2", titleEn:"2. The Golden Minute & Bag-Mask Ventilation", titleAm:"2. ወርቃማዋ ደቂቃ እና በአምቡ ባግ አየር መስጠት", duration:"18 min", videoUrl:"",
           summaryEn:"Recognizing apnea at birth and initiating effective ventilation within 60 seconds.", summaryAm:"በወሊድ ጊዜ አለመተንፈስን መለየት እና በ60 ሰከንድ ውስጥ የትንፋሽ እርዳታ መስጠት።",
           bodyEn:"<p>Dry thoroughly, position head neutrally, clear secretions only if blocking airway, and ventilate at 40–60 breaths/min checking for visible chest rise.</p>",
           bodyAm:"<p>በደንብ ያድርቁ፣ አንገቱን በትክክል ያስተካክሉ፣ እና የደረቱን መነሳት እያረጋገጡ በደቂቃ 40–60 ጊዜ አየር ይስጡ።</p>",
-          quiz:{ questionEn:"Which sign confirms effective bag-mask ventilation?", questionAm:"በአምቡ ባግ የሚሰጠው የትንፋሽ እርዳታ ውጤታማ መሆኑን የሚያረጋግጥ ምልክት የቱ ነው?", optionsEn:["Gentle visible chest rise with breaths","Delaying ventilation for 5 minutes","Feeding water immediately"], optionsAm:["በእያንዳንዱ እስትንፋስ የደረት መነሳት መታየት","ለ5 ደቂቃ መጠበቅ","ወዲያውኑ ውሃ መስጠት"], correctIndex:0 }
+          quiz:{ questionEn:"Which sign confirms effective bag-mask ventilation?", questionAm:"በአምቡ ባግ የሚሰጠው የትንፋሽ እርዳታ ውጤታማ መሆኑን የሚያረጋግጥ ምልክት የቱ ነው?",
+            optionsEn:["Gentle visible chest rise with breaths","Delaying ventilation for 5 minutes","Feeding water immediately","Bag inflates fully but chest does not rise"],
+            optionsAm:["በእያንዳንዱ እስትንፋስ የደረት መነሳት መታየት","ለ5 ደቂቃ መጠበቅ","ወዲያውኑ ውሃ መስጠት","ባጉ ሙሉ በሙሉ ይሞላል ግን ደረቱ አይነሳም"],
+            correctIndex:0 }
         },
         { id:"l3", titleEn:"3. Kangaroo Mother Care for Low-Birth-Weight Infants", titleAm:"3. ክብደታቸው አነስተኛ ለሆኑ ሕፃናት የካንጋሮ እንክብካቤ", duration:"15 min", videoUrl:"",
           summaryEn:"Continuous or intermittent skin-to-skin warmth and early feeding support.", summaryAm:"ቀጣይነት ያለው ቆዳ ለቆዳ ሙቀት መስጠት እና የጡት ወተት አመጋገብ ድጋፍ።",
           bodyEn:"<p>Start Kangaroo Mother Care as soon as the infant is stable. Monitor temperature, breathing, and feeding cues regularly.</p>",
           bodyAm:"<p>ሕፃኑ እንደተረጋጋ የካንጋሮ እንክብካቤን ይጀምሩ፤ ሙቀትን፣ አተነፋፈስን እና አመጋገብን በየጊዜው ይከታተሉ።</p>",
-          quiz:{ questionEn:"Kangaroo Mother Care primarily provides:", questionAm:"የካንጋሮ እናት እንክብካቤ በዋናነት የሚሰጠው ጥቅም ምንድን ነው?", optionsEn:["Thermal stability, bonding, and breastfeeding support","Replacing all medical care","Giving solid food at day 1"], optionsAm:["የሙቀት መረጋጋት፣ ቅርርብ እና የጡት ማጥባት ድጋፍ","ሁሉንም የሕክምና ክትትል መተካት","በመጀመሪያ ቀን ጠጣር ምግብ መስጠት"], correctIndex:0 }
+          quiz:{ questionEn:"Kangaroo Mother Care primarily provides:", questionAm:"የካንጋሮ እናት እንክብካቤ በዋናነት የሚሰጠው ጥቅም ምንድን ነው?",
+            optionsEn:["Thermal stability, bonding, and breastfeeding support","Replacing all medical care","Giving solid food at day 1","Only warmth, without any breastfeeding support"],
+            optionsAm:["የሙቀት መረጋጋት፣ ቅርርብ እና የጡት ማጥባት ድጋፍ","ሁሉንም የሕክምና ክትትል መተካት","በመጀመሪያ ቀን ጠጣር ምግብ መስጠት","ሙቀት ብቻ፣ ያለ ምንም የጡት ማጥባት ድጋፍ"],
+            correctIndex:0 }
         }
       ]
     },
@@ -345,13 +354,19 @@
           summaryEn:"Feed exclusively on breast milk for the first 6 months and watch early hunger cues.", summaryAm:"ለመጀመሪያዎቹ 6 ወራት የእናት ጡት ወተት ብቻ ይስጡ እና የረሃብ ምልክቶችን ይለዩ።",
           bodyEn:"<p>Feed whenever the baby shows rooting, hand-to-mouth movements, or restlessness—before crying becomes late distress.</p>",
           bodyAm:"<p>ሕፃኑ አፉን ሲከፍት፣ እጁን ወደ አፉ ሲወስድ ወይም ሲንቀሳቀስ ሳያለቅስ ጡት ያጥቡት።</p>",
-          quiz:{ questionEn:"For the first 6 months, what should a healthy newborn receive?", questionAm:"ለመጀመሪያዎቹ 6 ወራት ጤናማ ጨቅላ ሕፃን ምን ማግኘት አለበት?", optionsEn:["Exclusive breast milk only","Breast milk plus water from week 1","Cow milk or tea"], optionsAm:["የእናት ጡት ወተት ብቻ","ከመጀመሪያው ሳምንት ጀምሮ ውሃ ተጨምሮ","የላም ወተት ወይም ሻይ"], correctIndex:0 }
+          quiz:{ questionEn:"For the first 6 months, what should a healthy newborn receive?", questionAm:"ለመጀመሪያዎቹ 6 ወራት ጤናማ ጨቅላ ሕፃን ምን ማግኘት አለበት?",
+            optionsEn:["Exclusive breast milk only","Breast milk plus water from week 1","Cow milk or tea","Breast milk plus water from month 3"],
+            optionsAm:["የእናት ጡት ወተት ብቻ","ከመጀመሪያው ሳምንት ጀምሮ ውሃ ተጨምሮ","የላም ወተት ወይም ሻይ","ከ3ኛው ወር ጀምሮ ጡት ገበው ውሃ መስጠት"],
+            correctIndex:0 }
         },
         { id:"p2", titleEn:"2. Recognizing the Newborn Danger Signs", titleAm:"2. የጨቅላ ሕፃናት አደገኛ ምልክቶችን መለየት", duration:"14 min", videoUrl:"",
           summaryEn:"When to seek urgent care at a clinic or hospital immediately.", summaryAm:"መቼ በአስቸኳይ ወደ ጤና ጣቢያ ወይም ሆስፒታል መሄድ እንደሚገባ።",
           bodyEn:"<p>Seek urgent care immediately if the baby cannot feed, breathes fast, feels too hot or cold, has convulsions, or has cord infection.</p>",
           bodyAm:"<p>ሕፃኑ ጡት መጥባት ካልቻለ፣ በፍጥነት ከተነፈሰ፣ ከሞቀ ወይም ከቀዘቀዘ፣ ካንቀጠቀጠ ወይም እንብርቱ ከተቆጣ ወዲያውኑ ወደ ጤና ተቋም ይሂዱ።</p>",
-          quiz:{ questionEn:"What should you do if you notice a newborn danger sign?", questionAm:"በጨቅላ ሕፃን ላይ አደገኛ ምልክት ካዩ ምን ማድረግ አለብዎት?", optionsEn:["Go to a health facility immediately","Wait 3 days to see if it passes","Give traditional herbs at home"], optionsAm:["ወዲያውኑ ወደ ጤና ተቋም መሄድ","3 ቀን መጠበቅ","በቤት ውስጥ ባህላዊ መድሃኒት መስጠት"], correctIndex:0 }
+          quiz:{ questionEn:"What should you do if you notice a newborn danger sign?", questionAm:"በጨቅላ ሕፃን ላይ አደገኛ ምልክት ካዩ ምን ማድረግ አለብዎት?",
+            optionsEn:["Go to a health facility immediately","Wait 3 days to see if it passes","Give traditional herbs at home","Wait for the next scheduled checkup"],
+            optionsAm:["ወዲያውኑ ወደ ጤና ተቋም መሄድ","3 ቀን መጠበቅ","በቤት ውስጥ ባህላዊ መድሃኒት መስጠት","ለሚቀጥለው የተያዘ ጉብኝት መጠበቅ"],
+            correctIndex:0 }
         }
       ]
     }
@@ -996,16 +1011,16 @@
     const quizQuestions = [
       { q:"A term newborn is not breathing at 30 seconds after drying and stimulation. What is the FIRST action?",
         qAm:"አንድ የተሟላ ጊዜ የሞላው ሕፃን ከማድረቅ እና ከማነቃቃት በኋላ በ30 ሰከንድ አይተነፍስም። የመጀመሪያው እርምጃ ምንድን ነው?",
-        opts:["Give oxygen by mask immediately","Start PPV with a bag-mask at 40-60 breaths/min","Wait 60 seconds and reassess"],
-        optsAm:["ወዲያውኑ በኦክስጅን መስጠት","በአምቡ ባግ 40-60 ጊዜ በደቂቃ PPV መጀመር","60 ሰከንድ ጠብቆ እንደገና መመርመር"], correct:1 },
+        opts:["Give oxygen by mask immediately","Start PPV with a bag-mask at 40-60 breaths/min","Wait 60 seconds and reassess","Rub the baby vigorously"],
+        optsAm:["ወዲያውኑ በኦክስጅን መስጠት","በአምቡ ባግ 40-60 ጊዜ በደቂቃ PPV መጀመር","60 ሰከንድ ጠብቆ እንደገና መመርመር","ሕፃኑን በኃይል ማሻተት"], correct:1 },
       { q:"Which clinical sign in a neonate is MOST suggestive of sepsis?",
         qAm:"በጨቅላ ሕፃን ላይ ሴፕሲስን በጣም የሚያመላክት ክሊኒካዊ ምልክት የቱ ነው?",
-        opts:["Fever ≥38°C","Hypothermia <35.5°C in a term infant","Mild nasal congestion"],
-        optsAm:["ትኩሳት ≥38°C","በተሟላ ጊዜ ሕፃን ላይ ሙቀት <35.5°C","ቀላል የአፍንጫ መድፋት"], correct:1 },
+        opts:["Fever ≥38°C","Hypothermia <35.5°C in a term infant","Mild nasal congestion","Sneezing"],
+        optsAm:["ትኩሳት ≥38°C","በተሟላ ጊዜ ሕፃን ላይ ሙቀት <35.5°C","ቀላል የአፍንጫ መድፋት","ማስነጠስ"], correct:1 },
       { q:"When should delayed cord clamping be performed in a vigorous term newborn?",
         qAm:"በተሟላ ጊዜ በተወለደ ጤናማ ሕፃን ላይ እምብርትን ዘግይቶ መቁረጥ መቼ መደረግ አለበት?",
-        opts:["Within 10 seconds of birth","After 1-3 minutes","Only after 24 hours"],
-        optsAm:["ከተወለደ በ10 ሰከንድ ውስጥ","ከ1-3 ደቂቃ በኋላ","ከ24 ሰዓት በኋላ ብቻ"], correct:1 }
+        opts:["Within 10 seconds of birth","After 1-3 minutes","Only after 24 hours","Never"],
+        optsAm:["ከተወለደ በ10 ሰከንድ ውስጥ","ከ1-3 ደቂቃ በኋላ","ከ24 ሰዓት በኋላ ብቻ","በፍጹም"], correct:1 }
     ];
     const score = Object.keys(state.quizAnswers).reduce((s, i) => s + (state.quizAnswers[i] === quizQuestions[i].correct ? 1 : 0), 0);
 
@@ -1671,10 +1686,22 @@
     p = p || { slug:"", titleEn:"", titleAm:"", subtitleEn:"", subtitleAm:"", bodyEn:"", bodyAm:"", videoUrl:"", audienceBadgeEn:"", audienceBadgeAm:"", showInNav:false, navOrder:99, navLabelEn:"", navLabelAm:"", externalLinks:[] };
     return `
       <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-3xl w-full p-6 my-8 shadow-2xl space-y-3">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-6 my-8 shadow-2xl space-y-3 max-h-[92vh] overflow-y-auto">
           <h3 class="text-lg font-extrabold">${isNew ? "New Custom Page" : "Edit Custom Page"}</h3>
-          ${field("URL Slug (e.g. about-us)", "page-slug", p.slug)}
-          ${field("Title (EN)", "page-titleEn", p.titleEn)}
+          <div>
+            <label class="text-xs font-bold text-slate-700">Title (EN)</label>
+            <input id="page-titleEn" type="text" value="${escapeAttr(p.titleEn || "")}"
+              oninput="autoFillPageSlug(this.value)"
+              class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-700">URL Slug (e.g. about-us)</label>
+            <input id="page-slug" type="text" value="${escapeAttr(p.slug || "")}"
+              placeholder="contact"
+              oninput="this.dataset.manuallyEdited = '1'"
+              class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono" />
+            <p class="text-[11px] text-slate-500 mt-1">Auto-filled from the English title. Only lowercase a–z, 0–9, and hyphens are allowed.</p>
+          </div>
           ${field("Title (AM)", "page-titleAm", p.titleAm, true)}
           ${field("Subtitle (EN)", "page-subtitleEn", p.subtitleEn)}
           ${field("Subtitle (AM)", "page-subtitleAm", p.subtitleAm, true)}
@@ -1693,14 +1720,34 @@
       </div>`;
   }
 
+  function autoFillPageSlug(titleValue) {
+    const slugField = document.getElementById("page-slug");
+    if (!slugField) return;
+    // Don't overwrite if the user has already typed in the slug manually.
+    if (slugField.dataset.manuallyEdited === "1") return;
+    slugField.value = String(titleValue || "")
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
   function saveCustomPage() {
     const isNew = state.editingPageId === "new";
     const existing = isNew ? null : state.customPages.find(p => p.id === state.editingPageId);
-    const slug = (document.getElementById("page-slug").value || "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "-");
-    if (!slug) { showToast("Slug is required", "error"); return; }
+    const rawSlug = (document.getElementById("page-slug").value || "").trim();
+    if (!rawSlug) {
+      showToast("URL Slug is required — type something like 'contact'.", "error");
+      return;
+    }
+    const slug = rawSlug.toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/^-+|-+$/g, "");
+    if (!slug) {
+      showToast("Slug must contain at least one a–z, 0–9, or hyphen character.", "error");
+      return;
+    }
     const obj = {
       id: isNew ? "page-" + Date.now() : existing.id,
-      slug,
+      slug: slug,
       titleEn: document.getElementById("page-titleEn").value,
       titleAm: document.getElementById("page-titleAm").value,
       subtitleEn: document.getElementById("page-subtitleEn").value,
@@ -1801,7 +1848,7 @@
     saveCustomLinks(); renderApp();
   }
 
-  /* ---------------- COURSES + LESSONS ---------------- */
+  /* ---------------- COURSES + LESSONS (4-option quizzes) ---------------- */
   function renderAdminCoursesTab(isAm) {
     return `
       <div class="space-y-4">
@@ -1878,7 +1925,7 @@
                         <p class="text-xs font-bold truncate text-slate-900 ${isAm ? "ethiopic-text" : ""}">${i + 1}. ${escapeHtml(l.titleEn)}</p>
                         <p class="text-[10px] text-slate-500">
                           ${escapeHtml(l.duration || "")}
-                          ${l.quiz ? " • <span class='text-emerald-700 font-bold'>✓ Quiz</span>" : ""}
+                          ${l.quiz ? " • <span class='text-emerald-700 font-bold'>✓ Quiz" + (l.quiz.optionsEn && l.quiz.optionsEn.length ? " (" + l.quiz.optionsEn.length + " opts)" : "") + "</span>" : ""}
                         </p>
                       </div>
                       <div class="flex gap-1 shrink-0">
@@ -1932,7 +1979,7 @@
     saveCourses(); renderApp();
   }
 
-  /* -------- LESSON + QUIZ EDITOR -------- */
+  /* -------- LESSON + QUIZ EDITOR (4 options) -------- */
 
   function openLessonEditor(courseId, lessonId) {
     state.editingLessonCourseId = courseId;
@@ -1955,9 +2002,12 @@
     const hasQuiz = !!lesson.quiz;
     const quiz = lesson.quiz || {
       questionEn:"", questionAm:"",
-      optionsEn:["","",""], optionsAm:["","",""],
+      optionsEn:["","","",""], optionsAm:["","","",""],
       correctIndex:0
     };
+    // Pad existing 3-option quizzes to 4 slots so the editor shows all four fields
+    const optsEn = (quiz.optionsEn || []).concat(["","","",""]).slice(0,4);
+    const optsAm = (quiz.optionsAm || []).concat(["","","",""]).slice(0,4);
 
     return `
       <div class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4 overflow-y-auto">
@@ -1991,17 +2041,17 @@
             <div id="lesson-quiz-section" class="${hasQuiz ? "" : "hidden"} space-y-2 bg-amber-50 border border-amber-200 rounded-xl p-3">
               <p class="text-[11px] text-amber-900">
                 <i class="fa-solid fa-circle-info mr-1"></i>
-                Learners must answer this question after reading the lesson. Their score feeds into their overall grade.
+                Quiz supports 3 or 4 answer options. If you leave Option 4 blank, a 3-option quiz is saved. Their score feeds into their overall grade.
               </p>
               ${field("Question (EN)", "lesson-qEn", quiz.questionEn)}
               ${field("Question (AM)", "lesson-qAm", quiz.questionAm, true)}
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                ${[0,1,2].map(i => `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${[0,1,2,3].map(i => `
                   <div class="space-y-1">
-                    <label class="text-[11px] font-bold text-slate-700">Option ${i+1} (EN)</label>
-                    <input id="lesson-optEn-${i}" type="text" value="${escapeAttr(quiz.optionsEn[i] || "")}" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
+                    <label class="text-[11px] font-bold text-slate-700">Option ${i+1} (EN)${i === 3 ? ' <span class="text-slate-400 font-normal">— optional</span>' : ''}</label>
+                    <input id="lesson-optEn-${i}" type="text" value="${escapeAttr(optsEn[i] || "")}" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
                     <label class="text-[11px] font-bold text-slate-700">Option ${i+1} (AM)</label>
-                    <input id="lesson-optAm-${i}" type="text" value="${escapeAttr(quiz.optionsAm[i] || "")}" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text" />
+                    <input id="lesson-optAm-${i}" type="text" value="${escapeAttr(optsAm[i] || "")}" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text" />
                   </div>
                 `).join("")}
               </div>
@@ -2011,6 +2061,7 @@
                   <option value="0" ${quiz.correctIndex === 0 ? "selected" : ""}>Option 1 is correct</option>
                   <option value="1" ${quiz.correctIndex === 1 ? "selected" : ""}>Option 2 is correct</option>
                   <option value="2" ${quiz.correctIndex === 2 ? "selected" : ""}>Option 3 is correct</option>
+                  <option value="3" ${quiz.correctIndex === 3 ? "selected" : ""}>Option 4 is correct</option>
                 </select>
               </div>
             </div>
@@ -2034,17 +2085,37 @@
     let quiz = null;
     if (hasQuiz) {
       const qEn = document.getElementById("lesson-qEn").value.trim();
-      const optsEn = [0,1,2].map(i => document.getElementById("lesson-optEn-" + i).value.trim());
-      if (!qEn || !optsEn.every(Boolean)) {
-        showToast("Quiz needs a question and all three options filled in.", "error");
+      const optsEn = [0,1,2,3].map(i => document.getElementById("lesson-optEn-" + i).value.trim());
+      const optsAm = [0,1,2,3].map(i => document.getElementById("lesson-optAm-" + i).value.trim());
+
+      if (!qEn) {
+        showToast("Quiz needs a question.", "error");
         return;
       }
+      if (!optsEn[0] || !optsEn[1] || !optsEn[2]) {
+        showToast("Quiz needs at least 3 filled options (EN).", "error");
+        return;
+      }
+      // Option 4 is symmetric: fill both EN and AM, or neither
+      if ((optsEn[3] && !optsAm[3]) || (!optsEn[3] && optsAm[3])) {
+        showToast("Option 4 must be filled in both EN and AM — or left blank in both.", "error");
+        return;
+      }
+
+      const optCount = optsEn[3] ? 4 : 3;
+      const correctIndex = parseInt(document.getElementById("lesson-correctIndex").value, 10);
+      const safeCorrect = isNaN(correctIndex) ? 0 : correctIndex;
+      if (safeCorrect >= optCount) {
+        showToast("The correct answer points to an empty option. Fill option " + (safeCorrect + 1) + " or choose a different correct answer.", "error");
+        return;
+      }
+
       quiz = {
         questionEn: qEn,
         questionAm: document.getElementById("lesson-qAm").value.trim(),
-        optionsEn: optsEn,
-        optionsAm: [0,1,2].map(i => document.getElementById("lesson-optAm-" + i).value.trim()),
-        correctIndex: parseInt(document.getElementById("lesson-correctIndex").value, 10) || 0
+        optionsEn: optsEn.slice(0, optCount),
+        optionsAm: optsAm.slice(0, optCount),
+        correctIndex: safeCorrect
       };
     }
 
