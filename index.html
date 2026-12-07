@@ -4,30 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tenaye Newborn | ጤናዬ የጨቅላ ሕፃናት ጤና ትምህርት እና LMS — newborns.et</title>
-
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
   <script>
     tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'Inter', 'Noto Sans Ethiopic', 'sans-serif'],
-            ethiopic: ['Noto Sans Ethiopic', 'Plus Jakarta Sans', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            brand: { 50:'#F0FDFA',100:'#CCFBF1',200:'#99F6E4',500:'#14B8A6',600:'#0D9488',700:'#0F766E',800:'#115E59',900:'#134E4A' },
-            warm:  { 50:'#FFFBEB',100:'#FEF3C7',500:'#F59E0B',600:'#D97706' }
-          }
-        }
-      }
+      theme: { extend: {
+        fontFamily: { sans:['Plus Jakarta Sans','Inter','Noto Sans Ethiopic','sans-serif'], ethiopic:['Noto Sans Ethiopic','Plus Jakarta Sans','Inter','sans-serif'] },
+        colors: { brand:{50:'#F0FDFA',100:'#CCFBF1',200:'#99F6E4',500:'#14B8A6',600:'#0D9488',700:'#0F766E',800:'#115E59',900:'#134E4A'},
+                  warm:{50:'#FFFBEB',100:'#FEF3C7',500:'#F59E0B',600:'#D97706'} }
+      }}
     };
   </script>
-
   <style>
     body { font-family:'Plus Jakarta Sans','Inter','Noto Sans Ethiopic',sans-serif; background-color:#F8FAFC; color:#0F172A; }
     .ethiopic-text { font-family:'Noto Sans Ethiopic','Plus Jakarta Sans','Inter',sans-serif; line-height:1.75; }
@@ -42,7 +32,6 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-brand-200 selection:text-brand-900">
 
-  <!-- TOP DOMAIN BAR -->
   <div class="bg-slate-900 text-slate-200 text-xs py-2 px-4 border-b border-slate-800 no-print">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 overflow-x-auto">
@@ -69,7 +58,6 @@
     </div>
   </div>
 
-  <!-- HEADER -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 md:h-20">
@@ -149,7 +137,6 @@
     </div>
   </div>
 
-  <!-- FOOTER -->
   <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-16 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -199,9 +186,9 @@
   </footer>
 
   <script>
-  /*************************************************************************
+  /* ============================================================
    * 1. BILINGUAL DICTIONARY
-   *************************************************************************/
+   * ============================================================ */
   const I18N = {
     en: {
       switchPortal:"Switch Portal URL:", userUrlLabel:"User Site (#/)", adminUrlLabel:"Admin Portal (#/admin)",
@@ -267,9 +254,9 @@
 
   const GOOGLE_APPS_SCRIPT_BACKEND_CODE = "See Code.gs — paste the backend file here.";
 
-  /*************************************************************************
-   * 2. DEFAULT MATERIALS & COURSES (4-option quizzes)
-   *************************************************************************/
+  /* ============================================================
+   * 2. DEFAULT MATERIALS & COURSES
+   * ============================================================ */
   const DEFAULT_MATERIALS = [
     { id:"mat-101", audience:"parents", category:"Thermal Care", date:"2026-11-28", duration:"4 min read",
       videoUrl:"https://www.youtube.com/embed/71s571R67-M",
@@ -307,7 +294,7 @@
       summaryEn:"IMNCI clinical signs of neonatal sepsis, hypothermic presentation in preterm infants, and pre-referral antibiotic protocol.",
       summaryAm:"የጨቅላ ሕፃናት ሴፕሲስ ክሊኒካዊ ምልክቶች፣ ያለጊዜው በተወለዱ ሕፃናት ላይ የሚታይ የሰውነት ቅዝቃዜ እና የመጀመሪያ ደረጃ አንቲባዮቲክ ሕክምና።",
       bodyEn:`<h3>Key Clinical Signs of Neonatal Sepsis</h3><p>Unlike older children, septic neonates frequently present with <strong>hypothermia (&lt;35.5°C)</strong> rather than fever (&ge;37.5°C).</p><ul><li><strong>Respiratory:</strong> Fast breathing (&ge;60 breaths/min on repeat count) or severe chest indrawing.</li><li><strong>Neurological:</strong> Movement only when stimulated or no movement at all; bulging fontanelle; convulsions.</li><li><strong>Feeding:</strong> Not able to feed at all or stopped feeding well.</li><li><strong>First-Line Empiric Therapy:</strong> Inj. Ampicillin (50 mg/kg) + Inj. Gentamicin (5 mg/kg) prior to urgent referral if inpatient care is unavailable.</li></ul>`,
-      bodyAm:`<h3>የጨቅላ ሕፃናት ሴፕሲስ ዋና ዋና ክሊኒካዊ ምልክቶች</h3><p>ከትላልቅ ልጆች በተለየ መልኩ ኢንፌክሽን የያዛቸው ጨቅላ ሕፃናት ከትኩሳት ይልቅ <strong>የሰውነት ሙቀት መቀነስ (&lt;35.5°C)</strong> ሊያሳዩ ይችላሉ።</p><ul><li><strong>የአተነፋፈስ ምልክቶች፡</strong> ፈጣን ትንፋሽ (በደቂቃ &ge;60) ወይም የደረት ወደ ውስጥ መስመጥ።</li><li><strong>የነርቭ ምልክቶች፡</strong> ሲነኩት ብቻ መንቀሳቀስ ወይም ጨርሶ አለመንቀሳቀስ፣ የአናት ማበጥ፣ ማንቀጥቀጥ።</li><li><strong>አመጋገብ፡</strong> ጨርሶ ጡት መጥባት አለመቻል።</li><li><strong>የመጀመሪያ ደረጃ ሕክምና፡</strong> ወደ ሆስፒታል ከመላኩ በፊት Ampicillin እና Gentamicin መርፌ መስጠት።</li></ul>` }
+      bodyAm:`<h3>የጨቅላ ሕፃናት ሴፕሲስ ዋና ዋና ክሊኒካዊ ምልክቶች</h3><p>ከትላልቅ ልጆች በተለየ መንገድ ኢንፌክሽን የያዛቸው ጨቅላ ሕፃናት ከትኩሳት ይልቅ <strong>የሰውነት ሙቀት መቀነስ (&lt;35.5°C)</strong> ሊያሳዩ ይችላሉ።</p><ul><li><strong>የአተነፋፈስ ምልክቶች፡</strong> ፈጣን ትንፋሽ (በደቂቃ &ge;60) ወይም የደረት ወደ ውስጥ መስመጥ።</li><li><strong>የነርቭ ምልክቶች፡</strong> ሲነኩት ብቻ መንቀሳቀስ ወይም ጨርሶ አለመንቀሳቀስ፣ የአናት ማበጥ፣ ማንቀጥቀጥ።</li><li><strong>አመጋገብ፡</strong> ጨርሶ ጡት መጥባት አለመቻል።</li><li><strong>የመጀመሪያ ደረጃ ሕክምና፡</strong> ወደ ሆስፒታል ከመላኩ በፊት Ampicillin እና Gentamicin መርፌ መስጠት።</li></ul>` }
   ];
 
   const DEFAULT_LMS_COURSES = [
@@ -372,9 +359,9 @@
     }
   ];
 
-  /*************************************************************************
+  /* ============================================================
    * 3. STATE
-   *************************************************************************/
+   * ============================================================ */
   const ADMIN_CREDENTIALS = { email:"yaregalsemanew@gmail.com", password:"AdminYar1@?" };
 
   const STORAGE_KEYS = {
@@ -431,9 +418,20 @@
     ? localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.currentUser))
     : localStorage.removeItem(STORAGE_KEYS.SESSION);
 
-  /*************************************************************************
-   * 4. BACKEND SYNC
-   *************************************************************************/
+  /* ============================================================
+   * 4. BACKEND SYNC  (incl. AUTO-SYNC on save)
+   *
+   *  - scheduleAutoSync() debounces rapid edits into ONE push
+   *    1.5 s after the last change. Silent; no toast spam.
+   *  - Manual "Push to Cloud" / "Pull from Cloud" still work.
+   *  - Learner-side actions (markLessonComplete / submitLmsQuiz)
+   *    keep using the lightweight syncLearnerRecord action.
+   *  - Never touches user configuration (localStorage keys,
+   *    admin credentials, backend URL, session, learner records).
+   * ============================================================ */
+  let autoSyncTimer = null;
+  let autoSyncLastResult = null; // {ok:boolean, at:ISOString}
+
   async function callBackendApi(payload) {
     if (!state.backendUrl || !state.backendUrl.trim()) return { ok:false, offline:true };
     try {
@@ -443,6 +441,23 @@
       });
       return await res.json();
     } catch (err) { console.warn("Backend call failed:", err); return { ok:false, error:err.message }; }
+  }
+
+  /**
+   * Fire-and-forget debounced auto-sync.
+   * - Skipped entirely if no backend URL is configured.
+   * - Batches multiple rapid saves into a single push.
+   * - Runs silently (no toast) — the header badge shows progress.
+   */
+  function scheduleAutoSync() {
+    if (!state.backendUrl || !state.backendUrl.trim()) return;
+    if (autoSyncTimer) clearTimeout(autoSyncTimer);
+    autoSyncTimer = setTimeout(() => {
+      autoSyncTimer = null;
+      // Skip if a manual push is already running
+      if (state.backendSyncing) { scheduleAutoSync(); return; }
+      pushFullStateToBackend(true);
+    }, 1500);
   }
 
   async function pullFromBackendApi(silent=false) {
@@ -475,6 +490,9 @@
       if (!silent) showToast("Saved locally. Configure a Backend URL (Admin → Backend) to sync across devices.", "info");
       return;
     }
+    // Cancel any pending auto-sync to avoid a double push.
+    if (autoSyncTimer) { clearTimeout(autoSyncTimer); autoSyncTimer = null; }
+
     state.backendSyncing = true; updateHeaderAndUrlBar();
     const resp = await callBackendApi({
       action:"savePlatformState",
@@ -485,15 +503,17 @@
       },
       users: state.users
     });
-    state.backendSyncing = false; updateHeaderAndUrlBar();
+    state.backendSyncing = false;
+    autoSyncLastResult = { ok: !!resp.ok, at: new Date().toISOString() };
+    updateHeaderAndUrlBar();
     if (!silent) resp.ok
       ? showToast("All changes pushed to Google Sheets backend!", "success")
       : showToast(resp.error || "Saved locally; cloud sync failed.", "error");
   }
 
-  /*************************************************************************
+  /* ============================================================
    * 5. LEARNER RECORD HELPERS
-   *************************************************************************/
+   * ============================================================ */
   function getUserRecord(userId) {
     if (!state.learnerRecords[userId]) {
       state.learnerRecords[userId] = { completedLessons:[], quizScores:{}, adminNotes:"" };
@@ -520,9 +540,9 @@
     return { totalLessons, completedCount, completionPct, avgQuizPct, overallGradePct, letterGrade };
   }
 
-  /*************************************************************************
+  /* ============================================================
    * 6. UTILITIES
-   *************************************************************************/
+   * ============================================================ */
   const t = key => (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
 
   function escapeHtml(str) {
@@ -583,18 +603,28 @@
     setTimeout(() => { toast.style.opacity = "0"; toast.style.transition = "opacity 0.3s ease"; setTimeout(() => toast.remove(), 300); }, 3600);
   }
 
-  /*************************************************************************
+  /* ============================================================
    * 7. HEADER, ADMIN PILLS, DYNAMIC NAV
-   *************************************************************************/
+   * ============================================================ */
   function updateHeaderAndUrlBar() {
     const cleanRoute = state.route || "#/";
     document.getElementById("current-url-display").textContent = `https://newborns.et/${cleanRoute}`;
 
     const badge = document.getElementById("backend-status-badge");
     if (badge) {
-      if (state.backendSyncing) badge.innerHTML = `<i class="fa-solid fa-arrows-rotate fa-spin text-[10px] text-amber-400"></i><span>Syncing...</span>`;
-      else if (state.backendUrl) badge.innerHTML = `<i class="fa-solid fa-cloud-check text-[10px] text-emerald-400"></i><span>Cloud API Connected</span>`;
-      else badge.innerHTML = `<i class="fa-solid fa-database text-[10px] text-brand-400"></i><span>Local + Cloud Ready</span>`;
+      if (state.backendSyncing) {
+        badge.innerHTML = `<i class="fa-solid fa-arrows-rotate fa-spin text-[10px] text-amber-400"></i><span>Syncing…</span>`;
+      } else if (state.backendUrl) {
+        // Show last sync result if we have one
+        if (autoSyncLastResult) {
+          const okIcon = autoSyncLastResult.ok ? "fa-cloud-check text-emerald-400" : "fa-cloud-exclamation text-rose-400";
+          badge.innerHTML = `<i class="fa-solid ${okIcon} text-[10px]"></i><span>Cloud API Connected</span>`;
+        } else {
+          badge.innerHTML = `<i class="fa-solid fa-cloud-check text-[10px] text-emerald-400"></i><span>Cloud API Connected</span>`;
+        }
+      } else {
+        badge.innerHTML = `<i class="fa-solid fa-database text-[10px] text-brand-400"></i><span>Local + Cloud Ready</span>`;
+      }
     }
 
     const userPill = document.getElementById("pill-user-portal");
@@ -711,9 +741,9 @@
     }
   }
 
-  /*************************************************************************
+  /* ============================================================
    * 8. CONTENT MODAL & SPEECH
-   *************************************************************************/
+   * ============================================================ */
   let currentModalMaterial = null;
 
   function openMaterialModal(materialId) {
@@ -794,9 +824,9 @@
     window.speechSynthesis.speak(u);
   }
 
-  /*************************************************************************
+  /* ============================================================
    * 9. MAIN ROUTER
-   *************************************************************************/
+   * ============================================================ */
   function renderApp() {
     updateHeaderAndUrlBar();
     const viewport = document.getElementById("app-viewport");
@@ -818,9 +848,9 @@
     }
   }
 
-  /*************************************************************************
+  /* ============================================================
    * 10. HOME PAGE
-   *************************************************************************/
+   * ============================================================ */
   function renderHomePage() {
     const isAm = state.lang === "am";
     const featured = [...state.materials].slice(0, 3);
@@ -936,9 +966,9 @@
       </article>`;
   }
 
-  /*************************************************************************
+  /* ============================================================
    * 11. PARENTS PAGE
-   *************************************************************************/
+   * ============================================================ */
   function renderParentsPage() {
     const isAm = state.lang === "am";
     const parentsMaterials = state.materials.filter(m => m.audience === "parents");
@@ -1002,9 +1032,9 @@
     renderApp();
   }
 
-  /*************************************************************************
+  /* ============================================================
    * 12. NURSES PAGE
-   *************************************************************************/
+   * ============================================================ */
   function renderNursesPage() {
     const isAm = state.lang === "am";
     const nurseMaterials = state.materials.filter(m => m.audience === "nurses");
@@ -1082,9 +1112,9 @@
     renderApp();
   }
 
-  /*************************************************************************
+  /* ============================================================
    * 13. LMS PAGE
-   *************************************************************************/
+   * ============================================================ */
   function renderLmsPage() {
     const isAm = state.lang === "am";
     if (!state.currentUser) {
@@ -1255,6 +1285,7 @@
     const rec = getUserRecord(state.currentUser.id);
     if (!rec.completedLessons.includes(lessonId)) rec.completedLessons.push(lessonId);
     saveLearnerRecords();
+    // Learner-side action: targeted syncLearnerRecord — no admin auto-sync
     callBackendApi({ action:"syncLearnerRecord", userId: state.currentUser.id, record: rec });
     showToast("Lesson marked complete!", "success");
     renderApp();
@@ -1272,14 +1303,15 @@
     rec.quizScores = rec.quizScores || {};
     rec.quizScores[lessonId] = { scorePct, attemptedAt: new Date().toISOString() };
     saveLearnerRecords();
+    // Learner-side action: targeted syncLearnerRecord — no admin auto-sync
     callBackendApi({ action:"syncLearnerRecord", userId: state.currentUser.id, record: rec });
     showToast(correct ? "Correct! Score saved." : "Score saved. Review and try again.", correct ? "success" : "info");
     renderApp();
   }
 
-  /*************************************************************************
+  /* ============================================================
    * 14. LOGIN / REGISTER / FORGOT PASSWORD
-   *************************************************************************/
+   * ============================================================ */
   function renderLoginRegisterPage() {
     const isAm = state.lang === "am";
     return `
@@ -1435,9 +1467,9 @@
     }
   }
 
-  /*************************************************************************
+  /* ============================================================
    * 15. ADMIN PAGE
-   *************************************************************************/
+   * ============================================================ */
   function renderAdminPage() {
     const isAm = state.lang === "am";
     if (!state.isAdminAuthenticated) return renderAdminLoginForm(isAm);
@@ -1485,6 +1517,7 @@
   function adminLogout() {
     state.isAdminAuthenticated = false;
     localStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);
+    if (autoSyncTimer) { clearTimeout(autoSyncTimer); autoSyncTimer = null; }
     showToast("Admin signed out.", "info");
     navigateTo("#/");
   }
@@ -1498,6 +1531,7 @@
       { id:"students", icon:"fa-users",         label: isAm ? "ተማሪዎች" : "Students" },
       { id:"backend",  icon:"fa-server",        label: isAm ? "ባክኤንድ" : "Backend" }
     ];
+    const backendConfigured = !!(state.backendUrl && state.backendUrl.trim());
     return `
       <section class="bg-gradient-to-br from-amber-50 to-white border-b border-amber-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-wrap items-center justify-between gap-3">
@@ -1505,8 +1539,11 @@
             <h1 class="text-2xl font-extrabold text-slate-900 flex items-center gap-2 ${isAm ? "ethiopic-text" : ""}"><i class="fa-solid fa-shield-halved text-amber-600"></i>${t("adminHeaderTitle")}</h1>
             <p class="text-sm text-slate-600 mt-1 ${isAm ? "ethiopic-text" : ""}">${t("adminHeaderSub")}</p>
           </div>
-          <div class="flex gap-2">
-            <button onclick="pushFullStateToBackend()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow flex items-center gap-1.5"><i class="fa-solid fa-cloud-arrow-up"></i>${isAm ? "ወደ ደመና ላክ" : "Push to Cloud"}</button>
+          <div class="flex gap-2 items-center">
+            ${backendConfigured
+              ? `<span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold"><i class="fa-solid fa-arrows-rotate text-emerald-600"></i>${isAm ? "ራስ-ሰር ማመሳሰል በርቷል" : "Auto-sync ON"}</span>`
+              : `<span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 text-xs font-bold"><i class="fa-solid fa-database"></i>${isAm ? "የአካባቢ ብቻ" : "Local only"}</span>`}
+            <button onclick="pushFullStateToBackend()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow flex items-center gap-1.5" title="${isAm ? "አሁን ወደ ደመና ላክ" : "Push now"}"><i class="fa-solid fa-cloud-arrow-up"></i>${isAm ? "ወደ ደመና ላክ" : "Push to Cloud"}</button>
             <button onclick="adminLogout()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold shadow flex items-center gap-1.5"><i class="fa-solid fa-right-from-bracket"></i>${isAm ? "ውጣ" : "Sign Out"}</button>
           </div>
         </div>
@@ -1535,8 +1572,6 @@
       case "backend":  base = renderAdminBackendTab(isAm); break;
       default:         base = renderAdminPostsTab(isAm);
     }
-
-    // Lesson editor overlay opens on top of the course editor
     if (state.editingLessonId && state.editingLessonCourseId) {
       const course = state.courses.find(c => c.id === state.editingLessonCourseId);
       if (course) {
@@ -1646,6 +1681,7 @@
     state.editingMaterialId = null;
     renderApp();
     showToast("Post saved", "success");
+    scheduleAutoSync();  // ← AUTO-SYNC
   }
 
   function deleteMaterial(id) {
@@ -1653,6 +1689,7 @@
     state.materials = state.materials.filter(m => m.id !== id);
     saveMaterials(); renderApp();
     showToast("Post deleted", "info");
+    scheduleAutoSync();  // ← AUTO-SYNC
   }
 
   /* ---------------- PAGES ---------------- */
@@ -1723,7 +1760,6 @@
   function autoFillPageSlug(titleValue) {
     const slugField = document.getElementById("page-slug");
     if (!slugField) return;
-    // Don't overwrite if the user has already typed in the slug manually.
     if (slugField.dataset.manuallyEdited === "1") return;
     slugField.value = String(titleValue || "")
       .toLowerCase()
@@ -1767,12 +1803,15 @@
     else { const i = state.customPages.findIndex(p => p.id === existing.id); state.customPages[i] = obj; }
     saveCustomPages(); state.editingPageId = null; renderApp();
     showToast("Page saved", "success");
+    scheduleAutoSync();  // ← AUTO-SYNC
   }
 
   function deleteCustomPage(id) {
     if (!confirm("Delete this page?")) return;
     state.customPages = state.customPages.filter(p => p.id !== id);
     saveCustomPages(); renderApp();
+    showToast("Page deleted", "info");
+    scheduleAutoSync();  // ← AUTO-SYNC
   }
 
   function startEditCustomPage(id) { state.editingPageId = id; state.adminTab = "pages"; }
@@ -1840,15 +1879,18 @@
     else { const i = state.customLinks.findIndex(l => l.id === existing.id); state.customLinks[i] = obj; }
     saveCustomLinks(); state.editingLinkId = null; renderApp();
     showToast("Link saved", "success");
+    scheduleAutoSync();  // ← AUTO-SYNC
   }
 
   function deleteCustomLink(id) {
     if (!confirm("Delete this link?")) return;
     state.customLinks = state.customLinks.filter(l => l.id !== id);
     saveCustomLinks(); renderApp();
+    showToast("Link deleted", "info");
+    scheduleAutoSync();  // ← AUTO-SYNC
   }
 
-  /* ---------------- COURSES + LESSONS (4-option quizzes) ---------------- */
+  /* ---------------- COURSES + LESSONS ---------------- */
   function renderAdminCoursesTab(isAm) {
     return `
       <div class="space-y-4">
@@ -1971,16 +2013,18 @@
     else { const i = state.courses.findIndex(c => c.id === existing.id); state.courses[i] = obj; }
     saveCourses(); state.editingCourseId = null; renderApp();
     showToast("Course saved", "success");
+    scheduleAutoSync();  // ← AUTO-SYNC
   }
 
   function deleteCourse(id) {
     if (!confirm("Delete this course?")) return;
     state.courses = state.courses.filter(c => c.id !== id);
     saveCourses(); renderApp();
+    showToast("Course deleted", "info");
+    scheduleAutoSync();  // ← AUTO-SYNC
   }
 
   /* -------- LESSON + QUIZ EDITOR (4 options) -------- */
-
   function openLessonEditor(courseId, lessonId) {
     state.editingLessonCourseId = courseId;
     state.editingLessonId = lessonId;
@@ -2005,7 +2049,6 @@
       optionsEn:["","","",""], optionsAm:["","","",""],
       correctIndex:0
     };
-    // Pad existing 3-option quizzes to 4 slots so the editor shows all four fields
     const optsEn = (quiz.optionsEn || []).concat(["","","",""]).slice(0,4);
     const optsAm = (quiz.optionsAm || []).concat(["","","",""]).slice(0,4);
 
@@ -2096,7 +2139,6 @@
         showToast("Quiz needs at least 3 filled options (EN).", "error");
         return;
       }
-      // Option 4 is symmetric: fill both EN and AM, or neither
       if ((optsEn[3] && !optsAm[3]) || (!optsEn[3] && optsAm[3])) {
         showToast("Option 4 must be filled in both EN and AM — or left blank in both.", "error");
         return;
@@ -2144,6 +2186,7 @@
     state.editingLessonCourseId = null;
     renderApp();
     showToast("Lesson saved.", "success");
+    scheduleAutoSync();  // ← AUTO-SYNC
   }
 
   function deleteLesson(courseId, lessonId) {
@@ -2154,6 +2197,7 @@
     saveCourses();
     renderApp();
     showToast("Lesson deleted.", "info");
+    scheduleAutoSync();  // ← AUTO-SYNC
   }
 
   /* ---------------- STUDENTS ---------------- */
@@ -2200,9 +2244,29 @@
 
   /* ---------------- BACKEND ---------------- */
   function renderAdminBackendTab(isAm) {
+    const configured = !!(state.backendUrl && state.backendUrl.trim());
     return `
       <div class="space-y-4">
         <h2 class="text-lg font-extrabold text-slate-900">${isAm ? "ባክኤንድ እና ደመና ማመሳሰል" : "Backend & Cloud Sync"}</h2>
+
+        ${configured ? `
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
+            <i class="fa-solid fa-arrows-rotate text-emerald-600 mt-0.5"></i>
+            <div class="text-sm text-emerald-900">
+              <p class="font-bold">Auto-sync is ON</p>
+              <p class="text-xs mt-0.5">Every save, edit, or delete automatically pushes to your Google Sheet 1.5 s later. Manual buttons below still work if you need to force a push or pull.</p>
+            </div>
+          </div>
+        ` : `
+          <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200 flex items-start gap-3">
+            <i class="fa-solid fa-database text-slate-500 mt-0.5"></i>
+            <div class="text-sm text-slate-700">
+              <p class="font-bold">Local-only mode</p>
+              <p class="text-xs mt-0.5">Paste your Apps Script Web App URL below to enable auto-sync.</p>
+            </div>
+          </div>
+        `}
+
         <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
           <p class="text-sm text-slate-600">${isAm ? "የGoogle Apps Script Web App URL እዚህ ያስገቡ።" : "Enter your Google Apps Script Web App URL below."}</p>
           <input id="backend-url-input" type="url" value="${escapeAttr(state.backendUrl)}"
@@ -2217,6 +2281,7 @@
             <strong>Setup:</strong> Deploy <code>Code.gs</code> as a Web App (Execute as: Me, Who has access: Anyone). Paste the URL here.
           </div>
         </div>
+
         <div class="bg-white rounded-2xl border border-slate-200 p-5">
           <h3 class="font-bold text-sm text-slate-900 mb-2">${isAm ? "የአስተዳዳሪ መለያ" : "Admin Credentials"}</h3>
           <p class="text-xs text-slate-600">Email: <code class="bg-slate-100 px-1.5 py-0.5 rounded">${escapeHtml(ADMIN_CREDENTIALS.email)}</code></p>
@@ -2229,13 +2294,17 @@
     const url = (document.getElementById("backend-url-input").value || "").trim();
     state.backendUrl = url;
     localStorage.setItem(STORAGE_KEYS.BACKEND_URL, url);
-    showToast("Backend URL saved.", "success");
+    autoSyncLastResult = null;
+    if (!url) { // turning off auto-sync
+      if (autoSyncTimer) { clearTimeout(autoSyncTimer); autoSyncTimer = null; }
+    }
+    showToast(url ? "Backend URL saved — auto-sync enabled." : "Backend URL cleared — local-only mode.", "success");
     renderApp();
   }
 
-  /*************************************************************************
+  /* ============================================================
    * 16. CUSTOM PAGE RENDERER
-   *************************************************************************/
+   * ============================================================ */
   function renderCustomPageView(slug) {
     const isAm = state.lang === "am";
     const page = state.customPages.find(p => p.slug === slug);
@@ -2273,9 +2342,9 @@
       </div>`;
   }
 
-  /*************************************************************************
+  /* ============================================================
    * 17. INIT
-   *************************************************************************/
+   * ============================================================ */
   document.addEventListener("DOMContentLoaded", () => {
     document.documentElement.lang = state.lang === "am" ? "am" : "en";
     updateStaticTranslations();
