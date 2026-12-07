@@ -405,6 +405,11 @@
     editingCourseId: null,
     editingLessonId: null,
     editingLessonCourseId: null,
+    bulkImportCourseId: null,
+    bulkImportText: "",
+    bulkImportPreview: null,
+    bulkImportError: "",
+    bulkImportFormat: "html",
     studentSearchQuery: ""
   };
 
@@ -419,18 +424,10 @@
     : localStorage.removeItem(STORAGE_KEYS.SESSION);
 
   /* ============================================================
-   * 4. BACKEND SYNC  (incl. AUTO-SYNC on save)
-   *
-   *  - scheduleAutoSync() debounces rapid edits into ONE push
-   *    1.5 s after the last change. Silent; no toast spam.
-   *  - Manual "Push to Cloud" / "Pull from Cloud" still work.
-   *  - Learner-side actions (markLessonComplete / submitLmsQuiz)
-   *    keep using the lightweight syncLearnerRecord action.
-   *  - Never touches user configuration (localStorage keys,
-   *    admin credentials, backend URL, session, learner records).
+   * 4. BACKEND SYNC (incl. AUTO-SYNC on save)
    * ============================================================ */
   let autoSyncTimer = null;
-  let autoSyncLastResult = null; // {ok:boolean, at:ISOString}
+  let autoSyncLastResult = null;
 
   async function callBackendApi(payload) {
     if (!state.backendUrl || !state.backendUrl.trim()) return { ok:false, offline:true };
@@ -443,18 +440,11 @@
     } catch (err) { console.warn("Backend call failed:", err); return { ok:false, error:err.message }; }
   }
 
-  /**
-   * Fire-and-forget debounced auto-sync.
-   * - Skipped entirely if no backend URL is configured.
-   * - Batches multiple rapid saves into a single push.
-   * - Runs silently (no toast) — the header badge shows progress.
-   */
   function scheduleAutoSync() {
     if (!state.backendUrl || !state.backendUrl.trim()) return;
     if (autoSyncTimer) clearTimeout(autoSyncTimer);
     autoSyncTimer = setTimeout(() => {
       autoSyncTimer = null;
-      // Skip if a manual push is already running
       if (state.backendSyncing) { scheduleAutoSync(); return; }
       pushFullStateToBackend(true);
     }, 1500);
@@ -490,7 +480,6 @@
       if (!silent) showToast("Saved locally. Configure a Backend URL (Admin → Backend) to sync across devices.", "info");
       return;
     }
-    // Cancel any pending auto-sync to avoid a double push.
     if (autoSyncTimer) { clearTimeout(autoSyncTimer); autoSyncTimer = null; }
 
     state.backendSyncing = true; updateHeaderAndUrlBar();
@@ -615,7 +604,6 @@
       if (state.backendSyncing) {
         badge.innerHTML = `<i class="fa-solid fa-arrows-rotate fa-spin text-[10px] text-amber-400"></i><span>Syncing…</span>`;
       } else if (state.backendUrl) {
-        // Show last sync result if we have one
         if (autoSyncLastResult) {
           const okIcon = autoSyncLastResult.ok ? "fa-cloud-check text-emerald-400" : "fa-cloud-exclamation text-rose-400";
           badge.innerHTML = `<i class="fa-solid ${okIcon} text-[10px]"></i><span>Cloud API Connected</span>`;
@@ -1285,7 +1273,6 @@
     const rec = getUserRecord(state.currentUser.id);
     if (!rec.completedLessons.includes(lessonId)) rec.completedLessons.push(lessonId);
     saveLearnerRecords();
-    // Learner-side action: targeted syncLearnerRecord — no admin auto-sync
     callBackendApi({ action:"syncLearnerRecord", userId: state.currentUser.id, record: rec });
     showToast("Lesson marked complete!", "success");
     renderApp();
@@ -1303,7 +1290,6 @@
     rec.quizScores = rec.quizScores || {};
     rec.quizScores[lessonId] = { scorePct, attemptedAt: new Date().toISOString() };
     saveLearnerRecords();
-    // Learner-side action: targeted syncLearnerRecord — no admin auto-sync
     callBackendApi({ action:"syncLearnerRecord", userId: state.currentUser.id, record: rec });
     showToast(correct ? "Correct! Score saved." : "Score saved. Review and try again.", correct ? "success" : "info");
     renderApp();
@@ -1543,7 +1529,7 @@
             ${backendConfigured
               ? `<span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold"><i class="fa-solid fa-arrows-rotate text-emerald-600"></i>${isAm ? "ራስ-ሰር ማመሳሰል በርቷል" : "Auto-sync ON"}</span>`
               : `<span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 text-xs font-bold"><i class="fa-solid fa-database"></i>${isAm ? "የአካባቢ ብቻ" : "Local only"}</span>`}
-            <button onclick="pushFullStateToBackend()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow flex items-center gap-1.5" title="${isAm ? "አሁን ወደ ደመና ላክ" : "Push now"}"><i class="fa-solid fa-cloud-arrow-up"></i>${isAm ? "ወደ ደመና ላክ" : "Push to Cloud"}</button>
+            <button onclick="pushFullStateToBackend()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow flex items-center gap-1.5"><i class="fa-solid fa-cloud-arrow-up"></i>${isAm ? "ወደ ደመና ላክ" : "Push to Cloud"}</button>
             <button onclick="adminLogout()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold shadow flex items-center gap-1.5"><i class="fa-solid fa-right-from-bracket"></i>${isAm ? "ውጣ" : "Sign Out"}</button>
           </div>
         </div>
@@ -1572,6 +1558,7 @@
       case "backend":  base = renderAdminBackendTab(isAm); break;
       default:         base = renderAdminPostsTab(isAm);
     }
+
     if (state.editingLessonId && state.editingLessonCourseId) {
       const course = state.courses.find(c => c.id === state.editingLessonCourseId);
       if (course) {
@@ -1579,6 +1566,14 @@
         base += renderLessonEditor(isAm, course, lesson);
       }
     }
+
+    if (state.bulkImportCourseId) {
+      const course = state.courses.find(c => c.id === state.bulkImportCourseId);
+      if (course) {
+        base += renderBulkLessonImporter(isAm, course);
+      }
+    }
+
     return base;
   }
 
@@ -1681,7 +1676,7 @@
     state.editingMaterialId = null;
     renderApp();
     showToast("Post saved", "success");
-    scheduleAutoSync();  // ← AUTO-SYNC
+    scheduleAutoSync();
   }
 
   function deleteMaterial(id) {
@@ -1689,7 +1684,7 @@
     state.materials = state.materials.filter(m => m.id !== id);
     saveMaterials(); renderApp();
     showToast("Post deleted", "info");
-    scheduleAutoSync();  // ← AUTO-SYNC
+    scheduleAutoSync();
   }
 
   /* ---------------- PAGES ---------------- */
@@ -1803,7 +1798,7 @@
     else { const i = state.customPages.findIndex(p => p.id === existing.id); state.customPages[i] = obj; }
     saveCustomPages(); state.editingPageId = null; renderApp();
     showToast("Page saved", "success");
-    scheduleAutoSync();  // ← AUTO-SYNC
+    scheduleAutoSync();
   }
 
   function deleteCustomPage(id) {
@@ -1811,7 +1806,7 @@
     state.customPages = state.customPages.filter(p => p.id !== id);
     saveCustomPages(); renderApp();
     showToast("Page deleted", "info");
-    scheduleAutoSync();  // ← AUTO-SYNC
+    scheduleAutoSync();
   }
 
   function startEditCustomPage(id) { state.editingPageId = id; state.adminTab = "pages"; }
@@ -1879,7 +1874,7 @@
     else { const i = state.customLinks.findIndex(l => l.id === existing.id); state.customLinks[i] = obj; }
     saveCustomLinks(); state.editingLinkId = null; renderApp();
     showToast("Link saved", "success");
-    scheduleAutoSync();  // ← AUTO-SYNC
+    scheduleAutoSync();
   }
 
   function deleteCustomLink(id) {
@@ -1887,7 +1882,7 @@
     state.customLinks = state.customLinks.filter(l => l.id !== id);
     saveCustomLinks(); renderApp();
     showToast("Link deleted", "info");
-    scheduleAutoSync();  // ← AUTO-SYNC
+    scheduleAutoSync();
   }
 
   /* ---------------- COURSES + LESSONS ---------------- */
@@ -1911,6 +1906,7 @@
                 <p class="text-xs text-slate-500 mt-0.5">${c.lessons.length} ${isAm ? "ትምህርቶች" : "lessons"}</p>
               </div>
               <div class="flex gap-1 shrink-0">
+                <button onclick="openBulkLessonImporter('${c.id}')" class="p-2 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-700" title="Bulk add lessons"><i class="fa-solid fa-file-import text-xs"></i></button>
                 <button onclick="state.editingCourseId = '${c.id}'; renderApp();" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200"><i class="fa-solid fa-pen text-xs"></i></button>
                 <button onclick="deleteCourse('${c.id}')" class="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700"><i class="fa-solid fa-trash text-xs"></i></button>
               </div>
@@ -1953,14 +1949,20 @@
                   <p class="text-sm font-bold text-slate-900">Course Lessons &amp; Quizzes</p>
                   <p class="text-[11px] text-slate-500">Only registered, logged-in learners can view these.</p>
                 </div>
-                <button onclick="openLessonEditor('${c.id}', 'new')"
-                  class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0">
-                  <i class="fa-solid fa-plus mr-1"></i>Add Lesson
-                </button>
+                <div class="flex gap-1 shrink-0">
+                  <button onclick="openLessonEditor('${c.id}', 'new')"
+                    class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                    <i class="fa-solid fa-plus mr-1"></i>Add Lesson
+                  </button>
+                  <button onclick="openBulkLessonImporter('${c.id}')"
+                    class="px-3 py-1.5 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">
+                    <i class="fa-solid fa-file-import mr-1"></i>Bulk Add
+                  </button>
+                </div>
               </div>
               <div class="space-y-1 max-h-60 overflow-y-auto pr-1">
                 ${c.lessons.length === 0
-                  ? `<p class="text-xs text-slate-500 py-3 text-center">No lessons yet — click "Add Lesson" to create one.</p>`
+                  ? `<p class="text-xs text-slate-500 py-3 text-center">No lessons yet — click "Add Lesson" or "Bulk Add" to create one.</p>`
                   : c.lessons.map((l, i) => `
                     <div class="flex items-center justify-between gap-2 p-2 bg-slate-50 rounded-lg border border-slate-200">
                       <div class="min-w-0">
@@ -2013,7 +2015,7 @@
     else { const i = state.courses.findIndex(c => c.id === existing.id); state.courses[i] = obj; }
     saveCourses(); state.editingCourseId = null; renderApp();
     showToast("Course saved", "success");
-    scheduleAutoSync();  // ← AUTO-SYNC
+    scheduleAutoSync();
   }
 
   function deleteCourse(id) {
@@ -2021,10 +2023,10 @@
     state.courses = state.courses.filter(c => c.id !== id);
     saveCourses(); renderApp();
     showToast("Course deleted", "info");
-    scheduleAutoSync();  // ← AUTO-SYNC
+    scheduleAutoSync();
   }
 
-  /* -------- LESSON + QUIZ EDITOR (4 options) -------- */
+  /* -------- LESSON EDITOR (4 options) -------- */
   function openLessonEditor(courseId, lessonId) {
     state.editingLessonCourseId = courseId;
     state.editingLessonId = lessonId;
@@ -2131,14 +2133,8 @@
       const optsEn = [0,1,2,3].map(i => document.getElementById("lesson-optEn-" + i).value.trim());
       const optsAm = [0,1,2,3].map(i => document.getElementById("lesson-optAm-" + i).value.trim());
 
-      if (!qEn) {
-        showToast("Quiz needs a question.", "error");
-        return;
-      }
-      if (!optsEn[0] || !optsEn[1] || !optsEn[2]) {
-        showToast("Quiz needs at least 3 filled options (EN).", "error");
-        return;
-      }
+      if (!qEn) { showToast("Quiz needs a question.", "error"); return; }
+      if (!optsEn[0] || !optsEn[1] || !optsEn[2]) { showToast("Quiz needs at least 3 filled options (EN).", "error"); return; }
       if ((optsEn[3] && !optsAm[3]) || (!optsEn[3] && optsAm[3])) {
         showToast("Option 4 must be filled in both EN and AM — or left blank in both.", "error");
         return;
@@ -2186,7 +2182,7 @@
     state.editingLessonCourseId = null;
     renderApp();
     showToast("Lesson saved.", "success");
-    scheduleAutoSync();  // ← AUTO-SYNC
+    scheduleAutoSync();
   }
 
   function deleteLesson(courseId, lessonId) {
@@ -2197,7 +2193,389 @@
     saveCourses();
     renderApp();
     showToast("Lesson deleted.", "info");
-    scheduleAutoSync();  // ← AUTO-SYNC
+    scheduleAutoSync();
+  }
+
+  /* ============================================================
+   * BULK LESSON IMPORTER
+   * ============================================================ */
+  function openBulkLessonImporter(courseId) {
+    state.bulkImportCourseId = courseId;
+    state.bulkImportText = "";
+    state.bulkImportPreview = null;
+    state.bulkImportError = "";
+    state.bulkImportFormat = "html";
+    renderApp();
+  }
+
+  function closeBulkLessonImporter() {
+    state.bulkImportCourseId = null;
+    state.bulkImportText = "";
+    state.bulkImportPreview = null;
+    state.bulkImportError = "";
+    renderApp();
+  }
+
+  function setBulkFormat(format) {
+    state.bulkImportFormat = format;
+    state.bulkImportText = "";
+    state.bulkImportPreview = null;
+    state.bulkImportError = "";
+    renderApp();
+  }
+
+  function bulkImportInputChanged(ta) {
+    state.bulkImportText = ta.value;
+    state.bulkImportPreview = null;
+    state.bulkImportError = "";
+    const panel = document.getElementById("bulk-import-preview-panel");
+    if (panel) panel.innerHTML = "";
+    const btn = document.getElementById("bulk-import-btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.className = "px-4 py-2 rounded-xl text-white text-xs font-bold bg-slate-300 cursor-not-allowed";
+      btn.innerHTML = '<i class="fa-solid fa-file-import mr-1"></i>Import All';
+    }
+  }
+
+  const BULK_HTML_EXAMPLE = `<lesson title-en="1. Exclusive Breastfeeding" title-am="1. ብቸኛ ጡት ማጥባት" duration="10 min">
+  <summary-en>Feed exclusively on breast milk for the first 6 months.</summary-en>
+  <summary-am>ለመጀመሪያዎቹ 6 ወራት ብቸኛ ጡት ወተት ብቻ ይስጡ።</summary-am>
+  <body-en>
+    <p>Your existing lesson HTML body goes here. Tables, headings, lists, and callout divs all work.</p>
+  </body-en>
+  <body-am>
+    <p>የእርስዎ የትምህርት ይዘት HTML እዚህ ይሄዳል።</p>
+  </body-am>
+  <quiz question-en="For the first 6 months, what should a healthy newborn receive?" question-am="ለመጀመሪያዎቹ 6 ወራት ጤናማ ጨቅላ ሕፃን ምን ማግኘት አለበት?" correct="1">
+    <option-en>Exclusive breast milk only</option-en>
+    <option-am>የእናት ጡት ወተት ብቻ</option-am>
+    <option-en>Breast milk plus water</option-en>
+    <option-am>ጡት ገበው ውሃ</option-am>
+    <option-en>Cow milk</option-en>
+    <option-am>የላም ወተት</option-am>
+    <option-en>Tea</option-en>
+    <option-am>ሻይ</option-am>
+  </quiz>
+</lesson>
+
+<lesson title-en="2. Recognizing Newborn Danger Signs" title-am="2. የጨቅላ ሕፃናት አደገኛ ምልክቶችን መለየት" duration="14 min">
+  <summary-en>Learn the nine danger signs every parent must know.</summary-en>
+  <summary-am>እያንዳንዱ ወላጅ ማወቅ ያለበትን ዘጠኝ አደገኛ ምልክቶች ይማሩ።</summary-am>
+  <body-en>
+    <p>Newborns cannot tell you when something is wrong — recognize the signs early.</p>
+  </body-en>
+  <body-am>
+    <p>ጨቅላ ሕፃናት ችግር ሲኖር ሊነግሩዎት አይችሉም — ምልክቶችን በጊዜ ይለዩ።</p>
+  </body-am>
+  <quiz question-en="What should you do if you see a newborn danger sign?" question-am="የጨቅላ ሕፃን አደገኛ ምልክት ካዩ ምን ማድረግ አለብዎት?" correct="2">
+    <option-en>Wait 3 days to see if it passes</option-en>
+    <option-am>3 ቀን መጠበቅ</option-am>
+    <option-en>Go to a health facility immediately</option-en>
+    <option-am>ወዲያውኑ ወደ ጤና ተቋም ይሂዱ</option-am>
+    <option-en>Give traditional herbs at home</option-en>
+    <option-am>በቤት ውስጥ ባህላዊ መድሃኒት ይስጡ</option-am>
+    <option-en>Wait for the next scheduled visit</option-en>
+    <option-am>ለሚቀጥለው የተያዘ ጉብኝት ይጠብቁ</option-am>
+  </quiz>
+</lesson>`;
+
+  const BULK_JSON_EXAMPLE = `[
+  {
+    "titleEn": "1. Preparation for Birth",
+    "titleAm": "1. ለወሊድ ዝግጅት",
+    "duration": "12 min",
+    "bodyEn": "<p>Ensure a warm delivery room (&ge;25°C).</p>",
+    "bodyAm": "<p>ሞቃት የወሊድ ክፍል (≥25°C) ያረጋግጡ።</p>",
+    "quiz": {
+      "questionEn": "What is the minimum recommended delivery room temperature?",
+      "questionAm": "የሚመከር አነስተኛ የወሊድ ክፍል ሙቀት ስንት ነው?",
+      "optionsEn": ["18°C", "25°C", "15°C", "30°C"],
+      "optionsAm": ["18°C", "25°C", "15°C", "30°C"],
+      "correctIndex": 1
+    }
+  }
+]`;
+
+  function insertBulkExample() {
+    const ta = document.getElementById("bulk-import-textarea");
+    if (!ta) return;
+    const example = state.bulkImportFormat === "json" ? BULK_JSON_EXAMPLE : BULK_HTML_EXAMPLE;
+    ta.value = example;
+    state.bulkImportText = example;
+    validateBulkImport();
+  }
+
+  function parseBulkHtml(text) {
+    const doc = new DOMParser().parseFromString(text, "text/html");
+    const lessonNodes = Array.from(doc.body.children).filter(el => el.tagName.toLowerCase() === "lesson");
+    return lessonNodes.map(lessonEl => {
+      const getAttr = (n) => lessonEl.getAttribute(n) || "";
+      const getText = (n) => { const el = lessonEl.querySelector(n); return el ? el.textContent.trim() : ""; };
+      const getHtml = (n) => { const el = lessonEl.querySelector(n); return el ? el.innerHTML.trim() : ""; };
+
+      let quiz = null;
+      const quizEl = lessonEl.querySelector("quiz");
+      if (quizEl) {
+        const correctStr = quizEl.getAttribute("correct") || "1";
+        const correctRaw = parseInt(correctStr, 10);
+        const correctIndex = (isNaN(correctRaw) ? 1 : correctRaw) - 1;
+        quiz = {
+          questionEn: quizEl.getAttribute("question-en") || "",
+          questionAm: quizEl.getAttribute("question-am") || "",
+          optionsEn: Array.from(quizEl.querySelectorAll("option-en")).map(el => el.textContent.trim()),
+          optionsAm: Array.from(quizEl.querySelectorAll("option-am")).map(el => el.textContent.trim()),
+          correctIndex: Math.max(0, correctIndex)
+        };
+      }
+
+      return {
+        titleEn: getAttr("title-en"),
+        titleAm: getAttr("title-am"),
+        duration: getAttr("duration"),
+        videoUrl: getAttr("video-url"),
+        summaryEn: getText("summary-en"),
+        summaryAm: getText("summary-am"),
+        bodyEn: getHtml("body-en"),
+        bodyAm: getHtml("body-am"),
+        quiz
+      };
+    });
+  }
+
+  function parseBulkJson(text) {
+    const parsed = JSON.parse(text);
+    return Array.isArray(parsed) ? parsed : [parsed];
+  }
+
+  function validateBulkLessons(lessons, course) {
+    const errors = [];
+    const validLessons = [];
+    const duplicates = [];
+    const existingTitles = new Set((course?.lessons || []).map(l => (l.titleEn || "").trim().toLowerCase()));
+
+    lessons.forEach((raw, i) => {
+      const prefix = `Lesson ${i + 1}: `;
+      const errs = [];
+
+      if (!raw || typeof raw !== "object") { errors.push(prefix + "not a valid lesson object."); return; }
+      if (!raw.titleEn || typeof raw.titleEn !== "string") { errs.push(prefix + "titleEn is required."); }
+
+      if (raw.quiz) {
+        const q = raw.quiz;
+        if (!q.questionEn) errs.push(prefix + "quiz.questionEn is required.");
+        if (!Array.isArray(q.optionsEn) || q.optionsEn.length < 3 || q.optionsEn.length > 4) {
+          errs.push(prefix + "quiz.optionsEn must have 3 or 4 options (found " + (q.optionsEn ? q.optionsEn.length : 0) + ").");
+        } else if (q.optionsEn.some(o => typeof o !== "string" || !o.trim())) {
+          errs.push(prefix + "quiz.optionsEn cannot contain empty entries.");
+        }
+        if (q.optionsAm && Array.isArray(q.optionsAm) && q.optionsEn && q.optionsAm.length !== q.optionsEn.length) {
+          errs.push(prefix + "quiz.optionsAm length must match optionsEn.");
+        }
+        if (typeof q.correctIndex !== "number" || q.correctIndex < 0 || (q.optionsEn && q.correctIndex >= q.optionsEn.length)) {
+          errs.push(prefix + "quiz.correctIndex must be a valid 0-based index.");
+        }
+      }
+
+      if (errs.length) { errors.push(...errs); return; }
+
+      const titleKey = raw.titleEn.trim().toLowerCase();
+      if (existingTitles.has(titleKey)) { duplicates.push(raw.titleEn); return; }
+
+      let quiz = null;
+      if (raw.quiz) {
+        const optsEn = raw.quiz.optionsEn || [];
+        const optsAm = (Array.isArray(raw.quiz.optionsAm) && raw.quiz.optionsAm.length === optsEn.length)
+          ? raw.quiz.optionsAm
+          : optsEn.map(() => "");
+        quiz = {
+          questionEn: raw.quiz.questionEn || "",
+          questionAm: raw.quiz.questionAm || "",
+          optionsEn: optsEn.slice(0, 4),
+          optionsAm: optsAm.slice(0, 4),
+          correctIndex: raw.quiz.correctIndex || 0
+        };
+      }
+
+      validLessons.push({
+        id: "l-" + Date.now() + "-" + i + "-" + Math.random().toString(36).slice(2, 6),
+        titleEn: raw.titleEn || "",
+        titleAm: raw.titleAm || "",
+        duration: raw.duration || "",
+        videoUrl: raw.videoUrl || "",
+        summaryEn: raw.summaryEn || "",
+        summaryAm: raw.summaryAm || "",
+        bodyEn: raw.bodyEn || "",
+        bodyAm: raw.bodyAm || "",
+        quiz
+      });
+    });
+
+    return { validLessons, errors, duplicates };
+  }
+
+  function validateBulkImport() {
+    const ta = document.getElementById("bulk-import-textarea");
+    const text = ta ? ta.value : state.bulkImportText;
+    state.bulkImportText = text;
+    state.bulkImportError = "";
+    state.bulkImportPreview = null;
+
+    if (!text || !text.trim()) {
+      state.bulkImportError = "Please paste content first.";
+      renderApp();
+      return;
+    }
+
+    let rawLessons;
+    try {
+      rawLessons = state.bulkImportFormat === "json" ? parseBulkJson(text) : parseBulkHtml(text);
+    } catch (err) {
+      state.bulkImportError = (state.bulkImportFormat === "json" ? "JSON parse error: " : "HTML parse error: ") + err.message;
+      renderApp();
+      return;
+    }
+
+    if (!rawLessons || rawLessons.length === 0) {
+      state.bulkImportError = "No lessons detected. Make sure you have at least one <lesson>...</lesson> block (HTML) or a JSON array of objects.";
+      renderApp();
+      return;
+    }
+
+    const course = state.courses.find(c => c.id === state.bulkImportCourseId);
+    const result = validateBulkLessons(rawLessons, course);
+    state.bulkImportPreview = result;
+    renderApp();
+  }
+
+  function importBulkLessons() {
+    const course = state.courses.find(c => c.id === state.bulkImportCourseId);
+    const preview = state.bulkImportPreview;
+    if (!course) { showToast("Course not found.", "error"); return; }
+    if (!preview || !preview.validLessons || preview.validLessons.length === 0) {
+      showToast("No valid lessons to import.", "error"); return;
+    }
+    if (preview.errors && preview.errors.length > 0) {
+      showToast("Please fix validation errors first.", "error"); return;
+    }
+    const count = preview.validLessons.length;
+    course.lessons.push(...preview.validLessons);
+    saveCourses();
+    const skipped = preview.duplicates ? preview.duplicates.length : 0;
+    closeBulkLessonImporter();
+    showToast(
+      `Added ${count} lesson(s) to ${course.code}.` + (skipped ? ` Skipped ${skipped} duplicate(s).` : ""),
+      "success"
+    );
+    scheduleAutoSync();
+  }
+
+  function renderBulkLessonImporter(isAm, course) {
+    const preview = state.bulkImportPreview;
+    const isHtml = state.bulkImportFormat === "html";
+    const canImport = preview && preview.validLessons && preview.validLessons.length > 0 && (!preview.errors || preview.errors.length === 0);
+
+    return `
+      <div class="fixed inset-0 z-[70] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-6 my-8 shadow-2xl space-y-3 max-h-[92vh] overflow-y-auto">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">
+                ${isAm ? "ብዙ ትምህርቶችን በአንድ ጊዜ ጨምር" : "Bulk Add Lessons"}
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Course: <strong>${escapeHtml(course.code)} — ${escapeHtml(isAm ? course.titleAm : course.titleEn)}</strong>
+              </p>
+            </div>
+            <button onclick="closeBulkLessonImporter()" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+            <button onclick="setBulkFormat('html')" class="flex-1 py-2 rounded-lg text-xs font-bold ${isHtml ? "bg-white text-brand-700 shadow-sm" : "text-slate-600"}">
+              <i class="fa-brands fa-html5 mr-1"></i>HTML format
+            </button>
+            <button onclick="setBulkFormat('json')" class="flex-1 py-2 rounded-lg text-xs font-bold ${!isHtml ? "bg-white text-brand-700 shadow-sm" : "text-slate-600"}">
+              <i class="fa-solid fa-code mr-1"></i>JSON format
+            </button>
+          </div>
+
+          ${isHtml ? `
+            <div class="p-3 rounded-xl bg-brand-50 border border-brand-200 text-xs text-brand-900 space-y-1">
+              <p class="font-bold"><i class="fa-solid fa-lightbulb mr-1"></i>HTML format</p>
+              <p>Paste one or more <code>&lt;lesson&gt;…&lt;/lesson&gt;</code> blocks. Each becomes a new lesson.</p>
+              <p class="text-brand-700"><strong>Lesson attributes:</strong> <code>title-en</code> (required), <code>title-am</code>, <code>duration</code>, <code>video-url</code>.</p>
+              <p class="text-brand-700"><strong>Lesson children:</strong> <code>&lt;summary-en&gt;</code>, <code>&lt;summary-am&gt;</code>, <code>&lt;body-en&gt;</code>, <code>&lt;body-am&gt;</code>, <code>&lt;quiz&gt;</code>.</p>
+              <p class="text-brand-700"><strong>Quiz children:</strong> paired <code>&lt;option-en&gt;</code> / <code>&lt;option-am&gt;</code> (3–4 pairs) plus <code>correct="1"</code> (1-indexed).</p>
+            </div>
+          ` : `
+            <div class="p-3 rounded-xl bg-brand-50 border border-brand-200 text-xs text-brand-900 space-y-1">
+              <p class="font-bold"><i class="fa-solid fa-lightbulb mr-1"></i>JSON format</p>
+              <p>Paste a JSON array of lesson objects. Each becomes a new lesson.</p>
+              <p class="text-brand-700"><strong>Keys:</strong> <code>titleEn</code> (required), <code>titleAm</code>, <code>duration</code>, <code>videoUrl</code>, <code>summaryEn/Am</code>, <code>bodyEn/Am</code>, <code>quiz</code>.</p>
+              <p class="text-brand-700"><strong>Quiz keys:</strong> <code>questionEn</code>, <code>questionAm</code>, <code>optionsEn</code> (3–4), <code>optionsAm</code> (same length), <code>correctIndex</code> (0-based).</p>
+            </div>
+          `}
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="insertBulkExample()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+              <i class="fa-solid fa-file-code mr-1"></i>Insert Example
+            </button>
+            <button onclick="validateBulkImport()" class="px-3 py-1.5 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">
+              <i class="fa-solid fa-check-circle mr-1"></i>Validate &amp; Preview
+            </button>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-700">${isHtml ? "HTML Input" : "JSON Input"}</label>
+            <textarea id="bulk-import-textarea" rows="14"
+              oninput="bulkImportInputChanged(this)"
+              placeholder="${isHtml ? "Paste <lesson> blocks here, or click Insert Example" : "Paste a JSON array here, or click Insert Example"}"
+              class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50">${escapeHtml(state.bulkImportText || "")}</textarea>
+          </div>
+
+          ${state.bulkImportError ? `
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs">
+              <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Error</p>
+              <p class="mt-0.5 font-mono break-all">${escapeHtml(state.bulkImportError)}</p>
+            </div>
+          ` : ""}
+
+          <div id="bulk-import-preview-panel">
+            ${preview ? `
+              ${preview.errors && preview.errors.length ? `
+                <div class="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs space-y-1">
+                  <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${preview.errors.length} validation error(s)</p>
+                  <ul class="list-disc list-inside font-mono space-y-0.5 break-all">
+                    ${preview.errors.map(e => `<li>${escapeHtml(e)}</li>`).join("")}
+                  </ul>
+                </div>
+              ` : ""}
+              ${preview.validLessons && preview.validLessons.length ? `
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs">
+                  <p class="font-bold"><i class="fa-solid fa-check-circle mr-1"></i>${preview.validLessons.length} lesson(s) ready to import</p>
+                  <ul class="list-disc list-inside mt-1 space-y-0.5">
+                    ${preview.validLessons.slice(0, 8).map(l => `<li>${escapeHtml(l.titleEn)}${l.quiz ? " — quiz: " + l.quiz.optionsEn.length + " options" : " — no quiz"}</li>`).join("")}
+                    ${preview.validLessons.length > 8 ? `<li class="text-slate-500">… and ${preview.validLessons.length - 8} more</li>` : ""}
+                  </ul>
+                  ${preview.duplicates && preview.duplicates.length ? `
+                    <p class="mt-2 text-amber-800"><i class="fa-solid fa-copy mr-1"></i>${preview.duplicates.length} duplicate(s) skipped: ${preview.duplicates.map(escapeHtml).join(", ")}</p>
+                  ` : ""}
+                </div>
+              ` : ""}
+            ` : ""}
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2 border-t border-slate-200">
+            <button onclick="closeBulkLessonImporter()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Cancel</button>
+            <button id="bulk-import-btn" onclick="importBulkLessons()" ${canImport ? "" : "disabled"}
+              class="px-4 py-2 rounded-xl text-white text-xs font-bold ${canImport ? "bg-emerald-600 hover:bg-emerald-700" : "bg-slate-300 cursor-not-allowed"}">
+              <i class="fa-solid fa-file-import mr-1"></i>Import All${canImport ? " (" + preview.validLessons.length + ")" : ""}
+            </button>
+          </div>
+        </div>
+      </div>`;
   }
 
   /* ---------------- STUDENTS ---------------- */
@@ -2295,7 +2673,7 @@
     state.backendUrl = url;
     localStorage.setItem(STORAGE_KEYS.BACKEND_URL, url);
     autoSyncLastResult = null;
-    if (!url) { // turning off auto-sync
+    if (!url) {
       if (autoSyncTimer) { clearTimeout(autoSyncTimer); autoSyncTimer = null; }
     }
     showToast(url ? "Backend URL saved — auto-sync enabled." : "Backend URL cleared — local-only mode.", "success");
