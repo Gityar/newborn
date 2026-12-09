@@ -85,8 +85,7 @@
             <button onclick="setLanguage('en')" id="btn-lang-en" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-brand-700 shadow-sm">EN</button>
             <button onclick="setLanguage('am')" id="btn-lang-am" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900 ethiopic-text">አማርኛ</button>
           </div>
-          <button onclick="pullFromBackendApi()" title="Refresh from cloud"
-                  class="p-2 rounded-xl text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition">
+          <button onclick="pullFromBackendApi()" title="Refresh from cloud" class="p-2 rounded-xl text-slate-500 hover:text-brand-700 hover:bg-brand-50 transition">
             <i class="fa-solid fa-rotate"></i>
           </button>
           <div id="header-auth-area"></div>
@@ -143,10 +142,6 @@
             <span>TenayeNewborn <span class="text-brand-400 font-normal">| ጤናዬ</span></span>
           </div>
           <p class="text-sm text-slate-400 max-w-md leading-relaxed" data-i18n="footerDesc">Accessible, evidence-based newborn health education in Plain English and Amharic for parents, midwives, nurses, and healthcare students.</p>
-          <div class="pt-2 flex flex-wrap gap-2 text-xs">
-            <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">WHO Essential Newborn Care Aligned</span>
-            <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Bilingual EN / አማርኛ</span>
-          </div>
         </div>
         <div>
           <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3" data-i18n="footerLinks">Platform Routes</h4>
@@ -167,6 +162,8 @@
               </a>
             </li>
             <li class="text-xs text-slate-500 pt-1 font-mono">Domain: https://newborns.et</li>
+            <li class="text-xs text-slate-500 font-mono">Host: GitHub Pages + Vercel DNS</li>
+            <li class="text-xs text-slate-500 font-mono">API: Google Apps Script</li>
           </ul>
         </div>
       </div>
@@ -186,13 +183,12 @@
    * ============================================================ */
   const BACKEND_URL_DEFAULT =
     "https://script.google.com/macros/s/AKfycbxlAHoLStwNYEx-S2iGLiGsc2qAp5h1kXO8YdRoWimCUuivOg5-37RHcEyyrbIQHLrqzg/exec";
+  const CANONICAL_ORIGIN = "https://newborns.et";
 
   const I18N = {
     en: {
-      switchPortal:"Switch Portal URL:", userUrlLabel:"User Site (#/)", adminUrlLabel:"Admin Portal (#/admin)",
-      brandTagline:"Plain-Language & Clinical Newborn Care",
       navHome:"Home", navParents:"For Parents", navNurses:"Nurses & Students", navLms:"LMS Courses", navLogin:"LMS Login",
-      listenAudio:"Read Aloud", heroBadge:"Bilingual Health Education • English & አማርኛ",
+      listenAudio:"Read Aloud",
       heroTitle:"Every Newborn Deserves Safe, Gentle, Evidence-Based Care.",
       heroSubtitle:"Clear, practical guidance for parents and families alongside structured clinical modules for nurses and students—available in Plain English and Amharic.",
       ctaParents:"I am a Parent / Family", ctaNurses:"I am a Nurse / Student", ctaLms:"Enter LMS Portal",
@@ -214,15 +210,15 @@
       lmsHeaderSub:"Track your modules, watch video lectures, complete assessments, and generate your certificate.",
       loginTitle:"Sign In to LMS", forgotTitle:"Reset Your Password", createAccountTitle:"Create New Account",
       adminHeaderTitle:"Admin Content, LMS & Backend Studio",
-      adminHeaderSub:"Manage bilingual posts, custom pages, LMS courses, student grades, password resets, and GitHub / Google Apps Script cloud sync.",
-      footerDesc:"Accessible, evidence-based newborn health education in Plain English and Amharic for parents, midwives, nurses, and healthcare students.",
-      footerLinks:"Platform Routes", footerAdminTitle:"Administration & Hosting"
+      adminHeaderSub:"Manage bilingual posts, custom pages, LMS courses, student grades, password resets, and cloud sync.",
+      footerDesc:"Accessible, evidence-based newborn health education in Plain English and Amharic.",
+      footerLinks:"Platform Routes", footerAdminTitle:"Administration & Hosting",
+      saveProgress:"Save Progress", signInToSync:"Sign in to save across devices",
+      saved:"Saved ✓", syncing:"Syncing…"
     },
     am: {
-      switchPortal:"ገጽ ይቀይሩ:", userUrlLabel:"የተጠቃሚ ገጽ (#/)", adminUrlLabel:"የአስተዳዳሪ ገጽ (#/admin)",
-      brandTagline:"ቀላል እና ሳይንሳዊ የጨቅላ ሕፃናት ጤና ትምህርት",
       navHome:"መነሻ", navParents:"ለወላጆች", navNurses:"ለነርሶች እና ተማሪዎች", navLms:"የትምህርት ፖርታል (LMS)", navLogin:"ይግቡ / ይመዝገቡ",
-      listenAudio:"በድምፅ ያዳምጡ", heroBadge:"በሁለት ቋንቋ • English እና አማርኛ",
+      listenAudio:"በድምፅ ያዳምጡ",
       heroTitle:"እያንዳንዱ ጨቅላ ሕፃን ደህንነቱ የተጠበቀ እና ሳይንሳዊ እንክብካቤ ይገባዋል።",
       heroSubtitle:"ለወላጆች እና ለቤተሰቦች በቀላል አማርኛ የተዘጋጀ ምክር፣ እንዲሁም ለነርሶች እና ለጤና ተማሪዎች የተዘጋጁ ሙያዊ ስልጠናዎች።",
       ctaParents:"ወላጅ / ቤተሰብ ነኝ", ctaNurses:"ነርስ / ተማሪ ነኝ", ctaLms:"ወደ LMS ትምህርት ይግቡ",
@@ -230,9 +226,9 @@
       dangerCheckerSubtitle:"በልጅዎ ላይ የሚታይ ምልክት ካለ ከታች ያሉትን ይጫኑ እና አፋጣኝ መመሪያ ያግኙ፦",
       dangerSafeMsg:"ምንም አደገኛ ምልክት አልተመረጠም። ጡት ማጥባትን፣ ሙቀት መጠበቅን እና የእንብርት ንጽህናን ይቀጥሉ።",
       dangerAlertTitle:"አስቸኳይ ማሳሰቢያ፡ ልጅዎን በአስቸኳይ ወደ ጤና ተቋም ይውሰዱ!",
-      dangerAlertBody:"በጨቅላ ሕፃን ላይ አንድ አደገኛ ምልክት እንኳን ከታየ በፍጥነት ለሕይወት አስጊ ሊሆን ይችላል። ወደ ጤና ጣቢያ ወይም ሆስፒታል ሲሄዱ ልጅዎን ከደረትዎ ጋር አጣብቀው ያሙቁት።",
+      dangerAlertBody:"በጨቅላ ሕፃን ላይ አንድ አደገኛ ምልክት እንኳን ከታየ በፍጥነት ለሕይወት አስጊ ሊሆን ይችላል።",
       featuredTitle:"አዳዲስ የትምህርት ጽሑፎች እና ቪዲዮዎች",
-      featuredSubtitle:"በጤና ባለሙያዎች የተዘጋጁ ትምህርቶች። በማንኛውም ጊዜ ወደ እንግሊዝኛ ወይም አማርኛ መቀየር ይችላሉ።",
+      featuredSubtitle:"በጤና ባለሙያዎች የተዘጋጁ ትምህርቶች።",
       readMore:"ሙሉውን ያንብቡ / ቪዲዮ ይመልከቱ",
       parentsHeaderTitle:"የወላጆች እና ቤተሰቦች የጤና ማዕከል",
       parentsHeaderSub:"በመጀመሪያዎቹ 28 ወሳኝ ቀናት ጨቅላ ልጅዎን እንዴት እንደሚንከባከቡ በቀላል ቋንቋ የተዘጋጀ መመሪያ።",
@@ -246,7 +242,9 @@
       adminHeaderTitle:"የአስተዳዳሪ ይዘት፣ LMS እና ባክኤንድ ስቱዲዮ",
       adminHeaderSub:"ጽሑፎችን፣ አዳዲስ ገጾችን፣ የLMS ኮርሶችን፣ የተማሪዎችን ውጤት እና የይለፍ ቃል ዳግም ማስጀመሪያን ያስተዳድሩ።",
       footerDesc:"ለወላጆች፣ ለአዋላጆች፣ ለነርሶች እና ለጤና ተማሪዎች በቀላል እንግሊዝኛ እና በአማርኛ የተዘጋጀ የጨቅላ ሕፃናት ጤና ትምህርት።",
-      footerLinks:"የገጽ አቅጣጫዎች", footerAdminTitle:"አስተዳደር እና ሆስቲንግ"
+      footerLinks:"የገጽ አቅጣጫዎች", footerAdminTitle:"አስተዳደር እና ሆስቲንግ",
+      saveProgress:"ሂደቱን አስቀምጥ", signInToSync:"በሁሉም መሣሪያዎች ለማስቀመጥ ይግቡ",
+      saved:"ተቀምጧል ✓", syncing:"በማመሳሰል ላይ…"
     }
   };
 
@@ -259,38 +257,24 @@
       titleEn:"Kangaroo Mother Care (Skin-to-Skin): Keeping Your Baby Warm",
       titleAm:"የካንጋሮ እናት እንክብካቤ (ቆዳ ለቆዳ)፡ የልጅዎን ሙቀት መጠበቅ",
       summaryEn:"Newborns lose heat 4 times faster than adults. Learn how placing your baby directly on your bare chest regulates temperature, breathing, and bonding.",
-      summaryAm:"ጨቅላ ሕፃናት ከአዋቂዎች በ4 እጥፍ በፍጥነት የሰውነት ሙቀታቸውን ያጣሉ። ልጅዎን በባዶ ደረትዎ ላይ ማስተኛት ሙቀትን እና አተነፋፈስን እንዴት እንደሚያስተካክል ይወቁ።",
-      bodyEn:`<h3>Why Warmth Saves Lives</h3><p>Immediately after birth and during the first weeks of life, babies cannot shiver to warm themselves up. A cold baby uses up vital energy and blood sugar just to stay alive.</p><ul><li><strong>Immediate Skin-to-Skin:</strong> Place the naked baby (wearing only a diaper and warm hat) upright between the mother's or father's bare breasts.</li><li><strong>Cover Both Together:</strong> Wrap a warm blanket or shawl (Netela/Gabi) over both the parent and the baby.</li><li><strong>Delay the First Bath:</strong> Wait at least <strong>24 hours</strong> after birth before giving your baby their first bath.</li></ul>`,
-      bodyAm:`<h3>ሙቀት ለምን ሕይወት ያድናል?</h3><p>ልጅ እንደተወለደ እና በመጀመሪያዎቹ ሳምንታት ውስጥ ሰውነቱን ለማሞቅ መንቀጥቀጥ አይችልም። የበረደው ሕፃን በሕይወት ለመቆየት ሲል ጠቃሚ ኃይሉን እና የደም ስኳሩን ይጨርሳል።</p><ul><li><strong>ወዲያውኑ ቆዳ ለቆዳ ማጣበቅ፡</strong> ዳይፐር እና ኮፍያ ብቻ ያደረገውን ሕፃን በእናት ወይም በአባት ባዶ ደረት መካከል ቀጥ አድርገው ያስተኙት።</li><li><strong>ሁለቱንም አንድ ላይ መሸፈን፡</strong> ወላጅን እና ልጅን አንድ ላይ በሞቀ ብርድ ልብስ ወይም ጋቢ ይሸፍኑ።</li><li><strong>የመጀመሪያውን ገላ መታጠብ ማዘግየት፡</strong> ሕፃኑ ከተወለደ በኋላ ቢያንስ <strong>24 ሰዓት</strong> እስኪሞላው ድረስ ገላውን አያጥቡት።</li></ul>` },
+      summaryAm:"ጨቅላ ሕፃናት ከአዋቂዎች በ4 እጥፍ በፍጥነት የሰውነት ሙቀታቸውን ያጣሉ።",
+      bodyEn:`<h3>Why Warmth Saves Lives</h3><p>Immediately after birth and during the first weeks of life, babies cannot shiver to warm themselves up.</p><ul><li><strong>Immediate Skin-to-Skin:</strong> Place the naked baby upright between the mother's bare breasts.</li><li><strong>Cover Both Together:</strong> Wrap a warm blanket over both parent and baby.</li><li><strong>Delay the First Bath:</strong> Wait at least <strong>24 hours</strong> after birth.</li></ul>`,
+      bodyAm:`<h3>ሙቀት ለምን ሕይወት ያድናል?</h3><p>ልጅ እንደተወለደ ሰውነቱን ለማሞቅ መንቀጥቀጥ አይችልም።</p><ul><li><strong>ወዲያውኑ ቆዳ ለቆዳ ማጣበቅ፡</strong> ሕፃኑን በወላጅ ባዶ ደረት መካከል ያስተኙት።</li><li><strong>ሁለቱንም አንድ ላይ መሸፈን፡</strong> ወላጅን እና ልጅን አንድ ላይ ይሸፍኑ።</li><li><strong>የመጀመሪያውን ገላ መታጠብ ማዘግየት፡</strong> ቢያንስ <strong>24 ሰዓት</strong> እስኪሞላው ድረስ አያጥቡት።</li></ul>` },
     { id:"mat-102", audience:"parents", category:"Nutrition", date:"2026-11-30", duration:"5 min read", videoUrl:"",
       titleEn:"Exclusive Breastfeeding & First Golden Milk (Colostrum)",
       titleAm:"ብቸኛ የእናት ጡት ወተት እና የመጀመሪያው ቢጫ ወተት (እንገር)",
       summaryEn:"Why the thick yellowish first milk is your newborn's very first vaccine, and how to achieve a painless, deep latch.",
-      summaryAm:"ወፍራሙ እና ቢጫው የመጀመሪያ ወተት (እንገር) ለልጅዎ የመጀመሪያው ክትባት የሆነበት ምክንያት እና ትክክለኛ የጡት አያያዝ።",
-      bodyEn:`<h3>Colostrum is Liquid Gold</h3><p>Never throw away the thick yellowish milk produced in the first 2–3 days. It is packed with antibodies that protect your newborn's gut and lungs from deadly infections.</p><ul><li><strong>Start Within 1 Hour:</strong> Begin breastfeeding within the first hour after delivery.</li><li><strong>Nothing Else Needed:</strong> Give <strong>only breast milk</strong> for the first 6 months—no water, no butter, no herbal teas, and no formula unless prescribed.</li><li><strong>Signs of a Good Latch:</strong> Baby's mouth is wide open, chin touches the breast, lower lip is turned outward, and you hear slow, deep swallowing.</li></ul>`,
-      bodyAm:`<h3>እንገር (የመጀመሪያው ወተት) ወርቃማ ነው</h3><p>በመጀመሪያዎቹ 2-3 ቀናት የሚወጣውን ወፍራም ቢጫ ወተት በፍጹም አይጣሉት። የልጅዎን ሆድ እና ሳንባ ከገዳይ ኢንፌክሽኖች የሚከላከሉ ፀረ-ተህዋሲያን አሉት።</p><ul><li><strong>በ1 ሰዓት ውስጥ ይጀምሩ፡</strong> ልጅ እንደተወለደ በመጀመሪያው አንድ ሰዓት ውስጥ ጡት ማጥባት ይጀምሩ።</li><li><strong>ምንም ተጨማሪ ነገር አያስፈልግም፡</strong> ለመጀመሪያዎቹ 6 ወራት <strong>የእናት ጡት ወተት ብቻ</strong> ይስጡ—ውሃ፣ ቅቤ ወይም ሌላ ፈሳሽ አይስጡ።</li><li><strong>የጥሩ አጠባብ ምልክቶች፡</strong> የሕፃኑ አፍ በደንብ የተከፈተ፣ አገጩ ጡትን የነካ፣ የታችኛው ከንፈሩ ወደ ውጭ የተገለበጠ መሆን አለበት።</li></ul>` },
-    { id:"mat-103", audience:"parents", category:"Cord & Hygiene", date:"2026-12-01", duration:"3 min read", videoUrl:"",
-      titleEn:"Safe Umbilical Cord Care: Keep It Clean and Dry",
-      titleAm:"ደህንነቱ የተጠበቀ የእንብርት እንክብካቤ፡ ንጹህ እና ደረቅ አድርገው ይያዙት",
-      summaryEn:"Preventing neonatal sepsis by keeping the umbilical stump uncovered, dry, and free from harmful traditional substances.",
-      summaryAm:"እንብርትን ሳይሸፍኑ፣ ደረቅ አድርገው በመያዝ እና ጎጂ ባህላዊ ነገሮችን ባለመቀባት ጨቅላ ሕፃናትን ከከባድ ኢንፌክሽን መከላከል።",
-      bodyEn:`<h3>How to Care for the Cord Stump</h3><p>The umbilical cord stump usually dries and falls off naturally within 7 to 14 days.</p><ul><li><strong>Keep it Dry & Open:</strong> Fold the diaper below the stump so air can circulate and urine does not wet it.</li><li><strong>Do Not Apply Substances:</strong> Never put butter, dung, ash, oil, or herbs on the cord—these cause fatal tetanus and sepsis.</li><li><strong>Warning Signs:</strong> If you see red skin spreading around the base, pus, or foul smell, visit a clinic immediately.</li></ul>`,
-      bodyAm:`<h3>የእንብርት ቁራጭን እንዴት መንከባከብ ይቻላል?</h3><p>የእንብርት ቁራጭ አብዛኛውን ጊዜ ከ7 እስከ 14 ቀናት ውስጥ ደርቆ በራሱ ይወድቃል።</p><ul><li><strong>ደረቅ እና ክፍት ያድርጉት፡</strong> ዳይፐሩን ከእንብርቱ በታች አጥፈው ያስሩት፤ አየር እንዲያገኝ እና ሽንት እንዳያርሰው ይረዳል።</li><li><strong>ምንም ነገር አይቀቡት፡</strong> ቅቤ፣ አመድ፣ ዘይት ወይም ቅጠላ ቅጠል በፍጹም አይቀቡት—እነዚህ ለሞት የሚዳርግ ኢንፌክሽን ያመጣሉ።</li><li><strong>የአደጋ ምልክቶች፡</strong> በእንብርቱ ዙሪያ መቅላት፣ መግል ወይም መጥፎ ሽታ ካዩ ወዲያውኑ ወደ ጤና ጣቢያ ይሂዱ።</li></ul>` },
+      summaryAm:"ወፍራሙ እና ቢጫው የመጀመሪያ ወተት (እንገር) ለልጅዎ የመጀመሪያው ክትባት የሆነበት ምክንያት።",
+      bodyEn:`<h3>Colostrum is Liquid Gold</h3><p>Never throw away the thick yellowish milk produced in the first 2–3 days.</p><ul><li><strong>Start Within 1 Hour:</strong> Begin breastfeeding within the first hour.</li><li><strong>Nothing Else Needed:</strong> Give only breast milk for the first 6 months.</li><li><strong>Signs of a Good Latch:</strong> Baby's mouth is wide open, chin touches the breast.</li></ul>`,
+      bodyAm:`<h3>እንገር (የመጀመሪያው ወተት) ወርቃማ ነው</h3><p>በመጀመሪያዎቹ 2-3 ቀናት የሚወጣውን ወፍራም ቢጫ ወተት በፍጹም አይጣሉት።</p><ul><li><strong>በ1 ሰዓት ውስጥ ይጀምሩ፡</strong> ልጅ እንደተወለደ ጡት ማጥባት ይጀምሩ።</li><li><strong>ምንም ተጨማሪ ነገር አያስፈልግም፡</strong> ለመጀመሪያዎቹ 6 ወራት የእናት ጡት ወተት ብቻ ይስጡ።</li><li><strong>የጥሩ አጠባብ ምልክቶች፡</strong> የሕፃኑ አፍ በደንብ የተከፈተ።</li></ul>` },
     { id:"mat-201", audience:"nurses", category:"Clinical Protocol", date:"2026-12-02", duration:"8 min clinical guide",
       videoUrl:"https://www.youtube.com/embed/71s571R67-M",
       titleEn:"Essential Newborn Care (ENC) & The First Golden Minute",
       titleAm:"መሰረታዊ የጨቅላ ሕፃናት እንክብካቤ (ENC) እና የመጀመሪያዋ ወርቃማ ደቂቃ",
-      summaryEn:"Step-by-step clinical sequence for nurses and midwives at birth: drying, airway assessment, delayed cord clamping, and neonatal resuscitation triggers.",
-      summaryAm:"ለነርሶች እና ለአዋላጆች በወሊድ ጊዜ የሚደረግ ቅደም ተከተል፡ ማድረቅ፣ የአየር ቧንቧ ግምገማ፣ እምብርትን ዘግይቶ መቁረጥ እና የአተነፋፈስ እርዳታ።",
-      bodyEn:`<h3>Clinical Sequence at Delivery (0–60 Seconds)</h3><ol><li><strong>Thoroughly Dry & Stimulate (0–30 sec):</strong> Dry the newborn immediately with a clean, warm towel while assessing crying and muscle tone.</li><li><strong>Assess Breathing:</strong> If the baby is crying or breathing regularly (30–60 breaths/min), place skin-to-skin on the mother's chest.</li><li><strong>Delayed Cord Clamping (1–3 min):</strong> Clamp and cut the cord with sterile instruments after 1–3 minutes unless immediate resuscitation is required.</li><li><strong>If Not Breathing / Gasping (Golden Minute):</strong> Cut cord immediately, move to radiant warmer, position head neutrally, clear airway only if obstructed, and initiate PPV at 40–60 breaths/min using room air (21% O₂) for term infants.</li></ol>`,
-      bodyAm:`<h3>በወሊድ ወቅት የሚደረግ ክሊኒካዊ ቅደም ተከተል (0–60 ሰከንዶች)</h3><ol><li><strong>በደንብ ማድረቅ እና ማነቃቃት (0–30 ሰከንድ)፡</strong> ልጁ እንደተወለደ በንጹህ እና በሞቀ ፎጣ ወዲያውኑ ያድርቁት።</li><li><strong>አተነፋፈስን መገምገም፡</strong> ሕፃኑ እያለቀሰ ወይም በመደበኛነት እየተነፈሰ ከሆነ (በደቂቃ 30–60) ከእናቱ ደረት ጋር ቆዳ ለቆዳ ያጣብቁት።</li><li><strong>እምብርትን ዘግይቶ መቁረጥ (1–3 ደቂቃ)፡</strong> አስቸኳይ የትንፋሽ እርዳታ ካላስፈለገ በስተቀር ከ1–3 ደቂቃ በኋላ በንጹህ መሳሪያ እምብርቱን ይቁረጡ።</li><li><strong>ካልተነፈሰ (ወርቃማዋ ደቂቃ)፡</strong> ወዲያውኑ እምብርቱን ቆርጠው ወደ ሙቀት መስጫ ይውሰዱት፤ በደቂቃ 40–60 ጊዜ በአምቡ ባግ አየር ይስጡት።</li></ol>` },
-    { id:"mat-202", audience:"nurses", category:"Infection & Sepsis", date:"2026-12-03", duration:"6 min clinical guide", videoUrl:"",
-      titleEn:"Recognizing & Managing Possible Serious Bacterial Infection (PSBI)",
-      titleAm:"ከባድ የባክቴሪያ ኢንፌክሽን (Neonatal Sepsis) መለየት እና ማከም",
-      summaryEn:"IMNCI clinical signs of neonatal sepsis, hypothermic presentation in preterm infants, and pre-referral antibiotic protocol.",
-      summaryAm:"የጨቅላ ሕፃናት ሴፕሲስ ክሊኒካዊ ምልክቶች፣ ያለጊዜው በተወለዱ ሕፃናት ላይ የሚታይ የሰውነት ቅዝቃዜ እና የመጀመሪያ ደረጃ አንቲባዮቲክ ሕክምና።",
-      bodyEn:`<h3>Key Clinical Signs of Neonatal Sepsis</h3><p>Unlike older children, septic neonates frequently present with <strong>hypothermia (&lt;35.5°C)</strong> rather than fever (&ge;37.5°C).</p><ul><li><strong>Respiratory:</strong> Fast breathing (&ge;60 breaths/min on repeat count) or severe chest indrawing.</li><li><strong>Neurological:</strong> Movement only when stimulated or no movement at all; bulging fontanelle; convulsions.</li><li><strong>Feeding:</strong> Not able to feed at all or stopped feeding well.</li><li><strong>First-Line Empiric Therapy:</strong> Inj. Ampicillin (50 mg/kg) + Inj. Gentamicin (5 mg/kg) prior to urgent referral if inpatient care is unavailable.</li></ul>`,
-      bodyAm:`<h3>የጨቅላ ሕፃናት ሴፕሲስ ዋና ዋና ክሊኒካዊ ምልክቶች</h3><p>ከትላልቅ ልጆች በተለየ መንገድ ኢንፌክሽን የያዛቸው ጨቅላ ሕፃናት ከትኩሳት ይልቅ <strong>የሰውነት ሙቀት መቀነስ (&lt;35.5°C)</strong> ሊያሳዩ ይችላሉ።</p><ul><li><strong>የአተነፋፈስ ምልክቶች፡</strong> ፈጣን ትንፋሽ (በደቂቃ &ge;60) ወይም የደረት ወደ ውስጥ መስመጥ።</li><li><strong>የነርቭ ምልክቶች፡</strong> ሲነኩት ብቻ መንቀሳቀስ ወይም ጨርሶ አለመንቀሳቀስ፣ የአናት ማበጥ፣ ማንቀጥቀጥ።</li><li><strong>አመጋገብ፡</strong> ጨርሶ ጡት መጥባት አለመቻል።</li><li><strong>የመጀመሪያ ደረጃ ሕክምና፡</strong> ወደ ሆስፒታል ከመላኩ በፊት Ampicillin እና Gentamicin መርፌ መስጠት።</li></ul>` }
+      summaryEn:"Step-by-step clinical sequence at birth: drying, airway assessment, delayed cord clamping, and resuscitation triggers.",
+      summaryAm:"ለነርሶች እና ለአዋላጆች በወሊድ ጊዜ የሚደረግ ቅደም ተከተል።",
+      bodyEn:`<h3>Clinical Sequence at Delivery (0–60 Seconds)</h3><ol><li><strong>Dry & Stimulate (0–30 sec):</strong> Dry the newborn immediately.</li><li><strong>Assess Breathing:</strong> If crying or breathing regularly, place skin-to-skin.</li><li><strong>Delayed Cord Clamping (1–3 min):</strong> Clamp and cut the cord after 1–3 minutes.</li><li><strong>If Not Breathing:</strong> Initiate PPV at 40–60 breaths/min.</li></ol>`,
+      bodyAm:`<h3>በወሊድ ወቅት የሚደረግ ክሊኒካዊ ቅደም ተከተል (0–60 ሰከንዶች)</h3><ol><li><strong>በደንብ ማድረቅ (0–30 ሰከንድ)፡</strong> ልጁ እንደተወለደ ወዲያውኑ ያድርቁት።</li><li><strong>አተነፋፈስን መገምገም፡</strong> በመደበኛነት እየተነፈሰ ከሆነ ከእናቱ ደረት ጋር ያጣብቁት።</li><li><strong>እምብርትን ዘግይቶ መቁረጥ (1–3 ደቂቃ)፡</strong> ከ1–3 ደቂቃ በኋላ ይቁረጡ።</li><li><strong>ካልተነፈሰ፡</strong> በደቂቃ 40–60 ጊዜ በአምቡ ባግ አየር ይስጡት።</li></ol>` }
   ];
 
   const DEFAULT_LMS_COURSES = [
@@ -301,54 +285,20 @@
       lessons:[
         { id:"l1", titleEn:"1. Preparation for Birth & Infection Prevention", titleAm:"1. ለወሊድ ዝግጅት እና ኢንፌክሽን መከላከል", duration:"12 min", videoUrl:"https://www.youtube.com/embed/71s571R67-M",
           summaryEn:"Clean birth environment, hand hygiene, and sterile cord instrument readiness.", summaryAm:"ንጹህ የወሊድ አካባቢ፣ የእጅ ንጽህና እና የንጹህ መሳሪያ ዝግጅት።",
-          bodyEn:"<p>Ensure a warm delivery room (&ge;25°C), clean surfaces, sterile cord clamps/scissors, and bag-mask equipment checked before every birth.</p>",
+          bodyEn:"<p>Ensure a warm delivery room (&ge;25°C), clean surfaces, sterile cord clamps, and bag-mask equipment.</p>",
           bodyAm:"<p>ከእያንዳንዱ ወሊድ በፊት የወሊድ ክፍሉ መሞቁን፣ ንጹህ መሳሪያዎች እና የአምቡ ባግ መሳሪያ ዝግጁ መሆኑን ያረጋግጡ።</p>",
           quiz:{ questionEn:"What is the recommended minimum delivery room temperature to prevent cold stress?", questionAm:"የጨቅላ ሕፃን የሙቀት መቀነስን ለመከላከል የሚመከር አነስተኛ የወሊድ ክፍል ሙቀት ስንት ነው?",
-            optionsEn:["18°C","25°C (or ≥25°C with no drafts)","15°C","30°C"],
-            optionsAm:["18°C","25°C (ወይም ≥25°C)","15°C","30°C"],
+            optionsEn:["18°C","25°C or higher","15°C","30°C"],
+            optionsAm:["18°C","25°C ወይም ከዚያ በላይ","15°C","30°C"],
             correctIndex:1 }
         },
         { id:"l2", titleEn:"2. The Golden Minute & Bag-Mask Ventilation", titleAm:"2. ወርቃማዋ ደቂቃ እና በአምቡ ባግ አየር መስጠት", duration:"18 min", videoUrl:"",
           summaryEn:"Recognizing apnea at birth and initiating effective ventilation within 60 seconds.", summaryAm:"በወሊድ ጊዜ አለመተንፈስን መለየት እና በ60 ሰከንድ ውስጥ የትንፋሽ እርዳታ መስጠት።",
-          bodyEn:"<p>Dry thoroughly, position head neutrally, clear secretions only if blocking airway, and ventilate at 40–60 breaths/min checking for visible chest rise.</p>",
+          bodyEn:"<p>Dry thoroughly, position head neutrally, clear secretions only if blocking airway, and ventilate at 40–60 breaths/min.</p>",
           bodyAm:"<p>በደንብ ያድርቁ፣ አንገቱን በትክክል ያስተካክሉ፣ እና የደረቱን መነሳት እያረጋገጡ በደቂቃ 40–60 ጊዜ አየር ይስጡ።</p>",
           quiz:{ questionEn:"Which sign confirms effective bag-mask ventilation?", questionAm:"በአምቡ ባግ የሚሰጠው የትንፋሽ እርዳታ ውጤታማ መሆኑን የሚያረጋግጥ ምልክት የቱ ነው?",
             optionsEn:["Gentle visible chest rise with breaths","Delaying ventilation for 5 minutes","Feeding water immediately","Bag inflates fully but chest does not rise"],
             optionsAm:["በእያንዳንዱ እስትንፋስ የደረት መነሳት መታየት","ለ5 ደቂቃ መጠበቅ","ወዲያውኑ ውሃ መስጠት","ባጉ ሙሉ በሙሉ ይሞላል ግን ደረቱ አይነሳም"],
-            correctIndex:0 }
-        },
-        { id:"l3", titleEn:"3. Kangaroo Mother Care for Low-Birth-Weight Infants", titleAm:"3. ክብደታቸው አነስተኛ ለሆኑ ሕፃናት የካንጋሮ እንክብካቤ", duration:"15 min", videoUrl:"",
-          summaryEn:"Continuous or intermittent skin-to-skin warmth and early feeding support.", summaryAm:"ቀጣይነት ያለው ቆዳ ለቆዳ ሙቀት መስጠት እና የጡት ወተት አመጋገብ ድጋፍ።",
-          bodyEn:"<p>Start Kangaroo Mother Care as soon as the infant is stable. Monitor temperature, breathing, and feeding cues regularly.</p>",
-          bodyAm:"<p>ሕፃኑ እንደተረጋጋ የካንጋሮ እንክብካቤን ይጀምሩ፤ ሙቀትን፣ አተነፋፈስን እና አመጋገብን በየጊዜው ይከታተሉ።</p>",
-          quiz:{ questionEn:"Kangaroo Mother Care primarily provides:", questionAm:"የካንጋሮ እናት እንክብካቤ በዋናነት የሚሰጠው ጥቅም ምንድን ነው?",
-            optionsEn:["Thermal stability, bonding, and breastfeeding support","Replacing all medical care","Giving solid food at day 1","Only warmth, without any breastfeeding support"],
-            optionsAm:["የሙቀት መረጋጋት፣ ቅርርብ እና የጡት ማጥባት ድጋፍ","ሁሉንም የሕክምና ክትትል መተካት","በመጀመሪያ ቀን ጠጣር ምግብ መስጠት","ሙቀት ብቻ፣ ያለ ምንም የጡት ማጥባት ድጋፍ"],
-            correctIndex:0 }
-        }
-      ]
-    },
-    { id:"course-parent", code:"FAM-102", audience:"parents", levelEn:"Parent & Community Health", levelAm:"የወላጆች እና የማህበረሰብ ጤና",
-      titleEn:"First 28 Days: Complete Newborn Care for Parents", titleAm:"የመጀመሪያዎቹ 28 ቀናት፡ የተሟላ የጨቅላ ሕፃናት እንክብካቤ ለወላጆች",
-      descEn:"Plain-language visual course covering breastfeeding latch, danger signs, safe sleep, and immunization schedule.",
-      descAm:"ስለ ጡት ማጥባት፣ አደገኛ ምልክቶች፣ ደህንነቱ የተጠበቀ እንቅልፍ እና የክትባት መርሃ ግብር የሚያስተምር ቀላል ኮርስ።",
-      lessons:[
-        { id:"p1", titleEn:"1. Exclusive Breastfeeding & Hunger Cues", titleAm:"1. ብቸኛ የእናት ጡት ወተት እና የረሃብ ምልክቶች", duration:"10 min", videoUrl:"",
-          summaryEn:"Feed exclusively on breast milk for the first 6 months and watch early hunger cues.", summaryAm:"ለመጀመሪያዎቹ 6 ወራት የእናት ጡት ወተት ብቻ ይስጡ እና የረሃብ ምልክቶችን ይለዩ።",
-          bodyEn:"<p>Feed whenever the baby shows rooting, hand-to-mouth movements, or restlessness—before crying becomes late distress.</p>",
-          bodyAm:"<p>ሕፃኑ አፉን ሲከፍት፣ እጁን ወደ አፉ ሲወስድ ወይም ሲንቀሳቀስ ሳያለቅስ ጡት ያጥቡት።</p>",
-          quiz:{ questionEn:"For the first 6 months, what should a healthy newborn receive?", questionAm:"ለመጀመሪያዎቹ 6 ወራት ጤናማ ጨቅላ ሕፃን ምን ማግኘት አለበት?",
-            optionsEn:["Exclusive breast milk only","Breast milk plus water from week 1","Cow milk or tea","Breast milk plus water from month 3"],
-            optionsAm:["የእናት ጡት ወተት ብቻ","ከመጀመሪያው ሳምንት ጀምሮ ውሃ ተጨምሮ","የላም ወተት ወይም ሻይ","ከ3ኛው ወር ጀምሮ ጡት ገበው ውሃ መስጠት"],
-            correctIndex:0 }
-        },
-        { id:"p2", titleEn:"2. Recognizing the Newborn Danger Signs", titleAm:"2. የጨቅላ ሕፃናት አደገኛ ምልክቶችን መለየት", duration:"14 min", videoUrl:"",
-          summaryEn:"When to seek urgent care at a clinic or hospital immediately.", summaryAm:"መቼ በአስቸኳይ ወደ ጤና ጣቢያ ወይም ሆስፒታል መሄድ እንደሚገባ።",
-          bodyEn:"<p>Seek urgent care immediately if the baby cannot feed, breathes fast, feels too hot or cold, has convulsions, or has cord infection.</p>",
-          bodyAm:"<p>ሕፃኑ ጡት መጥባት ካልቻለ፣ በፍጥነት ከተነፈሰ፣ ከሞቀ ወይም ከቀዘቀዘ፣ ካንቀጠቀጠ ወይም እንብርቱ ከተቆጣ ወዲያውኑ ወደ ጤና ተቋም ይሂዱ።</p>",
-          quiz:{ questionEn:"What should you do if you notice a newborn danger sign?", questionAm:"በጨቅላ ሕፃን ላይ አደገኛ ምልክት ካዩ ምን ማድረግ አለብዎት?",
-            optionsEn:["Go to a health facility immediately","Wait 3 days to see if it passes","Give traditional herbs at home","Wait for the next scheduled checkup"],
-            optionsAm:["ወዲያውኑ ወደ ጤና ተቋም መሄድ","3 ቀን መጠበቅ","በቤት ውስጥ ባህላዊ መድሃኒት መስጠት","ለሚቀጥለው የተያዘ ጉብኝት መጠበቅ"],
             correctIndex:0 }
         }
       ]
@@ -364,7 +314,8 @@
     LANG:"tenaye_lang_v3", MATERIALS:"tenaye_materials_v3", COURSES:"tenaye_courses_v3",
     CUSTOM_PAGES:"tenaye_custom_pages_v3", CUSTOM_LINKS:"tenaye_custom_links_v3",
     USERS:"tenaye_users_v3", SESSION:"tenaye_session_v3", ADMIN_AUTH:"tenaye_admin_auth_v3",
-    LEARNER_RECORDS:"tenaye_learner_records_v3", BACKEND_URL:"tenaye_backend_url_v3"
+    LEARNER_RECORDS:"tenaye_learner_records_v3", BACKEND_URL:"tenaye_backend_url_v3",
+    GUEST_CHECKLIST:"tenaye_guest_checklist_v1", GUEST_QUIZ:"tenaye_guest_quiz_v1"
   };
 
   function loadJsonStorage(key, fallback) {
@@ -386,38 +337,26 @@
     backendUrl: localStorage.getItem(STORAGE_KEYS.BACKEND_URL) || BACKEND_URL_DEFAULT,
     backendSyncing: false,
     authMode: "login",
-    forgotStep: 1,
-    forgotEmail: "",
+    forgotStep: 1, forgotEmail: "",
     selectedDangerSigns: [],
-    checklistState: {},
-    quizAnswers: {},
-    activeLmsCourseId: null,
-    activeLmsLessonId: null,
-    activeLmsQuizAnswers: {},
+    checklistState: loadJsonStorage(STORAGE_KEYS.GUEST_CHECKLIST, {}),
+    quizAnswers: loadJsonStorage(STORAGE_KEYS.GUEST_QUIZ, {}),
+    activeLmsCourseId: null, activeLmsLessonId: null, activeLmsQuizAnswers: {},
     adminTab: "posts",
-    editingMaterialId: null,
-    editingPageId: null,
-    editingLinkId: null,
-    editingCourseId: null,
-    editingLessonId: null,
-    editingLessonCourseId: null,
-    // Bulk import
-    bulkImportText: "",
-    bulkImportFileName: "",
-    bulkImportFormat: "json",
-    bulkImportMode: "merge",
-    bulkImportPreview: null,
-    bulkImportErrors: [],
-    bulkImportWarnings: [],
+    editingMaterialId: null, editingPageId: null, editingLinkId: null,
+    // Visual course editor state
+    editingCourseFormId: null,
+    courseFormDraft: null,
+    lessonFormDraft: null,
+    lessonFormMode: "new",
+    lessonFormIndex: -1,
+    // Bulk import state
+    bulkImportText: "", bulkImportFileName: "", bulkImportFormat: "json",
+    bulkImportMode: "merge", bulkImportPreview: null,
+    bulkImportErrors: [], bulkImportWarnings: [],
     studentSearchQuery: ""
   };
 
-  /* ── SAVE HELPERS ──
-   * Admin-owned content triggers a debounced full-state push (only when the
-   * admin is authenticated). Learner records use a dedicated per-user endpoint
-   * so a learner's save can never overwrite the admin's content with a stale
-   * local copy.
-   */
   const saveMaterials     = () => { localStorage.setItem(STORAGE_KEYS.MATERIALS, JSON.stringify(state.materials));           if (state.isAdminAuthenticated) scheduleAutoSync(); };
   const saveCourses       = () => { localStorage.setItem(STORAGE_KEYS.COURSES, JSON.stringify(state.courses));               if (state.isAdminAuthenticated) scheduleAutoSync(); };
   const saveCustomPages   = () => { localStorage.setItem(STORAGE_KEYS.CUSTOM_PAGES, JSON.stringify(state.customPages));       if (state.isAdminAuthenticated) scheduleAutoSync(); };
@@ -434,14 +373,28 @@
     }
   };
 
+  const saveGuestChecklist = () => {
+    localStorage.setItem(STORAGE_KEYS.GUEST_CHECKLIST, JSON.stringify(state.checklistState));
+    if (state.currentUser) {
+      const rec = getUserRecord(state.currentUser.id);
+      rec.guestChecklist = state.checklistState;
+      saveLearnerRecords();
+    }
+  };
+  const saveGuestQuiz = () => {
+    localStorage.setItem(STORAGE_KEYS.GUEST_QUIZ, JSON.stringify(state.quizAnswers));
+    if (state.currentUser) {
+      const rec = getUserRecord(state.currentUser.id);
+      rec.guestQuiz = state.quizAnswers;
+      saveLearnerRecords();
+    }
+  };
+
   async function syncLearnerRecordToBackend(userId, record) {
     if (!state.backendUrl || !userId || !record) return;
     const resp = await callBackendApi({ action: "syncLearnerRecord", userId, record });
-    if (resp && resp.ok) {
-      autoSyncLastResult = { ok: true, at: new Date().toISOString() };
-    } else if (resp && !resp.offline) {
-      autoSyncLastResult = { ok: false, at: new Date().toISOString() };
-    }
+    if (resp && resp.ok) autoSyncLastResult = { ok: true, at: new Date().toISOString() };
+    else if (resp && !resp.offline) autoSyncLastResult = { ok: false, at: new Date().toISOString() };
     updateHeaderAndUrlBar();
   }
 
@@ -471,7 +424,7 @@
       autoSyncTimer = null;
       if (state.backendSyncing) { scheduleAutoSync(); return; }
       pushFullStateToBackend(true);
-    }, 1200);
+    }, 600);
   }
 
   async function pullFromBackendApi(silent=false) {
@@ -522,7 +475,7 @@
     autoSyncLastResult = { ok: !!resp.ok, at: new Date().toISOString() };
     updateHeaderAndUrlBar();
     if (!silent) {
-      resp.ok ? showToast("Saved to Google Sheets!", "success")
+      resp.ok ? showToast("Saved and synced to Google Sheets!", "success")
               : showToast(resp.error || "Saved locally; cloud sync failed.", "error");
     }
   }
@@ -531,12 +484,9 @@
    * 5. LEARNER RECORDS
    * ============================================================ */
   function getUserRecord(userId) {
-    if (!state.learnerRecords[userId]) {
-      state.learnerRecords[userId] = { completedLessons:[], quizScores:{}, adminNotes:"" };
-    }
+    if (!state.learnerRecords[userId]) state.learnerRecords[userId] = { completedLessons:[], quizScores:{}, adminNotes:"" };
     return state.learnerRecords[userId];
   }
-
   function computeUserGradeSummary(userId) {
     const rec = getUserRecord(userId);
     const allLessons = state.courses.flatMap(c => c.lessons);
@@ -614,19 +564,21 @@
   }
 
   /* ============================================================
-   * 7. HEADER / NAV / BADGE
+   * 7. HEADER / NAV
    * ============================================================ */
   function updateHeaderAndUrlBar() {
     const cleanRoute = state.route || "#/";
-    document.getElementById("current-url-display").textContent = `https://newborns.et/${cleanRoute}`;
+    const originDisplay = window.location.protocol.startsWith("http") ? window.location.origin : CANONICAL_ORIGIN;
+    document.getElementById("current-url-display").textContent = `${originDisplay}/${cleanRoute}`;
 
     const badge = document.getElementById("backend-status-badge");
     if (badge) {
       if (state.backendSyncing) {
-        badge.innerHTML = `<i class="fa-solid fa-arrows-rotate fa-spin text-[10px] text-amber-400"></i><span>Syncing…</span>`;
+        badge.innerHTML = `<i class="fa-solid fa-arrows-rotate fa-spin text-[10px] text-amber-400"></i><span>${t("syncing")}</span>`;
       } else if (state.backendUrl) {
         const okIcon = (autoSyncLastResult && !autoSyncLastResult.ok) ? "fa-cloud-exclamation text-rose-400" : "fa-cloud-check text-emerald-400";
-        badge.innerHTML = `<i class="fa-solid ${okIcon} text-[10px]"></i><span>Cloud API Connected</span>`;
+        const label = (autoSyncLastResult && !autoSyncLastResult.ok) ? "Cloud Error" : "Cloud API Connected";
+        badge.innerHTML = `<i class="fa-solid ${okIcon} text-[10px]"></i><span>${label}</span>`;
       } else {
         badge.innerHTML = `<i class="fa-solid fa-database text-[10px] text-brand-400"></i><span>Local Only</span>`;
       }
@@ -652,9 +604,7 @@
             <span class="w-6 h-6 rounded-full bg-brand-700 text-white flex items-center justify-center text-xs">${escapeHtml(firstName[0] || "?")}</span>
             <span class="hidden sm:inline">${escapeHtml(firstName)}</span>
           </button>
-          <button onclick="logoutUser()" title="Sign Out" class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">
-            <i class="fa-solid fa-right-from-bracket"></i>
-          </button>
+          <button onclick="logoutUser()" title="Sign Out" class="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition"><i class="fa-solid fa-right-from-bracket"></i></button>
         </div>`;
     } else {
       authArea.innerHTML = `
@@ -662,6 +612,10 @@
           <i class="fa-regular fa-user"></i><span>${t("navLogin")}</span>
         </button>`;
     }
+  }
+
+  function isExternalCustomLink(url) {
+    return /^https?:\/\//i.test(url) && !url.startsWith(CANONICAL_ORIGIN + "/#") && !url.startsWith(window.location.origin + "/#");
   }
 
   function renderDynamicNavigation() {
@@ -676,12 +630,11 @@
       const pAnchors = navPages.map(p => {
         const routeHash = `#/page/${p.slug}`;
         const label = isAm ? (p.navLabelAm || p.titleAm) : (p.navLabelEn || p.titleEn);
-        return `<a href="${routeHash}" onclick="navigateTo('${routeHash}'); return false;" data-route="${routeHash}" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)}</a>`;
+        return `<a href="${escapeAttr(routeHash)}" onclick="navigateTo('${escapeAttr(routeHash)}'); return false;" data-route="${escapeAttr(routeHash)}" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)}</a>`;
       }).join("");
       const lAnchors = navLinks.map(l => {
         const label = isAm ? (l.labelAm || l.labelEn) : l.labelEn;
-        const isExt = /^https?:\/\//i.test(l.url) && !l.url.startsWith("https://newborns.et/#");
-        if (isExt) return `<a href="${escapeAttr(l.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition inline-flex items-center gap-1.5 ${isAm ? "ethiopic-text" : ""}"><span>${escapeHtml(label)}</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-70"></i></a>`;
+        if (isExternalCustomLink(l.url)) return `<a href="${escapeAttr(l.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition inline-flex items-center gap-1.5 ${isAm ? "ethiopic-text" : ""}"><span>${escapeHtml(label)}</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-70"></i></a>`;
         const targetHash = l.url.startsWith("#") ? l.url : (l.url.includes("#") ? "#" + l.url.split("#")[1] : l.url);
         return `<a href="${escapeAttr(targetHash)}" onclick="navigateTo('${escapeAttr(targetHash)}'); return false;" data-route="${escapeAttr(targetHash)}" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-brand-700 hover:bg-brand-50 transition ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)}</a>`;
       }).join("");
@@ -692,12 +645,11 @@
       const pMobile = navPages.map(p => {
         const routeHash = `#/page/${p.slug}`;
         const label = isAm ? (p.navLabelAm || p.titleAm) : (p.navLabelEn || p.titleEn);
-        return `<a href="${routeHash}" onclick="navigateTo('${routeHash}'); toggleMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)}</a>`;
+        return `<a href="${escapeAttr(routeHash)}" onclick="navigateTo('${escapeAttr(routeHash)}'); toggleMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)}</a>`;
       }).join("");
       const lMobile = navLinks.map(l => {
         const label = isAm ? (l.labelAm || l.labelEn) : l.labelEn;
-        const isExt = /^https?:\/\//i.test(l.url) && !l.url.startsWith("https://newborns.et/#");
-        if (isExt) return `<a href="${escapeAttr(l.url)}" target="_blank" rel="noopener noreferrer" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)} <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i></a>`;
+        if (isExternalCustomLink(l.url)) return `<a href="${escapeAttr(l.url)}" target="_blank" rel="noopener noreferrer" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)} <i class="fa-solid fa-arrow-up-right-from-square text-xs ml-1"></i></a>`;
         const targetHash = l.url.startsWith("#") ? l.url : (l.url.includes("#") ? "#" + l.url.split("#")[1] : l.url);
         return `<a href="${escapeAttr(targetHash)}" onclick="navigateTo('${escapeAttr(targetHash)}'); toggleMobileMenu(); return false;" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)}</a>`;
       }).join("");
@@ -712,8 +664,7 @@
         }),
         ...state.customLinks.map(l => {
           const label = isAm ? (l.labelAm || l.labelEn) : l.labelEn;
-          const isExt = /^https?:\/\//i.test(l.url) && !l.url.startsWith("https://newborns.et/#");
-          if (isExt) return `<div><a href="${escapeAttr(l.url)}" target="_blank" rel="noopener noreferrer" class="hover:text-brand-400 transition inline-flex items-center gap-1 ${isAm ? "ethiopic-text" : ""}"><span>${escapeHtml(label)}</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></div>`;
+          if (isExternalCustomLink(l.url)) return `<div><a href="${escapeAttr(l.url)}" target="_blank" rel="noopener noreferrer" class="hover:text-brand-400 transition inline-flex items-center gap-1 ${isAm ? "ethiopic-text" : ""}"><span>${escapeHtml(label)}</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></div>`;
           const targetHash = l.url.startsWith("#") ? l.url : (l.url.includes("#") ? "#" + l.url.split("#")[1] : l.url);
           return `<div><a href="${escapeAttr(targetHash)}" onclick="navigateTo('${escapeAttr(targetHash)}'); return false;" class="hover:text-brand-400 transition ${isAm ? "ethiopic-text" : ""}">${escapeHtml(label)}</a></div>`;
         })
@@ -752,21 +703,21 @@
     if (item.videoUrl && item.videoUrl.trim()) {
       const embedUrl = formatVideoEmbedUrl(item.videoUrl.trim());
       if (embedUrl.startsWith("blob:") || embedUrl.endsWith(".mp4") || embedUrl.endsWith(".webm")) {
-        videoHtml = `<div class="rounded-2xl overflow-hidden bg-black aspect-video shadow-md"><video src="${embedUrl}" controls class="w-full h-full"></video></div>`;
+        videoHtml = `<div class="rounded-2xl overflow-hidden bg-black aspect-video shadow-md"><video src="${escapeAttr(embedUrl)}" controls class="w-full h-full"></video></div>`;
       } else {
-        videoHtml = `<div class="rounded-2xl overflow-hidden bg-slate-900 aspect-video shadow-md"><iframe src="${embedUrl}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+        videoHtml = `<div class="rounded-2xl overflow-hidden bg-slate-900 aspect-video shadow-md"><iframe src="${escapeAttr(embedUrl)}" class="w-full h-full" frameborder="0" allowfullscreen></iframe></div>`;
       }
     }
 
     document.getElementById("modal-body").innerHTML = `
       <div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug ${isAm ? "ethiopic-text" : ""}">${title}</h2>
-        <p class="text-sm text-slate-500 mt-1 ${!isAm ? "ethiopic-text" : ""}">${alt}</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug ${isAm ? "ethiopic-text" : ""}">${escapeHtml(title)}</h2>
+        <p class="text-sm text-slate-500 mt-1 ${!isAm ? "ethiopic-text" : ""}">${escapeHtml(alt)}</p>
       </div>
       ${videoHtml}
       <div class="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4 ${isAm ? "ethiopic-text text-base" : ""}">${body}</div>
       <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-        <button onclick="setLanguage('${isAm ? "en" : "am"}'); openMaterialModal('${item.id}');" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+        <button onclick="setLanguage('${isAm ? "en" : "am"}'); openMaterialModal('${escapeAttr(item.id)}');" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
           <i class="fa-solid fa-language mr-1.5 text-brand-700"></i>${isAm ? "Read in Plain English" : "በአማርኛ ያንብቡ"}
         </button>
         <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-bold transition">
@@ -811,7 +762,6 @@
     updateHeaderAndUrlBar();
     const viewport = document.getElementById("app-viewport");
     const route = state.route.split("?")[0];
-
     if (route.startsWith("#/page/")) {
       viewport.innerHTML = renderCustomPageView(decodeURIComponent(route.slice("#/page/".length)).trim());
       return;
@@ -824,6 +774,7 @@
       case "#/admin":   viewport.innerHTML = renderAdminPage();   break;
       case "#/": default: viewport.innerHTML = renderHomePage(); break;
     }
+    renderDangerAdvice();
   }
 
   /* ============================================================
@@ -872,7 +823,7 @@
           <h3 class="font-extrabold text-slate-900 leading-snug ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? m.titleAm : m.titleEn)}</h3>
           <p class="text-sm text-slate-600 leading-relaxed ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? m.summaryAm : m.summaryEn)}</p>
         </div>
-        <button onclick="openMaterialModal('${m.id}')" class="m-4 mt-0 px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+        <button onclick="openMaterialModal('${escapeAttr(m.id)}')" class="m-4 mt-0 px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-book-open"></i>${t("readMore")}
         </button>
       </article>`;
@@ -887,7 +838,7 @@
           <div class="grid md:grid-cols-2 gap-10 items-center">
             <div class="space-y-5">
               <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-brand-200 text-brand-800 text-xs font-bold shadow-sm ${isAm ? "ethiopic-text" : ""}">
-                <i class="fa-solid fa-globe text-brand-600"></i>${t("heroBadge")}
+                <i class="fa-solid fa-globe text-brand-600"></i>${isAm ? "በሁለት ቋንቋ • English እና አማርኛ" : "Bilingual Health Education • English & አማርኛ"}
               </span>
               <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight ${isAm ? "ethiopic-text" : ""}">${t("heroTitle")}</h1>
               <p class="text-slate-600 text-base sm:text-lg leading-relaxed ${isAm ? "ethiopic-text" : ""}">${t("heroSubtitle")}</p>
@@ -914,8 +865,8 @@
               <div id="danger-signs-list" class="grid grid-cols-1 gap-2">
                 ${dangerSigns().map(s => `
                   <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40 cursor-pointer transition">
-                    <input type="checkbox" onchange="toggleDangerSign('${s.key}')" ${state.selectedDangerSigns.includes(s.key) ? "checked" : ""} class="accent-rose-600 w-4 h-4" />
-                    <span class="text-sm font-medium text-slate-700 ${isAm ? "ethiopic-text" : ""}">${isAm ? s.labelAm : s.labelEn}</span>
+                    <input type="checkbox" onchange="toggleDangerSign('${escapeAttr(s.key)}')" ${state.selectedDangerSigns.includes(s.key) ? "checked" : ""} class="accent-rose-600 w-4 h-4" />
+                    <span class="text-sm font-medium text-slate-700 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? s.labelAm : s.labelEn)}</span>
                   </label>`).join("")}
               </div>
               <div id="danger-advice"></div>
@@ -923,7 +874,6 @@
           </div>
         </div>
       </section>
-
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div class="flex items-end justify-between flex-wrap gap-2 mb-6">
           <div>
@@ -943,7 +893,7 @@
   /* ============================================================
    * 11. PARENTS PAGE
    * ============================================================ */
-  function toggleChecklist(key) { state.checklistState[key] = !state.checklistState[key]; renderApp(); }
+  function toggleChecklist(key) { state.checklistState[key] = !state.checklistState[key]; saveGuestChecklist(); renderApp(); }
 
   function renderParentsPage() {
     const isAm = state.lang === "am";
@@ -973,7 +923,7 @@
               </div>
               <h3 class="text-lg font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? m.titleAm : m.titleEn)}</h3>
               <p class="text-sm text-slate-600 leading-relaxed ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? m.summaryAm : m.summaryEn)}</p>
-              <button onclick="openMaterialModal('${m.id}')" class="mt-2 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition">${t("readMore")}</button>
+              <button onclick="openMaterialModal('${escapeAttr(m.id)}')" class="mt-2 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition">${t("readMore")}</button>
             </article>`).join("")}
         </div>
         <aside class="space-y-4">
@@ -985,10 +935,14 @@
             <div class="space-y-2">
               ${checklist.map(c => `
                 <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer">
-                  <input type="checkbox" onchange="toggleChecklist('${c.key}')" ${state.checklistState[c.key] ? "checked" : ""} class="accent-brand-600 w-4 h-4 mt-0.5" />
-                  <span class="text-sm text-slate-700 ${isAm ? "ethiopic-text" : ""}">${isAm ? c.labelAm : c.labelEn}</span>
+                  <input type="checkbox" onchange="toggleChecklist('${escapeAttr(c.key)}')" ${state.checklistState[c.key] ? "checked" : ""} class="accent-brand-600 w-4 h-4 mt-0.5" />
+                  <span class="text-sm text-slate-700 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? c.labelAm : c.labelEn)}</span>
                 </label>`).join("")}
             </div>
+            <button onclick="saveGuestChecklistUI()" class="mt-3 w-full py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">
+              <i class="fa-solid fa-floppy-disk mr-1.5"></i>${t("saveProgress")}
+            </button>
+            ${!state.currentUser ? `<p class="text-[11px] text-slate-500 mt-1 text-center">${t("signInToSync")}</p>` : ""}
           </div>
           <div class="bg-gradient-to-br from-rose-50 to-white rounded-3xl border border-rose-200 p-5">
             <h3 class="font-extrabold text-rose-900 flex items-center gap-2 ${isAm ? "ethiopic-text" : ""}"><i class="fa-solid fa-triangle-exclamation"></i>${t("dangerCheckerTitle")}</h3>
@@ -996,6 +950,12 @@
           </div>
         </aside>
       </section>`;
+  }
+
+  function saveGuestChecklistUI() {
+    saveGuestChecklist();
+    if (state.currentUser) showToast(t("saved") + " — syncing to cloud", "success");
+    else showToast(t("signInToSync"), "info");
   }
 
   /* ============================================================
@@ -1020,7 +980,6 @@
     ];
     const score = Object.keys(state.quizAnswers).reduce((s, i) => s + (state.quizAnswers[i] === quizQuestions[i].correct ? 1 : 0), 0);
     const answered = Object.keys(state.quizAnswers).length;
-
     return `
       <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-900 text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -1028,7 +987,6 @@
           <p class="text-slate-300 mt-2 max-w-3xl ${isAm ? "ethiopic-text" : ""}">${t("nursesHeaderSub")}</p>
         </div>
       </section>
-
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid lg:grid-cols-3 gap-8">
         <div class="lg:col-span-2 space-y-6">
           ${nurseMaterials.map(m => `
@@ -1039,7 +997,7 @@
               </div>
               <h3 class="text-lg font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? m.titleAm : m.titleEn)}</h3>
               <p class="text-sm text-slate-600 leading-relaxed ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? m.summaryAm : m.summaryEn)}</p>
-              <button onclick="openMaterialModal('${m.id}')" class="mt-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">${t("readMore")}</button>
+              <button onclick="openMaterialModal('${escapeAttr(m.id)}')" class="mt-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">${t("readMore")}</button>
             </article>`).join("")}
         </div>
         <aside class="space-y-4">
@@ -1061,17 +1019,25 @@
             ${answered === quizQuestions.length ? `
               <div class="mt-3 p-3 rounded-xl ${score === quizQuestions.length ? "bg-emerald-50 border border-emerald-300 text-emerald-900" : "bg-amber-50 border border-amber-300 text-amber-900"} text-xs font-bold">
                 Score: ${score} / ${quizQuestions.length}
-                ${score === quizQuestions.length ? (isAm ? " — በጣም ጥሩ!" : " — Excellent!") : (isAm ? " — እንደገና ይሞክሩ" : " — Try again")}
               </div>` : ""}
+            <button onclick="saveGuestQuizUI()" class="mt-3 w-full py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">
+              <i class="fa-solid fa-floppy-disk mr-1.5"></i>${t("saveProgress")}
+            </button>
+            ${!state.currentUser ? `<p class="text-[11px] text-slate-500 mt-1 text-center">${t("signInToSync")}</p>` : ""}
           </div>
         </aside>
       </section>`;
   }
 
-  function answerNurseQuiz(qi, oi) { state.quizAnswers[qi] = oi; renderApp(); }
+  function answerNurseQuiz(qi, oi) { state.quizAnswers[qi] = oi; saveGuestQuiz(); renderApp(); }
+  function saveGuestQuizUI() {
+    saveGuestQuiz();
+    if (state.currentUser) showToast(t("saved") + " — syncing to cloud", "success");
+    else showToast(t("signInToSync"), "info");
+  }
 
   /* ============================================================
-   * 13. LMS
+   * 13. LMS (student-facing)
    * ============================================================ */
   function logoutUser() {
     state.currentUser = null;
@@ -1089,9 +1055,7 @@
       return `
         <section class="max-w-3xl mx-auto px-4 py-16 text-center">
           <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-10">
-            <div class="w-16 h-16 rounded-full bg-brand-100 text-brand-700 mx-auto flex items-center justify-center text-3xl mb-4">
-              <i class="fa-solid fa-graduation-cap"></i>
-            </div>
+            <div class="w-16 h-16 rounded-full bg-brand-100 text-brand-700 mx-auto flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-graduation-cap"></i></div>
             <h1 class="text-2xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${t("lmsHeaderTitle")}</h1>
             <p class="text-slate-600 mt-2 ${isAm ? "ethiopic-text" : ""}">${t("lmsHeaderSub")}</p>
             <div class="flex justify-center gap-3 mt-6">
@@ -1119,9 +1083,7 @@
               <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${t("lmsHeaderTitle")}</h1>
               <p class="text-slate-600 mt-1 ${isAm ? "ethiopic-text" : ""}">${t("lmsHeaderSub")}</p>
             </div>
-            <div class="px-3 py-1.5 rounded-full bg-brand-100 text-brand-800 text-xs font-bold">
-              ${escapeHtml(state.currentUser.name)} • ${isAm ? "ተማሪ" : "Learner"}
-            </div>
+            <div class="px-3 py-1.5 rounded-full bg-brand-100 text-brand-800 text-xs font-bold">${escapeHtml(state.currentUser.name)} • ${isAm ? "ተማሪ" : "Learner"}</div>
           </div>
         </div>
       </section>
@@ -1142,9 +1104,7 @@
                   <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-brand-600" style="width:${pct}%"></div></div>
                   <div class="text-[11px] text-slate-500 mt-1">${pct}% ${isAm ? "ተጠናቅቋል" : "complete"}</div>
                 </div>
-                <button onclick="openCourse('${c.id}')" class="mt-3 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition">
-                  ${isAm ? "ኮርሱን ክፈት" : "Open Course"}
-                </button>
+                <button onclick="openCourse('${escapeAttr(c.id)}')" class="mt-3 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition">${isAm ? "ኮርሱን ክፈት" : "Open Course"}</button>
               </article>`;
           }).join("")}
         </div>
@@ -1182,7 +1142,7 @@
                     <p class="text-xs text-slate-500">${escapeHtml(l.duration || "")}${sc ? " • " + (isAm ? "ውጤት" : "Quiz") + ": " + sc.scorePct + "%" : ""}</p>
                   </div>
                 </div>
-                <button onclick="openLesson('${course.id}','${l.id}')" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">${isAm ? "ክፈት" : "Open"}</button>
+                <button onclick="openLesson('${escapeAttr(course.id)}','${escapeAttr(l.id)}')" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">${isAm ? "ክፈት" : "Open"}</button>
               </div>`;
           }).join("")}
         </div>
@@ -1206,7 +1166,7 @@
     let videoHtml = "";
     if (lesson.videoUrl) {
       const embed = formatVideoEmbedUrl(lesson.videoUrl);
-      videoHtml = `<div class="rounded-2xl overflow-hidden bg-black aspect-video shadow-md"><iframe src="${embed}" class="w-full h-full" frameborder="0" allowfullscreen></iframe></div>`;
+      videoHtml = `<div class="rounded-2xl overflow-hidden bg-black aspect-video shadow-md"><iframe src="${escapeAttr(embed)}" class="w-full h-full" frameborder="0" allowfullscreen></iframe></div>`;
     }
     return `
       <section class="bg-slate-50 border-b border-slate-200">
@@ -1225,15 +1185,15 @@
             <div class="mt-2 space-y-1">
               ${(isAm ? lesson.quiz.optionsAm : lesson.quiz.optionsEn).map((opt, oi) => `
                 <label class="flex items-start gap-2 p-2 rounded-xl hover:bg-slate-50 cursor-pointer">
-                  <input type="radio" name="lesson-quiz" onchange="state.activeLmsQuizAnswers['${lesson.id}']=${oi}; renderApp();" ${state.activeLmsQuizAnswers[lesson.id] === oi ? "checked" : ""} class="mt-1 accent-brand-600" />
+                  <input type="radio" name="lesson-quiz" onchange="state.activeLmsQuizAnswers['${escapeAttr(lesson.id)}']=${oi}; renderApp();" ${state.activeLmsQuizAnswers[lesson.id] === oi ? "checked" : ""} class="mt-1 accent-brand-600" />
                   <span class="text-sm text-slate-700 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(opt)}</span>
                 </label>`).join("")}
             </div>
-            <button onclick="submitLessonQuiz('${course.id}','${lesson.id}')" class="mt-3 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">${isAm ? "ላክ እና ግምገም" : "Submit & Grade"}</button>
+            <button onclick="submitLessonQuiz('${escapeAttr(course.id)}','${escapeAttr(lesson.id)}')" class="mt-3 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">${isAm ? "ላክ እና ግምገም" : "Submit & Grade"}</button>
             ${priorScore ? `<p class="mt-2 text-xs font-bold text-emerald-700">${isAm ? "የቀድሞ ውጤት" : "Previous score"}: ${priorScore.scorePct}%</p>` : ""}
           </div>` : ""}
         <div class="pt-3">
-          <button onclick="completeLesson('${course.id}','${lesson.id}')" class="px-5 py-2.5 rounded-xl ${alreadyDone ? "bg-emerald-600 hover:bg-emerald-700" : "bg-brand-700 hover:bg-brand-800"} text-white text-sm font-bold">
+          <button onclick="completeLesson('${escapeAttr(course.id)}','${escapeAttr(lesson.id)}')" class="px-5 py-2.5 rounded-xl ${alreadyDone ? "bg-emerald-600 hover:bg-emerald-700" : "bg-brand-700 hover:bg-brand-800"} text-white text-sm font-bold">
             <i class="fa-solid fa-circle-check mr-1.5"></i>${alreadyDone ? (isAm ? "ተጠናቅቋል" : "Completed") : (isAm ? "ትምህርቱን ጨርስ" : "Mark Lesson Complete")}
           </button>
         </div>
@@ -1259,7 +1219,7 @@
     const rec = getUserRecord(state.currentUser.id);
     rec.quizScores[lessonId] = { scorePct, at: new Date().toISOString() };
     saveLearnerRecords();
-    showToast(scorePct === 100 ? (state.lang === "am" ? "ትክክል!" : "Correct!") : (state.lang === "am" ? "ስህተት — እንደገና ይሞክሩ" : "Incorrect — try again"), scorePct === 100 ? "success" : "error");
+    showToast(scorePct === 100 ? (state.lang === "am" ? "ትክክል!" : "Correct!") : (state.lang === "am" ? "ስህተት" : "Incorrect — try again"), scorePct === 100 ? "success" : "error");
     renderApp();
   }
 
@@ -1280,20 +1240,15 @@
         <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-7 space-y-4">
           <div class="text-center">
             <h1 class="text-2xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${t("loginTitle")}</h1>
-            <p class="text-xs text-slate-500 mt-1">${isAm ? "የተማሪ አካውንትዎን ይጠቀሙ" : "Use your learner account"}</p>
           </div>
-          <div>
-            <label class="text-xs font-bold text-slate-700">Email</label>
-            <input id="login-email" type="email" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" />
-          </div>
-          <div>
-            <label class="text-xs font-bold text-slate-700">${isAm ? "የይለፍ ቃል" : "Password"}</label>
-            <input id="login-password" type="password" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" />
-          </div>
+          <div><label class="text-xs font-bold text-slate-700">Email</label>
+            <input id="login-email" type="email" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 outline-none text-sm" /></div>
+          <div><label class="text-xs font-bold text-slate-700">${isAm ? "የይለፍ ቃል" : "Password"}</label>
+            <input id="login-password" type="password" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 outline-none text-sm" /></div>
           <button onclick="submitLogin()" class="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold">${isAm ? "ይግቡ" : "Sign In"}</button>
           <div class="flex items-center justify-between text-xs">
-            <button onclick="state.authMode='register'; renderApp();" class="text-brand-700 font-semibold hover:text-brand-800">${isAm ? "አዲስ አካውንት" : "Create account"}</button>
-            <button onclick="state.authMode='forgot'; state.forgotStep=1; renderApp();" class="text-slate-500 hover:text-slate-700">${isAm ? "የይለፍ ቃል ረሱ?" : "Forgot password?"}</button>
+            <button onclick="state.authMode='register'; renderApp();" class="text-brand-700 font-semibold">${isAm ? "አዲስ አካውንት" : "Create account"}</button>
+            <button onclick="state.authMode='forgot'; state.forgotStep=1; renderApp();" class="text-slate-500">${isAm ? "የይለፍ ቃል ረሱ?" : "Forgot password?"}</button>
           </div>
         </div>
       </section>`;
@@ -1303,73 +1258,53 @@
     return `
       <section class="max-w-md mx-auto px-4 py-14">
         <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-7 space-y-4">
-          <div class="text-center">
-            <h1 class="text-2xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${t("createAccountTitle")}</h1>
-          </div>
-          <div>
-            <label class="text-xs font-bold text-slate-700">${isAm ? "ሙሉ ስም" : "Full Name"}</label>
-            <input id="reg-name" type="text" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" />
-          </div>
-          <div>
-            <label class="text-xs font-bold text-slate-700">Email</label>
-            <input id="reg-email" type="email" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" />
-          </div>
-          <div>
-            <label class="text-xs font-bold text-slate-700">${isAm ? "የይለፍ ቃል" : "Password"}</label>
-            <input id="reg-password" type="password" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" />
-          </div>
+          <h1 class="text-2xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${t("createAccountTitle")}</h1>
+          <div><label class="text-xs font-bold text-slate-700">${isAm ? "ሙሉ ስም" : "Full Name"}</label>
+            <input id="reg-name" type="text" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 outline-none text-sm" /></div>
+          <div><label class="text-xs font-bold text-slate-700">Email</label>
+            <input id="reg-email" type="email" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 outline-none text-sm" /></div>
+          <div><label class="text-xs font-bold text-slate-700">${isAm ? "የይለፍ ቃል" : "Password"}</label>
+            <input id="reg-password" type="password" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 outline-none text-sm" /></div>
           <button onclick="submitRegister()" class="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold">${isAm ? "ተመዝግብ" : "Register"}</button>
-          <button onclick="state.authMode='login'; renderApp();" class="text-xs text-slate-500 hover:text-slate-700 w-full text-center">${isAm ? "ወደ መግቢያ" : "Back to sign in"}</button>
+          <button onclick="state.authMode='login'; renderApp();" class="text-xs text-slate-500 w-full text-center">${isAm ? "ወደ መግቢያ" : "Back to sign in"}</button>
         </div>
       </section>`;
   }
 
   function renderForgotForm(isAm) {
     if (state.forgotStep === 1) {
-      return `
-        <section class="max-w-md mx-auto px-4 py-14">
-          <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-7 space-y-4">
-            <h1 class="text-2xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${t("forgotTitle")}</h1>
-            <p class="text-xs text-slate-500">${isAm ? "የኢሜይል አድራሻዎን ያስገቡ — 6 አሃዝ ኮድ እንልክልዎታለን።" : "Enter your email — we will send you a 6-digit code."}</p>
-            <input id="forgot-email" type="email" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" />
-            <button onclick="submitForgotRequest()" class="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold">${isAm ? "ኮድ ላክ" : "Send Code"}</button>
-            <button onclick="state.authMode='login'; renderApp();" class="text-xs text-slate-500 w-full text-center">${isAm ? "ወደ መግቢያ" : "Back to sign in"}</button>
-          </div>
-        </section>`;
-    }
-    return `
-      <section class="max-w-md mx-auto px-4 py-14">
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-7 space-y-3">
+      return `<section class="max-w-md mx-auto px-4 py-14">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-7 space-y-4">
           <h1 class="text-2xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${t("forgotTitle")}</h1>
-          <p class="text-xs text-slate-500">${isAm ? "ኮድ ተልኳል ወደ " : "Code sent to "} <strong>${escapeHtml(state.forgotEmail)}</strong></p>
-          <input id="forgot-otp" type="text" maxlength="6" placeholder="000000" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm text-center tracking-widest font-mono" />
-          <input id="forgot-password" type="password" placeholder="${isAm ? "አዲስ የይለፍ ቃል" : "New password"}" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" />
-          <button onclick="submitForgotConfirm()" class="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold">${isAm ? "አረጋግጥ እና ቀይር" : "Verify & Reset"}</button>
-          <button onclick="state.authMode='login'; state.forgotStep=1; renderApp();" class="text-xs text-slate-500 w-full text-center">${isAm ? "ወደ መግቢያ" : "Back to sign in"}</button>
-        </div>
-      </section>`;
+          <input id="forgot-email" type="email" class="w-full px-3 py-2 rounded-xl border border-slate-300 outline-none text-sm" />
+          <button onclick="submitForgotRequest()" class="w-full py-2.5 rounded-xl bg-brand-700 text-white text-sm font-bold">${isAm ? "ኮድ ላክ" : "Send Code"}</button>
+          <button onclick="state.authMode='login'; renderApp();" class="text-xs text-slate-500 w-full text-center">${isAm ? "ወደ መግቢያ" : "Back to sign in"}</button>
+        </div></section>`;
+    }
+    return `<section class="max-w-md mx-auto px-4 py-14">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-7 space-y-3">
+        <h1 class="text-2xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${t("forgotTitle")}</h1>
+        <p class="text-xs text-slate-500">${isAm ? "ኮድ ተልኳል ወደ " : "Code sent to "} <strong>${escapeHtml(state.forgotEmail)}</strong></p>
+        <input id="forgot-otp" type="text" maxlength="6" placeholder="000000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-center tracking-widest font-mono" />
+        <input id="forgot-password" type="password" placeholder="${isAm ? "አዲስ የይለፍ ቃል" : "New password"}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        <button onclick="submitForgotConfirm()" class="w-full py-2.5 rounded-xl bg-brand-700 text-white text-sm font-bold">${isAm ? "አረጋግጥ" : "Verify & Reset"}</button>
+        <button onclick="state.authMode='login'; state.forgotStep=1; renderApp();" class="text-xs text-slate-500 w-full text-center">${isAm ? "ወደ መግቢያ" : "Back to sign in"}</button>
+      </div></section>`;
   }
 
   async function submitLogin() {
     const email = document.getElementById("login-email").value.trim().toLowerCase();
     const password = document.getElementById("login-password").value;
-
     let user = state.users.find(u => u.email.toLowerCase() === email && u.password === password);
-
-    if (!user && state.backendUrl) {
-      await pullFromBackendApi(true);
-      user = state.users.find(u => u.email.toLowerCase() === email && u.password === password);
-    }
-
-    if (!user) {
-      showToast(state.lang === "am" ? "የተሳሳተ ኢሜይል ወይም የይለፍ ቃል" : "Invalid email or password", "error");
-      return;
-    }
+    if (!user && state.backendUrl) { await pullFromBackendApi(true); user = state.users.find(u => u.email.toLowerCase() === email && u.password === password); }
+    if (!user) { showToast(state.lang === "am" ? "የተሳሳተ ኢሜይል ወይም የይለፍ ቃል" : "Invalid email or password", "error"); return; }
     state.currentUser = { id: user.id, name: user.name, email: user.email, role: user.role };
     saveSession();
-
+    const rec = getUserRecord(user.id);
+    if (Object.keys(state.checklistState).length && !rec.guestChecklist) rec.guestChecklist = state.checklistState;
+    if (Object.keys(state.quizAnswers).length && !rec.guestQuiz) rec.guestQuiz = state.quizAnswers;
+    saveLearnerRecords();
     if (state.backendUrl) await pullFromBackendApi(true);
-
     showToast(state.lang === "am" ? "እንኳን በደህና መጡ" : "Welcome back!", "success");
     navigateTo("#/lms");
   }
@@ -1378,25 +1313,25 @@
     const name = document.getElementById("reg-name").value.trim();
     const email = document.getElementById("reg-email").value.trim().toLowerCase();
     const password = document.getElementById("reg-password").value;
-    if (!name || !email || password.length < 6) {
-      showToast(state.lang === "am" ? "ሁሉንም መስኮች ይሙሉ (የይለፍ ቃል ≥6)" : "Fill all fields (password ≥6 chars)", "error"); return;
-    }
-    if (state.users.some(u => u.email.toLowerCase() === email)) {
-      showToast(state.lang === "am" ? "ይህ ኢሜይል ተመዝግቧል" : "Email already registered", "error"); return;
-    }
+    if (!name || !email || password.length < 6) { showToast("Fill all fields (password ≥6)", "error"); return; }
+    if (state.users.some(u => u.email.toLowerCase() === email)) { showToast("Email already registered", "error"); return; }
     const user = { id: "u_" + Date.now(), name, email, password, role: "learner", createdAt: new Date().toISOString() };
     state.users.push(user);
     localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users));
     const res = await callBackendApi({ action: "registerUser", user });
     if (!res.ok && !res.offline) {
-      showToast(res.error || "Registration failed on server", "error");
+      showToast(res.error || "Registration failed", "error");
       state.users = state.users.filter(u => u.id !== user.id);
       localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users));
       return;
     }
     state.currentUser = { id: user.id, name: user.name, email: user.email, role: user.role };
     saveSession();
-    showToast(state.lang === "am" ? "በተሳካ ሁኔታ ተመዝግበዋል" : "Registered successfully!", "success");
+    const rec = getUserRecord(user.id);
+    if (Object.keys(state.checklistState).length) rec.guestChecklist = state.checklistState;
+    if (Object.keys(state.quizAnswers).length) rec.guestQuiz = state.quizAnswers;
+    saveLearnerRecords();
+    showToast("Registered!", "success");
     if (state.backendUrl) await pullFromBackendApi(true);
     navigateTo("#/lms");
   }
@@ -1406,33 +1341,26 @@
     if (!email) { showToast("Please enter your email", "error"); return; }
     state.forgotEmail = email;
     const res = await callBackendApi({ action: "requestPasswordReset", email });
-    if (res.ok) {
-      state.forgotStep = 2;
-      renderApp();
-      showToast(res.message || "Code sent", "success");
-    } else {
-      showToast(res.error || "Failed to send reset code", "error");
-    }
+    if (res.ok) { state.forgotStep = 2; renderApp(); showToast(res.message || "Code sent", "success"); }
+    else showToast(res.error || "Failed", "error");
   }
 
   async function submitForgotConfirm() {
     const otp = document.getElementById("forgot-otp").value.trim();
     const newPassword = document.getElementById("forgot-password").value;
-    if (!otp || newPassword.length < 6) { showToast("Enter OTP and a new password (≥6 chars)", "error"); return; }
+    if (!otp || newPassword.length < 6) { showToast("Enter OTP and password ≥6", "error"); return; }
     const res = await callBackendApi({ action: "confirmPasswordReset", email: state.forgotEmail, otp, newPassword });
     if (res.ok) {
       const idx = state.users.findIndex(u => u.email.toLowerCase() === state.forgotEmail);
       if (idx !== -1) { state.users[idx].password = newPassword; saveUsers(); }
-      showToast("Password updated! Please sign in.", "success");
+      showToast("Password updated!", "success");
       state.authMode = "login"; state.forgotStep = 1; state.forgotEmail = "";
       renderApp();
-    } else {
-      showToast(res.error || "Failed to reset password", "error");
-    }
+    } else showToast(res.error || "Failed", "error");
   }
 
   /* ============================================================
-   * 15. ADMIN
+   * 15. ADMIN MAIN
    * ============================================================ */
   function renderAdminPage() {
     const isAm = state.lang === "am";
@@ -1445,21 +1373,29 @@
               <h1 class="text-2xl font-extrabold ${isAm ? "ethiopic-text" : ""}">${t("adminHeaderTitle")}</h1>
               <p class="text-slate-400 text-sm mt-1 ${isAm ? "ethiopic-text" : ""}">${t("adminHeaderSub")}</p>
             </div>
-            <button onclick="adminLogout()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
-              <i class="fa-solid fa-right-from-bracket mr-1"></i>${isAm ? "ውጣ" : "Sign Out"}
-            </button>
+            <div class="flex gap-2">
+              <button onclick="pushFullStateToBackend(false)" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>${isAm ? "አሁን አመሳስል" : "Sync Now"}</button>
+              <button onclick="adminLogout()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold"><i class="fa-solid fa-right-from-bracket mr-1"></i>${isAm ? "ውጣ" : "Sign Out"}</button>
+            </div>
           </div>
         </div>
       </section>
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div class="flex flex-wrap gap-2 mb-4 border-b border-slate-200 pb-3">
           ${adminTabs().map(tb => `
-            <button onclick="state.adminTab='${tb.key}'; renderApp();" class="px-3.5 py-2 rounded-xl text-sm font-bold ${state.adminTab === tb.key ? "bg-brand-700 text-white" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"}">
+            <button onclick="exitCourseEditorIfAny(); state.adminTab='${tb.key}'; renderApp();" class="px-3.5 py-2 rounded-xl text-sm font-bold ${state.adminTab === tb.key ? "bg-brand-700 text-white" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"}">
               <i class="fa-solid ${tb.icon} mr-1.5"></i>${tb.label}
             </button>`).join("")}
         </div>
         ${renderAdminTabContent()}
       </section>`;
+  }
+
+  function exitCourseEditorIfAny() {
+    state.editingCourseFormId = null;
+    state.courseFormDraft = null;
+    state.lessonFormDraft = null;
+    state.lessonFormIndex = -1;
   }
 
   function adminTabs() {
@@ -1479,8 +1415,8 @@
       <section class="max-w-md mx-auto px-4 py-14">
         <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-7 space-y-3">
           <h1 class="text-2xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${isAm ? "የአስተዳዳሪ መግቢያ" : "Admin Sign In"}</h1>
-          <input id="admin-email" type="email" placeholder="Admin email" class="w-full px-3 py-2 rounded-xl border border-slate-300 outline-none text-sm" />
-          <input id="admin-password" type="password" placeholder="Password" class="w-full px-3 py-2 rounded-xl border border-slate-300 outline-none text-sm" />
+          <input id="admin-email" type="email" placeholder="Admin email" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input id="admin-password" type="password" placeholder="Password" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
           <button onclick="adminLogin()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold">${isAm ? "ይግቡ" : "Sign In"}</button>
         </div>
       </section>`;
@@ -1495,13 +1431,12 @@
       renderApp();
       showToast("Welcome, Admin!", "success");
       if (state.backendUrl) await pullFromBackendApi(true);
-    } else {
-      showToast("Invalid admin credentials", "error");
-    }
+    } else showToast("Invalid admin credentials", "error");
   }
   function adminLogout() {
     state.isAdminAuthenticated = false;
     localStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);
+    exitCourseEditorIfAny();
     renderApp();
   }
 
@@ -1533,8 +1468,8 @@
                 <p class="text-xs text-slate-500">${escapeHtml(m.category)} • ${escapeHtml(m.audience)}</p>
               </div>
               <div class="flex gap-1">
-                <button onclick="editPost('${m.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">${isAm ? "አርትዕ" : "Edit"}</button>
-                <button onclick="deletePost('${m.id}')" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold">${isAm ? "አጥፋ" : "Delete"}</button>
+                <button onclick="editPost('${escapeAttr(m.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 text-xs font-bold">${isAm ? "አርትዕ" : "Edit"}</button>
+                <button onclick="deletePost('${escapeAttr(m.id)}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">${isAm ? "አጥፋ" : "Delete"}</button>
               </div>
             </div>`).join("")}
         </div>
@@ -1558,8 +1493,8 @@
           <input id="post-video" placeholder="Video URL" value="${escapeAttr(m.videoUrl)}" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
           <textarea id="post-summary-en" placeholder="Summary EN" rows="2" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm">${escapeHtml(m.summaryEn)}</textarea>
           <textarea id="post-summary-am" placeholder="Summary AM" rows="2" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text">${escapeHtml(m.summaryAm)}</textarea>
-          <textarea id="post-body-en" placeholder="Body EN (HTML allowed)" rows="3" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm">${escapeHtml(m.bodyEn)}</textarea>
-          <textarea id="post-body-am" placeholder="Body AM (HTML allowed)" rows="3" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text">${escapeHtml(m.bodyAm)}</textarea>
+          <textarea id="post-body-en" placeholder="Body EN (HTML)" rows="3" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm">${escapeHtml(m.bodyEn)}</textarea>
+          <textarea id="post-body-am" placeholder="Body AM (HTML)" rows="3" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text">${escapeHtml(m.bodyAm)}</textarea>
         </div>
         <div class="flex gap-2">
           <button onclick="savePostForm()" class="px-3 py-1.5 rounded-xl bg-brand-700 text-white text-xs font-bold">${isAm ? "አስቀምጥ" : "Save"}</button>
@@ -1574,7 +1509,7 @@
     if (!confirm("Delete this post?")) return;
     state.materials = state.materials.filter(m => m.id !== id);
     saveMaterials();
-    showToast("Post deleted — saved to cloud", "success");
+    showToast("Post deleted — syncing", "success");
     renderApp();
   }
   function savePostForm() {
@@ -1598,7 +1533,7 @@
     else state.materials = state.materials.map(m => m.id === id ? data : m);
     saveMaterials();
     state.editingMaterialId = null;
-    showToast("Saved — syncing to cloud", "success");
+    showToast("Post saved — syncing", "success");
     renderApp();
   }
 
@@ -1607,7 +1542,7 @@
     return `
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${isAm ? "ብጁ ገጾች" : "Custom Pages"}</h3>
+          <h3 class="font-extrabold ${isAm ? "ethiopic-text" : ""}">${isAm ? "ብጁ ገጾች" : "Custom Pages"}</h3>
           <button onclick="startNewPage()" class="px-3 py-1.5 rounded-xl bg-brand-700 text-white text-xs font-bold">+ ${isAm ? "አዲስ" : "New"}</button>
         </div>
         ${state.editingPageId !== null ? renderPageEditor(isAm) : ""}
@@ -1616,11 +1551,11 @@
             <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200">
               <div>
                 <p class="text-sm font-bold ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? p.titleAm : p.titleEn)}</p>
-                <p class="text-xs text-slate-500">/page/${escapeHtml(p.slug)} ${p.showInNav ? "• nav" : ""}</p>
+                <p class="text-xs text-slate-500">/page/${escapeHtml(p.slug)}</p>
               </div>
               <div class="flex gap-1">
-                <button onclick="editPage('${p.id}')" class="px-2 py-1 rounded-lg bg-slate-100 text-xs font-bold">${isAm ? "አርትዕ" : "Edit"}</button>
-                <button onclick="deletePage('${p.id}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">${isAm ? "አጥፋ" : "Delete"}</button>
+                <button onclick="editPage('${escapeAttr(p.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 text-xs font-bold">${isAm ? "አርትዕ" : "Edit"}</button>
+                <button onclick="deletePage('${escapeAttr(p.id)}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">${isAm ? "አጥፋ" : "Delete"}</button>
               </div>
             </div>`).join("")}
         </div>
@@ -1636,9 +1571,9 @@
           <input id="page-order" type="number" placeholder="Nav order" value="${escapeAttr(p.navOrder)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
           <input id="page-title-en" placeholder="Title EN" value="${escapeAttr(p.titleEn)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
           <input id="page-title-am" placeholder="Title AM" value="${escapeAttr(p.titleAm)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text" />
-          <textarea id="page-body-en" placeholder="Body EN (HTML)" rows="3" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm">${escapeHtml(p.bodyEn)}</textarea>
-          <textarea id="page-body-am" placeholder="Body AM (HTML)" rows="3" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text">${escapeHtml(p.bodyAm)}</textarea>
-          <label class="col-span-2 flex items-center gap-2 text-xs"><input id="page-innav" type="checkbox" ${p.showInNav?"checked":""} class="accent-brand-600" /> ${isAm ? "በናቭ አሳይ" : "Show in navigation"}</label>
+          <textarea id="page-body-en" placeholder="Body EN" rows="3" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm">${escapeHtml(p.bodyEn)}</textarea>
+          <textarea id="page-body-am" placeholder="Body AM" rows="3" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text">${escapeHtml(p.bodyAm)}</textarea>
+          <label class="col-span-2 flex items-center gap-2 text-xs"><input id="page-innav" type="checkbox" ${p.showInNav?"checked":""} /> ${isAm ? "በናቭ አሳይ" : "Show in navigation"}</label>
         </div>
         <div class="flex gap-2">
           <button onclick="savePageForm()" class="px-3 py-1.5 rounded-xl bg-brand-700 text-white text-xs font-bold">${isAm ? "አስቀምጥ" : "Save"}</button>
@@ -1653,7 +1588,7 @@
     if (!confirm("Delete page?")) return;
     state.customPages = state.customPages.filter(p => p.id !== id);
     saveCustomPages();
-    showToast("Page deleted — saved to cloud", "success");
+    showToast("Page deleted — syncing", "success");
     renderApp();
   }
   function savePageForm() {
@@ -1676,7 +1611,7 @@
     else state.customPages = state.customPages.map(p => p.id === id ? data : p);
     saveCustomPages();
     state.editingPageId = null;
-    showToast("Page saved — syncing to cloud", "success");
+    showToast("Page saved — syncing", "success");
     renderApp();
   }
 
@@ -1697,8 +1632,8 @@
                 <p class="text-xs text-slate-500 break-all">${escapeHtml(l.url)}</p>
               </div>
               <div class="flex gap-1">
-                <button onclick="editLink('${l.id}')" class="px-2 py-1 rounded-lg bg-slate-100 text-xs font-bold">${isAm ? "አርትዕ" : "Edit"}</button>
-                <button onclick="deleteLink('${l.id}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">${isAm ? "አጥፋ" : "Delete"}</button>
+                <button onclick="editLink('${escapeAttr(l.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 text-xs font-bold">${isAm ? "አርትዕ" : "Edit"}</button>
+                <button onclick="deleteLink('${escapeAttr(l.id)}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">${isAm ? "አጥፋ" : "Delete"}</button>
               </div>
             </div>`).join("")}
         </div>
@@ -1729,7 +1664,7 @@
     if (!confirm("Delete link?")) return;
     state.customLinks = state.customLinks.filter(l => l.id !== id);
     saveCustomLinks();
-    showToast("Link deleted — saved to cloud", "success");
+    showToast("Link deleted — syncing", "success");
     renderApp();
   }
   function saveLinkForm() {
@@ -1747,34 +1682,435 @@
     else state.customLinks = state.customLinks.map(l => l.id === id ? data : l);
     saveCustomLinks();
     state.editingLinkId = null;
-    showToast("Link saved — syncing to cloud", "success");
+    showToast("Link saved — syncing", "success");
     renderApp();
   }
 
+  /* ============================================================
+   * 15b. ADMIN — COURSES (VISUAL BUILDER)
+   * ============================================================ */
   function renderAdminCoursesTab() {
+    if (state.lessonFormDraft !== null) return renderLessonForm();
+    if (state.editingCourseFormId !== null) return renderCourseForm();
+    return renderAdminCourseList();
+  }
+
+  function renderAdminCourseList() {
     const isAm = state.lang === "am";
     return `
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-        <h3 class="font-extrabold mb-3 ${isAm ? "ethiopic-text" : ""}">${isAm ? "የLMS ኮርሶች" : "LMS Courses"}</h3>
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="font-extrabold ${isAm ? "ethiopic-text" : ""}">${isAm ? "የLMS ኮርሶች" : "LMS Courses"}</h3>
+            <p class="text-xs text-slate-500 mt-1">${isAm ? "ኮርስ ይፍጠሩ፣ ያርትዑ ወይም ይሰርዙ።" : "Create, edit, or delete courses and their lessons."}</p>
+          </div>
+          <button onclick="startNewCourseForm()" class="px-3 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">
+            <i class="fa-solid fa-plus mr-1"></i>${isAm ? "አዲስ ኮርስ" : "New Course"}
+          </button>
+        </div>
         <div class="space-y-3">
+          ${state.courses.length === 0 ? `<p class="text-sm text-slate-500 text-center py-8">${isAm ? "እስካሁን ኮርስ የለም። 'አዲስ ኮርስ' ይጫኑ።" : "No courses yet. Click 'New Course' to add one."}</p>` : ""}
           ${state.courses.map(c => `
-            <div class="p-3 rounded-xl border border-slate-200">
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="text-sm font-bold ${isAm ? "ethiopic-text" : ""}">${escapeHtml(c.code)} — ${escapeHtml(isAm ? c.titleAm : c.titleEn)}</p>
-                  <p class="text-xs text-slate-500">${c.lessons.length} ${isAm ? "ትምህርቶች" : "lessons"}</p>
+            <div class="p-4 rounded-xl border border-slate-200 hover:border-brand-300 transition">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${escapeHtml(c.code)}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 font-bold">${escapeHtml(c.audience)}</span>
+                    <span class="text-[11px] text-slate-500">${c.lessons.length} ${isAm ? "ትምህርቶች" : "lessons"}</span>
+                  </div>
+                  <p class="text-sm font-bold ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? c.titleAm : c.titleEn)}</p>
+                  <p class="text-xs text-slate-500 mt-0.5 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? c.descAm : c.descEn)}</p>
+                </div>
+                <div class="flex gap-1 flex-shrink-0">
+                  <button onclick="startEditCourseForm('${escapeAttr(c.id)}')" class="px-2 py-1 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">
+                    <i class="fa-solid fa-pen mr-1"></i>${isAm ? "አርትዕ" : "Edit"}
+                  </button>
+                  <button onclick="loadCourseIntoBulkJSON('${escapeAttr(c.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold" title="${isAm ? "በJSON አርትዕ" : "Edit as JSON"}">
+                    <i class="fa-solid fa-code"></i>
+                  </button>
+                  <button onclick="deleteCourse('${escapeAttr(c.id)}')" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
                 </div>
               </div>
               <div class="mt-2 space-y-1 pl-3 border-l-2 border-brand-200">
-                ${c.lessons.map(l => `
+                ${c.lessons.map((l, i) => `
                   <div class="flex items-center justify-between text-xs">
-                    <span class="${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? l.titleAm : l.titleEn)}</span>
+                    <span class="${isAm ? "ethiopic-text" : ""}">${i + 1}. ${escapeHtml(isAm ? l.titleAm : l.titleEn)}</span>
                     <span class="text-slate-500">${escapeHtml(l.duration || "")} ${l.quiz ? "• quiz" : ""}</span>
                   </div>`).join("")}
               </div>
             </div>`).join("")}
         </div>
       </div>`;
+  }
+
+  function renderCourseForm() {
+    const isAm = state.lang === "am";
+    const draft = state.courseFormDraft;
+    if (!draft) { state.editingCourseFormId = null; return renderAdminCourseList(); }
+    const isNew = state.editingCourseFormId === "new";
+    return `
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <h3 class="font-extrabold ${isAm ? "ethiopic-text" : ""}">
+              <i class="fa-solid fa-graduation-cap text-brand-700 mr-1.5"></i>
+              ${isNew ? (isAm ? "አዲስ ኮርስ" : "New Course") : (isAm ? "ኮርስ አርትዕ" : "Edit Course")}
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">${isAm ? "ለወላጆች ወይም ለነርሶች የትምህርት ኮርስ ይፍጠሩ።" : "Build a course with lessons. Click Save Course when done."}</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="saveCourseForm()" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold">
+              <i class="fa-solid fa-floppy-disk mr-1"></i>${isAm ? "ኮርሱን አስቀምጥ" : "Save Course"}
+            </button>
+            <button onclick="cancelCourseForm()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold">
+              ${isAm ? "ሰርዝ" : "Cancel"}
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-sm text-slate-700 mb-2">${isAm ? "የኮርስ መረጃ" : "Course Info"}</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] font-bold text-slate-600">Code</label>
+              <input id="cf-code" value="${escapeAttr(draft.code)}" oninput="state.courseFormDraft.code = this.value" placeholder="ENC-101" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-600">${isAm ? "ታዳሚ" : "Audience"}</label>
+              <select id="cf-audience" onchange="state.courseFormDraft.audience = this.value" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm">
+                <option value="nurses" ${draft.audience === "nurses" ? "selected" : ""}>Nurses</option>
+                <option value="parents" ${draft.audience === "parents" ? "selected" : ""}>Parents</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-600">${isAm ? "ደረጃ (EN)" : "Level (EN)"}</label>
+              <input id="cf-level-en" value="${escapeAttr(draft.levelEn)}" oninput="state.courseFormDraft.levelEn = this.value" placeholder="Core Clinical" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-600">${isAm ? "ደረጃ (AM)" : "Level (AM)"}</label>
+              <input id="cf-level-am" value="${escapeAttr(draft.levelAm)}" oninput="state.courseFormDraft.levelAm = this.value" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-600">${isAm ? "ርዕስ (EN)" : "Title (EN)"} <span class="text-rose-600">*</span></label>
+              <input id="cf-title-en" value="${escapeAttr(draft.titleEn)}" oninput="state.courseFormDraft.titleEn = this.value" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-600">${isAm ? "ርዕስ (AM)" : "Title (AM)"}</label>
+              <input id="cf-title-am" value="${escapeAttr(draft.titleAm)}" oninput="state.courseFormDraft.titleAm = this.value" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-[11px] font-bold text-slate-600">${isAm ? "መግለጫ (EN)" : "Description (EN)"}</label>
+              <textarea id="cf-desc-en" rows="2" oninput="state.courseFormDraft.descEn = this.value" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm">${escapeHtml(draft.descEn)}</textarea>
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-[11px] font-bold text-slate-600">${isAm ? "መግለጫ (AM)" : "Description (AM)"}</label>
+              <textarea id="cf-desc-am" rows="2" oninput="state.courseFormDraft.descAm = this.value" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text">${escapeHtml(draft.descAm)}</textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-3">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-bold text-sm text-slate-700">${isAm ? "ትምህርቶች" : "Lessons"} (${draft.lessons.length})</h4>
+            <button onclick="addLessonToCourse()" class="px-3 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">
+              <i class="fa-solid fa-plus mr-1"></i>${isAm ? "ትምህርት ጨምር" : "Add Lesson"}
+            </button>
+          </div>
+          <div class="space-y-2">
+            ${draft.lessons.length === 0 ? `<p class="text-xs text-slate-500 text-center py-4">${isAm ? "እስካሁን ትምህርት የለም። 'ትምህርት ጨምር' ይጫኑ።" : "No lessons yet. Click 'Add Lesson' to create one."}</p>` : ""}
+            ${draft.lessons.map((l, idx) => `
+              <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-brand-300 transition">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 mb-0.5">
+                    <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-xs font-bold">${idx + 1}</span>
+                    <p class="text-sm font-bold truncate ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? (l.titleAm || l.titleEn) : l.titleEn)}</p>
+                    ${l.quiz ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-bold">quiz</span>' : ''}
+                  </div>
+                  <p class="text-xs text-slate-500 pl-8">${escapeHtml(l.duration || "")} ${l.videoUrl ? '• video' : ''}</p>
+                </div>
+                <div class="flex gap-1 flex-shrink-0">
+                  <button onclick="moveLessonInCourse(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="px-1.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs disabled:opacity-30 disabled:cursor-not-allowed" title="Move up"><i class="fa-solid fa-arrow-up"></i></button>
+                  <button onclick="moveLessonInCourse(${idx}, 1)" ${idx === draft.lessons.length - 1 ? "disabled" : ""} class="px-1.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs disabled:opacity-30 disabled:cursor-not-allowed" title="Move down"><i class="fa-solid fa-arrow-down"></i></button>
+                  <button onclick="editLessonInCourse(${idx})" class="px-2 py-1 rounded-lg bg-brand-100 hover:bg-brand-200 text-brand-700 text-xs font-bold"><i class="fa-solid fa-pen mr-1"></i>${isAm ? "አርትዕ" : "Edit"}</button>
+                  <button onclick="deleteLessonFromCourse(${idx})" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+                </div>
+              </div>`).join("")}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderLessonForm() {
+    const isAm = state.lang === "am";
+    const draft = state.lessonFormDraft;
+    if (!draft) return renderCourseForm();
+    const isQuiz = !!draft.quiz;
+    const quiz = draft.quiz || { questionEn:"", questionAm:"", optionsEn:["","","",""], optionsAm:["","","",""], correctIndex:0 };
+    return `
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <h3 class="font-extrabold ${isAm ? "ethiopic-text" : ""}">
+              <i class="fa-solid fa-book-open text-brand-700 mr-1.5"></i>
+              ${state.lessonFormMode === "new" ? (isAm ? "አዲስ ትምህርት" : "New Lesson") : (isAm ? "ትምህርት አርትዕ" : "Edit Lesson")}
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">${isAm ? "የትምህርቱን ይዘት ይሙሉ። ሲጨርሱ 'አስቀምጥ' ይጫኑ።" : "Fill the lesson content, then click Save."}</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="saveLessonToCourse()" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold">
+              <i class="fa-solid fa-floppy-disk mr-1"></i>${isAm ? "ትምህርቱን አስቀምጥ" : "Save Lesson"}
+            </button>
+            <button onclick="cancelLessonForm()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold">
+              ${isAm ? "ሰርዝ" : "Cancel"}
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div>
+            <label class="text-[11px] font-bold text-slate-600">${isAm ? "ርዕስ (EN)" : "Title (EN)"} <span class="text-rose-600">*</span></label>
+            <input id="lf-title-en" value="${escapeAttr(draft.titleEn)}" oninput="state.lessonFormDraft.titleEn = this.value" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600">${isAm ? "ርዕስ (AM)" : "Title (AM)"}</label>
+            <input id="lf-title-am" value="${escapeAttr(draft.titleAm)}" oninput="state.lessonFormDraft.titleAm = this.value" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600">${isAm ? "ቆይታ" : "Duration"}</label>
+            <input id="lf-duration" value="${escapeAttr(draft.duration)}" oninput="state.lessonFormDraft.duration = this.value" placeholder="12 min" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600">${isAm ? "የቪዲዮ URL" : "Video URL"}</label>
+            <input id="lf-video" value="${escapeAttr(draft.videoUrl)}" oninput="state.lessonFormDraft.videoUrl = this.value" placeholder="https://youtube.com/..." class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600">${isAm ? "ማጠቃለያ (EN)" : "Summary (EN)"}</label>
+            <textarea id="lf-summary-en" rows="2" oninput="state.lessonFormDraft.summaryEn = this.value" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm">${escapeHtml(draft.summaryEn)}</textarea>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600">${isAm ? "ማጠቃለያ (AM)" : "Summary (AM)"}</label>
+            <textarea id="lf-summary-am" rows="2" oninput="state.lessonFormDraft.summaryAm = this.value" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text">${escapeHtml(draft.summaryAm)}</textarea>
+          </div>
+          <div class="md:col-span-2">
+            <label class="text-[11px] font-bold text-slate-600">${isAm ? "ይዘት (EN, HTML)" : "Body (EN, HTML allowed)"}</label>
+            <textarea id="lf-body-en" rows="4" oninput="state.lessonFormDraft.bodyEn = this.value" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm font-mono text-xs">${escapeHtml(draft.bodyEn)}</textarea>
+          </div>
+          <div class="md:col-span-2">
+            <label class="text-[11px] font-bold text-slate-600">${isAm ? "ይዘት (AM, HTML)" : "Body (AM, HTML allowed)"}</label>
+            <textarea id="lf-body-am" rows="4" oninput="state.lessonFormDraft.bodyAm = this.value" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm font-mono text-xs ethiopic-text">${escapeHtml(draft.bodyAm)}</textarea>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-3">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h4 class="font-bold text-sm text-slate-700">${isAm ? "የእውቀት መመዘኛ (አማራጭ)" : "Knowledge Check (optional)"}</h4>
+              <p class="text-[11px] text-slate-500">${isAm ? "ካስፈለገ የመጨረሻ ፈተና ይጨምሩ።" : "Add a quiz at the end of this lesson."}</p>
+            </div>
+            <button onclick="toggleQuizInLesson()" class="px-3 py-1.5 rounded-xl ${isQuiz ? "bg-rose-100 text-rose-700 hover:bg-rose-200" : "bg-emerald-100 text-emerald-700 hover:bg-emerald-200"} text-xs font-bold">
+              <i class="fa-solid ${isQuiz ? "fa-minus" : "fa-plus"} mr-1"></i>
+              ${isQuiz ? (isAm ? "ፈተና አስወግድ" : "Remove quiz") : (isAm ? "ፈተና ጨምር" : "Add quiz")}
+            </button>
+          </div>
+          ${isQuiz ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 bg-amber-50 border border-amber-200 rounded-xl p-3">
+              <div class="md:col-span-2">
+                <label class="text-[11px] font-bold text-slate-600">${isAm ? "ጥያቄ (EN)" : "Question (EN)"} <span class="text-rose-600">*</span></label>
+                <input id="lf-quiz-q-en" value="${escapeAttr(quiz.questionEn)}" oninput="state.lessonFormDraft.quiz.questionEn = this.value" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="text-[11px] font-bold text-slate-600">${isAm ? "ጥያቄ (AM)" : "Question (AM)"}</label>
+                <input id="lf-quiz-q-am" value="${escapeAttr(quiz.questionAm)}" oninput="state.lessonFormDraft.quiz.questionAm = this.value" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text" />
+              </div>
+              ${[0,1,2,3].map(i => `
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-amber-200 text-amber-800 flex items-center justify-center text-xs font-bold flex-shrink-0">${i + 1}</span>
+                  <input id="lf-quiz-opt-en-${i}" value="${escapeAttr(quiz.optionsEn[i] || "")}" oninput="state.lessonFormDraft.quiz.optionsEn[${i}] = this.value" placeholder="Option EN" class="flex-1 px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
+                  <input id="lf-quiz-opt-am-${i}" value="${escapeAttr(quiz.optionsAm[i] || "")}" oninput="state.lessonFormDraft.quiz.optionsAm[${i}] = this.value" placeholder="አማራጭ AM" class="flex-1 px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text" />
+                </div>`).join("")}
+              <div class="md:col-span-2">
+                <label class="text-[11px] font-bold text-slate-600">${isAm ? "ትክክለኛው መልስ" : "Correct answer"}</label>
+                <select id="lf-quiz-correct" onchange="state.lessonFormDraft.quiz.correctIndex = parseInt(this.value, 10)" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 text-sm">
+                  ${[0,1,2,3].map(i => `<option value="${i}" ${quiz.correctIndex === i ? "selected" : ""}>${isAm ? "አማራጭ" : "Option"} ${i + 1}</option>`).join("")}
+                </select>
+              </div>
+            </div>` : ""}
+        </div>
+      </div>`;
+  }
+
+  /* Course builder helpers */
+  function startNewCourseForm() {
+    state.editingCourseFormId = "new";
+    state.courseFormDraft = {
+      id: "course-" + Date.now(),
+      code: "",
+      audience: "nurses",
+      levelEn: "",
+      levelAm: "",
+      titleEn: "",
+      titleAm: "",
+      descEn: "",
+      descAm: "",
+      lessons: []
+    };
+    state.lessonFormDraft = null;
+    state.lessonFormIndex = -1;
+    renderApp();
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+
+  function startEditCourseForm(courseId) {
+    const course = state.courses.find(c => c.id === courseId);
+    if (!course) return;
+    state.editingCourseFormId = courseId;
+    state.courseFormDraft = JSON.parse(JSON.stringify(course));
+    state.lessonFormDraft = null;
+    state.lessonFormIndex = -1;
+    renderApp();
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+
+  function cancelCourseForm() {
+    if (state.editingCourseFormId === "new" && state.courseFormDraft && state.courseFormDraft.lessons.length) {
+      if (!confirm("Discard this new course and its lessons?")) return;
+    }
+    state.editingCourseFormId = null;
+    state.courseFormDraft = null;
+    state.lessonFormDraft = null;
+    state.lessonFormIndex = -1;
+    renderApp();
+  }
+
+  function saveCourseForm() {
+    const draft = state.courseFormDraft;
+    if (!draft) return;
+    if (!draft.titleEn || !draft.titleEn.trim()) { showToast("Course Title (EN) is required", "error"); return; }
+    if (!draft.code || !draft.code.trim()) { showToast("Course Code is required", "error"); return; }
+    if (!draft.lessons.length) { showToast("Add at least one lesson before saving", "error"); return; }
+    const isNew = state.editingCourseFormId === "new";
+    if (isNew) state.courses.push(draft);
+    else state.courses = state.courses.map(c => c.id === draft.id ? draft : c);
+    saveCourses();
+    state.editingCourseFormId = null;
+    state.courseFormDraft = null;
+    state.lessonFormDraft = null;
+    state.lessonFormIndex = -1;
+    showToast("Course saved — syncing to cloud", "success");
+    renderApp();
+  }
+
+  function addLessonToCourse() {
+    state.lessonFormDraft = {
+      id: "lesson-" + Date.now(),
+      titleEn: "", titleAm: "", duration: "", videoUrl: "",
+      summaryEn: "", summaryAm: "", bodyEn: "", bodyAm: "", quiz: null
+    };
+    state.lessonFormMode = "new";
+    state.lessonFormIndex = -1;
+    renderApp();
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+
+  function editLessonInCourse(index) {
+    const lesson = state.courseFormDraft.lessons[index];
+    if (!lesson) return;
+    state.lessonFormDraft = JSON.parse(JSON.stringify(lesson));
+    state.lessonFormMode = "edit";
+    state.lessonFormIndex = index;
+    renderApp();
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+
+  function deleteLessonFromCourse(index) {
+    if (!confirm("Delete this lesson?")) return;
+    state.courseFormDraft.lessons.splice(index, 1);
+    renderApp();
+  }
+
+  function moveLessonInCourse(index, direction) {
+    const lessons = state.courseFormDraft.lessons;
+    const target = index + direction;
+    if (target < 0 || target >= lessons.length) return;
+    const tmp = lessons[index];
+    lessons[index] = lessons[target];
+    lessons[target] = tmp;
+    renderApp();
+  }
+
+  function saveLessonToCourse() {
+    const draft = state.lessonFormDraft;
+    if (!draft) return;
+    if (!draft.titleEn || !draft.titleEn.trim()) { showToast("Lesson Title (EN) is required", "error"); return; }
+
+    if (draft.quiz) {
+      const qEn = (draft.quiz.questionEn || "").trim();
+      if (!qEn) { showToast("Quiz question (EN) is required", "error"); return; }
+      // Trim empty trailing options
+      const optsEn = (draft.quiz.optionsEn || []).map(o => (o || "").trim());
+      const optsAm = (draft.quiz.optionsAm || []).map(o => (o || "").trim());
+      const nonEmpty = optsEn.filter(o => o).length;
+      if (nonEmpty < 2) { showToast("Provide at least 2 quiz options", "error"); return; }
+      const cIdx = Number(draft.quiz.correctIndex);
+      if (isNaN(cIdx) || cIdx < 0 || cIdx >= 4 || !optsEn[cIdx]) {
+        showToast("The selected correct answer has no text", "error"); return;
+      }
+      draft.quiz.optionsEn = optsEn;
+      draft.quiz.optionsAm = optsAm.map((o, i) => o || optsEn[i]);
+    }
+
+    if (state.lessonFormMode === "new") state.courseFormDraft.lessons.push(draft);
+    else state.courseFormDraft.lessons[state.lessonFormIndex] = draft;
+
+    state.lessonFormDraft = null;
+    state.lessonFormIndex = -1;
+    showToast("Lesson saved — click 'Save Course' to persist", "success");
+    renderApp();
+  }
+
+  function cancelLessonForm() {
+    state.lessonFormDraft = null;
+    state.lessonFormIndex = -1;
+    renderApp();
+  }
+
+  function toggleQuizInLesson() {
+    if (!state.lessonFormDraft) return;
+    if (state.lessonFormDraft.quiz) {
+      if (!confirm("Remove quiz from this lesson?")) return;
+      state.lessonFormDraft.quiz = null;
+    } else {
+      state.lessonFormDraft.quiz = {
+        questionEn: "", questionAm: "",
+        optionsEn: ["", "", "", ""], optionsAm: ["", "", "", ""],
+        correctIndex: 0
+      };
+    }
+    renderApp();
+  }
+
+  function loadCourseIntoBulkJSON(courseId) {
+    const course = state.courses.find(c => c.id === courseId);
+    if (!course) return;
+    exitCourseEditorIfAny();
+    state.bulkImportText = JSON.stringify({ courses: [course] }, null, 2);
+    state.bulkImportFormat = "json";
+    state.bulkImportMode = "merge";
+    state.adminTab = "bulk";
+    analyzeBulkImport();
+    renderApp();
+    showToast("Course loaded into Bulk Import — edit the JSON and click Import to save", "info");
+  }
+
+  function deleteCourse(courseId) {
+    if (!confirm("Delete this course and all its lessons?")) return;
+    state.courses = state.courses.filter(c => c.id !== courseId);
+    saveCourses();
+    showToast("Course deleted — syncing to cloud", "success");
+    renderApp();
   }
 
   function renderAdminStudentsTab() {
@@ -1786,6 +2122,7 @@
         <h3 class="font-extrabold mb-3 ${isAm ? "ethiopic-text" : ""}">${isAm ? "ተማሪዎች እና ውጤቶች" : "Students & Grades"}</h3>
         <input oninput="state.studentSearchQuery=this.value; renderApp();" placeholder="${isAm ? "ፈልግ..." : "Search..."}" value="${escapeAttr(state.studentSearchQuery)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm mb-3" />
         <div class="space-y-2">
+          ${users.length === 0 ? `<p class="text-xs text-slate-500 text-center py-4">${isAm ? "ተማሪ አልተመዘገበም" : "No learners registered yet."}</p>` : ""}
           ${users.map(u => {
             const g = computeUserGradeSummary(u.id);
             return `
@@ -1806,7 +2143,7 @@
   }
 
   /* ============================================================
-   * 15b. ADMIN — BULK IMPORT TAB
+   * 15c. ADMIN — BULK IMPORT
    * ============================================================ */
   function renderAdminBulkTab() {
     const isAm = state.lang === "am";
@@ -1814,37 +2151,20 @@
     const errs = state.bulkImportErrors || [];
     const warns = state.bulkImportWarnings || [];
     const total = preview ? (preview.materials || 0) + (preview.courses || 0) + (preview.customPages || 0) + (preview.customLinks || 0) : 0;
-
     return `
       <div class="space-y-4">
-
-        <!-- Templates -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <h3 class="font-extrabold mb-1 ${isAm ? "ethiopic-text" : ""}">
-            <i class="fa-solid fa-download text-brand-700 mr-1.5"></i>${isAm ? "የምሳሌ ፋይሎች" : "Template Files"}
-          </h3>
-          <p class="text-xs text-slate-500 mb-3 ${isAm ? "ethiopic-text" : ""}">${isAm ? "ለማስመጣት ትክክለኛውን ቅርጸት ለማየት ምሳሌ ፋይል ያውርዱ።" : "Download a sample file to see the exact format required."}</p>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="downloadBulkTemplate('posts-csv')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
-              <i class="fa-solid fa-file-csv mr-1"></i>${isAm ? "ጽሑፎች (CSV)" : "Posts (CSV)"}
-            </button>
-            <button onclick="downloadBulkTemplate('posts-json')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
-              <i class="fa-solid fa-file-code mr-1"></i>${isAm ? "ጽሑፎች (JSON)" : "Posts (JSON)"}
-            </button>
-            <button onclick="downloadBulkTemplate('courses-json')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
-              <i class="fa-solid fa-file-code mr-1"></i>${isAm ? "ኮርሶች + ፈተናዎች (JSON)" : "Courses + Quizzes (JSON)"}
-            </button>
-            <button onclick="downloadBulkTemplate('everything-json')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
-              <i class="fa-solid fa-file-code mr-1"></i>${isAm ? "ሁሉም (JSON)" : "Everything (JSON)"}
-            </button>
+          <h3 class="font-extrabold mb-1 ${isAm ? "ethiopic-text" : ""}"><i class="fa-solid fa-download text-brand-700 mr-1.5"></i>${isAm ? "የምሳሌ ፋይሎች" : "Templates"}</h3>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <button onclick="downloadBulkTemplate('posts-csv')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold"><i class="fa-solid fa-file-csv mr-1"></i>Posts (CSV)</button>
+            <button onclick="downloadBulkTemplate('posts-json')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold"><i class="fa-solid fa-file-code mr-1"></i>Posts (JSON)</button>
+            <button onclick="downloadBulkTemplate('courses-json')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold"><i class="fa-solid fa-file-code mr-1"></i>Courses + Quizzes (JSON)</button>
+            <button onclick="downloadBulkTemplate('everything-json')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold"><i class="fa-solid fa-file-code mr-1"></i>Everything (JSON)</button>
           </div>
         </div>
 
-        <!-- File upload zone -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <h3 class="font-extrabold mb-3 ${isAm ? "ethiopic-text" : ""}">
-            <i class="fa-solid fa-cloud-arrow-up text-brand-700 mr-1.5"></i>${isAm ? "ፋይል ይጫኑ" : "Upload a File"}
-          </h3>
+          <h3 class="font-extrabold mb-3 ${isAm ? "ethiopic-text" : ""}"><i class="fa-solid fa-cloud-arrow-up text-brand-700 mr-1.5"></i>${isAm ? "ፋይል ይጫኑ" : "Upload a File"}</h3>
           <input type="file" id="bulk-file-input" accept=".json,.csv,.txt" onchange="handleBulkFileChange(event)" class="hidden" />
           <div ondragover="event.preventDefault(); this.classList.add('border-brand-500','bg-brand-50');"
                ondragleave="this.classList.remove('border-brand-500','bg-brand-50');"
@@ -1857,110 +2177,66 @@
           </div>
         </div>
 
-        <!-- Paste area -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
           <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
-            <h3 class="font-extrabold ${isAm ? "ethiopic-text" : ""}">
-              <i class="fa-solid fa-paste text-brand-700 mr-1.5"></i>${isAm ? "ወይም እዚህ ይለጥፉ" : "Or Paste Content"}
-            </h3>
-            <select onchange="state.bulkImportFormat = this.value; analyzeBulkImport(); renderApp();"
-                    class="px-2 py-1 rounded-lg border border-slate-300 text-xs font-semibold">
+            <h3 class="font-extrabold ${isAm ? "ethiopic-text" : ""}"><i class="fa-solid fa-paste text-brand-700 mr-1.5"></i>${isAm ? "ወይም እዚህ ይለጥፉ" : "Or Paste Content"}</h3>
+            <select onchange="state.bulkImportFormat = this.value; analyzeBulkImport(); renderApp();" class="px-2 py-1 rounded-lg border border-slate-300 text-xs font-semibold">
               <option value="json" ${state.bulkImportFormat === 'json' ? 'selected' : ''}>JSON</option>
-              <option value="csv" ${state.bulkImportFormat === 'csv' ? 'selected' : ''}>CSV (materials only)</option>
+              <option value="csv" ${state.bulkImportFormat === 'csv' ? 'selected' : ''}>CSV</option>
             </select>
           </div>
           <textarea id="bulk-text" rows="10" oninput="state.bulkImportText = this.value; analyzeBulkImport(); renderApp();"
-                    placeholder="${state.bulkImportFormat === 'json'
-                      ? '{\n  "materials": [ ... ],\n  "courses": [ ... ]\n}'
-                      : 'id,audience,category,date,duration,videoUrl,titleEn,titleAm,summaryEn,summaryAm,bodyEn,bodyAm\n\"\",parents,Thermal Care,2026-12-15,4 min,,Title EN,ርዕስ,,,<p>Hello</p>,'}"
-                    class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-brand-500 outline-none"
+                    placeholder="${state.bulkImportFormat === 'json' ? '{\n  "materials": [ ... ],\n  "courses": [ ... ]\n}' : 'id,audience,category,date,duration,videoUrl,titleEn,titleAm,summaryEn,summaryAm,bodyEn,bodyAm'}"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs outline-none"
           >${escapeHtml(state.bulkImportText)}</textarea>
         </div>
 
-        <!-- Preview / Errors -->
         ${preview ? `
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-2">
-            <h3 class="font-extrabold ${isAm ? "ethiopic-text" : ""}">
-              <i class="fa-solid fa-eye text-brand-700 mr-1.5"></i>${isAm ? "ቅድመ እይታ" : "Preview"}
-            </h3>
+            <h3 class="font-extrabold ${isAm ? "ethiopic-text" : ""}"><i class="fa-solid fa-eye text-brand-700 mr-1.5"></i>${isAm ? "ቅድመ እይታ" : "Preview"}</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              ${preview.materials ? `<div class="p-2 rounded-xl bg-brand-50 border border-brand-200 text-xs font-bold text-brand-800">${preview.materials} ${isAm ? "ጽሑፎች" : "posts"}</div>` : ""}
-              ${preview.courses ? `<div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">${preview.courses} ${isAm ? "ኮርሶች" : "courses"}</div>` : ""}
-              ${preview.customPages ? `<div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">${preview.customPages} ${isAm ? "ገጾች" : "pages"}</div>` : ""}
-              ${preview.customLinks ? `<div class="p-2 rounded-xl bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800">${preview.customLinks} ${isAm ? "ሊንኮች" : "links"}</div>` : ""}
+              ${preview.materials ? `<div class="p-2 rounded-xl bg-brand-50 border border-brand-200 text-xs font-bold text-brand-800">${preview.materials} posts</div>` : ""}
+              ${preview.courses ? `<div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">${preview.courses} courses</div>` : ""}
+              ${preview.customPages ? `<div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">${preview.customPages} pages</div>` : ""}
+              ${preview.customLinks ? `<div class="p-2 rounded-xl bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800">${preview.customLinks} links</div>` : ""}
             </div>
           </div>
         ` : ""}
 
-        ${errs.length ? `
-          <div class="bg-rose-50 border border-rose-300 rounded-2xl p-4 space-y-1">
-            <h3 class="font-extrabold text-rose-900 text-sm">
-              <i class="fa-solid fa-circle-exclamation mr-1.5"></i>${isAm ? "ስህተቶች" : "Errors"} (${errs.length})
-            </h3>
-            <ul class="text-xs text-rose-800 space-y-1 list-disc pl-5 max-h-40 overflow-y-auto">
-              ${errs.slice(0, 30).map(e => `<li>${escapeHtml(e)}</li>`).join("")}
-              ${errs.length > 30 ? `<li>... ${errs.length - 30} more</li>` : ""}
-            </ul>
-          </div>
-        ` : ""}
+        ${errs.length ? `<div class="bg-rose-50 border border-rose-300 rounded-2xl p-4 space-y-1">
+            <h3 class="font-extrabold text-rose-900 text-sm"><i class="fa-solid fa-circle-exclamation mr-1.5"></i>Errors (${errs.length})</h3>
+            <ul class="text-xs text-rose-800 space-y-1 list-disc pl-5 max-h-40 overflow-y-auto">${errs.slice(0,30).map(e => `<li>${escapeHtml(e)}</li>`).join("")}</ul>
+          </div>` : ""}
 
-        ${warns.length ? `
-          <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-1">
-            <h3 class="font-extrabold text-amber-900 text-sm">
-              <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>${isAm ? "ማስጠንቀቂያዎች" : "Warnings"} (${warns.length})
-            </h3>
-            <ul class="text-xs text-amber-800 space-y-1 list-disc pl-5 max-h-32 overflow-y-auto">
-              ${warns.slice(0, 20).map(w => `<li>${escapeHtml(w)}</li>`).join("")}
-            </ul>
-          </div>
-        ` : ""}
-
-        <!-- Mode & Import -->
         ${preview && !errs.length ? `
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
-            <h3 class="font-extrabold ${isAm ? "ethiopic-text" : ""}">
-              <i class="fa-solid fa-sliders text-brand-700 mr-1.5"></i>${isAm ? "የማስመጣት ዘዴ" : "Import Mode"}
-            </h3>
+            <h3 class="font-extrabold ${isAm ? "ethiopic-text" : ""}"><i class="fa-solid fa-sliders text-brand-700 mr-1.5"></i>${isAm ? "የማስመጣት ዘዴ" : "Import Mode"}</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <label class="flex items-start gap-2 p-3 rounded-xl border ${state.bulkImportMode === 'merge' ? 'border-brand-500 bg-brand-50' : 'border-slate-200'} cursor-pointer">
-                <input type="radio" name="bulk-mode" value="merge" onchange="state.bulkImportMode='merge'; renderApp();" ${state.bulkImportMode === 'merge' ? 'checked' : ''} class="mt-1 accent-brand-600" />
-                <div>
-                  <p class="text-sm font-bold text-slate-900">${isAm ? "አዋህድ (Merge)" : "Merge"}</p>
-                  <p class="text-xs text-slate-500">${isAm ? "አዳዲስ ጨምር፤ ያሉትን በID አዘምን" : "Add new items; update existing ones by id"}</p>
-                </div>
+                <input type="radio" name="bulk-mode" value="merge" onchange="state.bulkImportMode='merge'; renderApp();" ${state.bulkImportMode === 'merge' ? 'checked' : ''} class="mt-1" />
+                <div><p class="text-sm font-bold">Merge</p><p class="text-xs text-slate-500">Add new; update existing by id</p></div>
               </label>
               <label class="flex items-start gap-2 p-3 rounded-xl border ${state.bulkImportMode === 'replace' ? 'border-rose-500 bg-rose-50' : 'border-slate-200'} cursor-pointer">
-                <input type="radio" name="bulk-mode" value="replace" onchange="state.bulkImportMode='replace'; renderApp();" ${state.bulkImportMode === 'replace' ? 'checked' : ''} class="mt-1 accent-rose-600" />
-                <div>
-                  <p class="text-sm font-bold text-slate-900">${isAm ? "ተካ (Replace)" : "Replace"}</p>
-                  <p class="text-xs text-slate-500">${isAm ? "ሁሉንም የዓይነቱን እቃ በሙሉ ተካ" : "Overwrite all items of that type entirely"}</p>
-                </div>
+                <input type="radio" name="bulk-mode" value="replace" onchange="state.bulkImportMode='replace'; renderApp();" ${state.bulkImportMode === 'replace' ? 'checked' : ''} class="mt-1" />
+                <div><p class="text-sm font-bold">Replace</p><p class="text-xs text-slate-500">Overwrite all items of that type</p></div>
               </label>
             </div>
             <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
-              <button onclick="executeBulkImport()" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold">
-                <i class="fa-solid fa-upload mr-1.5"></i>${isAm ? "ስመጣ" : "Import"} ${total} ${isAm ? "እቃዎች" : "items"}
-              </button>
-              <button onclick="resetBulkImport()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold">
-                ${isAm ? "አጽዳ" : "Clear"}
-              </button>
+              <button onclick="executeBulkImport()" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold"><i class="fa-solid fa-upload mr-1.5"></i>Import ${total} item(s)</button>
+              <button onclick="resetBulkImport()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold">Clear</button>
             </div>
           </div>
         ` : ""}
-
       </div>`;
   }
 
-  /* ---------- BULK IMPORT HELPERS ---------- */
-
-  // Minimal CSV parser with quoted-field support
+  /* ---------- Bulk import helpers ---------- */
   function parseCSVText(text) {
-    const rows = [];
-    let cur = [], field = "", inQuotes = false;
+    const rows = []; let cur = [], field = "", inQuotes = false;
     for (let i = 0; i < text.length; i++) {
       const c = text[i];
       if (inQuotes) {
-        if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+        if (c === '"' && text[i+1] === '"') { field += '"'; i++; }
         else if (c === '"') inQuotes = false;
         else field += c;
       } else {
@@ -1974,14 +2250,13 @@
     if (field.length || cur.length) { cur.push(field); rows.push(cur); }
     return rows.filter(r => r.length && r.some(c => c.trim() !== ""));
   }
-
   function csvToMaterials(text) {
     const rows = parseCSVText(text);
-    if (rows.length < 2) throw new Error("CSV needs a header row + at least one data row.");
+    if (rows.length < 2) throw new Error("CSV needs header + ≥1 data row.");
     const headers = rows[0].map(h => h.trim());
     const required = ["titleEn", "audience"];
     const missing = required.filter(r => !headers.includes(r));
-    if (missing.length) throw new Error("CSV missing required columns: " + missing.join(", "));
+    if (missing.length) throw new Error("CSV missing: " + missing.join(", "));
     const now = Date.now();
     return rows.slice(1).map((row, i) => {
       const obj = {};
@@ -1992,7 +2267,6 @@
       return obj;
     });
   }
-
   function mergeById(existing, incoming) {
     const map = new Map(existing.map(x => [x.id, x]));
     incoming.forEach(item => {
@@ -2001,150 +2275,85 @@
     });
     return Array.from(map.values());
   }
-
   function analyzeBulkImport() {
-    state.bulkImportErrors = [];
-    state.bulkImportWarnings = [];
-    state.bulkImportPreview = null;
-
+    state.bulkImportErrors = []; state.bulkImportWarnings = []; state.bulkImportPreview = null;
     const text = (state.bulkImportText || "").trim();
     if (!text) return;
-
     let data = null;
-
     if (state.bulkImportFormat === "csv") {
-      try {
-        data = { materials: csvToMaterials(text) };
-      } catch (e) {
-        state.bulkImportErrors.push(e.message);
-        return;
-      }
+      try { data = { materials: csvToMaterials(text) }; }
+      catch (e) { state.bulkImportErrors.push(e.message); return; }
     } else {
-      try {
-        data = JSON.parse(text);
-      } catch (e) {
-        state.bulkImportErrors.push("Invalid JSON: " + e.message);
-        return;
-      }
+      try { data = JSON.parse(text); }
+      catch (e) { state.bulkImportErrors.push("Invalid JSON: " + e.message); return; }
     }
-
-    if (!data || typeof data !== "object") {
-      state.bulkImportErrors.push("File must contain a JSON object or CSV with header row.");
-      return;
-    }
-
     const counts = { materials: 0, courses: 0, customPages: 0, customLinks: 0 };
-    const errors = [];
-    const warnings = [];
-
+    const errors = [], warnings = [];
     if (data.materials) {
-      if (!Array.isArray(data.materials)) errors.push("`materials` must be an array.");
+      if (!Array.isArray(data.materials)) errors.push("materials must be array");
       else data.materials.forEach((m, i) => {
-        if (!m.titleEn) errors.push(`materials[${i}].titleEn is required`);
-        if (!m.audience) errors.push(`materials[${i}].audience is required (parents|nurses)`);
-        if (m.audience && !["parents", "nurses"].includes(m.audience)) warnings.push(`materials[${i}].audience is unusual: "${m.audience}"`);
+        if (!m.titleEn) errors.push(`materials[${i}].titleEn required`);
+        if (!m.audience) errors.push(`materials[${i}].audience required`);
         counts.materials++;
       });
     }
-
     if (data.courses) {
-      if (!Array.isArray(data.courses)) errors.push("`courses` must be an array.");
+      if (!Array.isArray(data.courses)) errors.push("courses must be array");
       else data.courses.forEach((c, i) => {
-        if (!c.titleEn) errors.push(`courses[${i}].titleEn is required`);
-        if (!Array.isArray(c.lessons) || !c.lessons.length) errors.push(`courses[${i}].lessons must be a non-empty array`);
+        if (!c.titleEn) errors.push(`courses[${i}].titleEn required`);
+        if (!Array.isArray(c.lessons) || !c.lessons.length) errors.push(`courses[${i}].lessons required`);
         else c.lessons.forEach((l, j) => {
-          if (!l.titleEn) errors.push(`courses[${i}].lessons[${j}].titleEn is required`);
+          if (!l.titleEn) errors.push(`courses[${i}].lessons[${j}].titleEn required`);
           if (l.quiz) {
             if (!Array.isArray(l.quiz.optionsEn) || !l.quiz.optionsEn.length) errors.push(`courses[${i}].lessons[${j}].quiz.optionsEn required`);
-            else if (typeof l.quiz.correctIndex !== "number" || l.quiz.correctIndex < 0 || l.quiz.correctIndex >= l.quiz.optionsEn.length) {
-              errors.push(`courses[${i}].lessons[${j}].quiz.correctIndex out of range (must be 0..${l.quiz.optionsEn.length - 1})`);
-            }
-            if (!l.quiz.optionsAm) warnings.push(`courses[${i}].lessons[${j}].quiz missing optionsAm (will fall back to EN)`);
+            else if (typeof l.quiz.correctIndex !== "number" || l.quiz.correctIndex < 0 || l.quiz.correctIndex >= l.quiz.optionsEn.length) errors.push(`courses[${i}].lessons[${j}].quiz.correctIndex out of range`);
           }
         });
         counts.courses++;
       });
     }
-
     if (data.customPages) {
-      if (!Array.isArray(data.customPages)) errors.push("`customPages` must be an array.");
+      if (!Array.isArray(data.customPages)) errors.push("customPages must be array");
       else data.customPages.forEach((p, i) => {
-        if (!p.slug) errors.push(`customPages[${i}].slug is required`);
-        if (!p.titleEn) errors.push(`customPages[${i}].titleEn is required`);
+        if (!p.slug) errors.push(`customPages[${i}].slug required`);
+        if (!p.titleEn) errors.push(`customPages[${i}].titleEn required`);
         counts.customPages++;
       });
     }
-
     if (data.customLinks) {
-      if (!Array.isArray(data.customLinks)) errors.push("`customLinks` must be an array.");
+      if (!Array.isArray(data.customLinks)) errors.push("customLinks must be array");
       else data.customLinks.forEach((l, i) => {
-        if (!l.url) errors.push(`customLinks[${i}].url is required`);
-        if (!l.labelEn) errors.push(`customLinks[${i}].labelEn is required`);
+        if (!l.url) errors.push(`customLinks[${i}].url required`);
+        if (!l.labelEn) errors.push(`customLinks[${i}].labelEn required`);
         counts.customLinks++;
       });
     }
-
-    if (!counts.materials && !counts.courses && !counts.customPages && !counts.customLinks && !errors.length) {
-      errors.push("Nothing to import. Provide `materials`, `courses`, `customPages` or `customLinks`.");
-    }
-
+    if (!counts.materials && !counts.courses && !counts.customPages && !counts.customLinks && !errors.length) errors.push("Nothing to import.");
     state.bulkImportErrors = errors;
     state.bulkImportWarnings = warnings;
     state.bulkImportPreview = counts;
   }
-
   function resetBulkImport() {
-    state.bulkImportText = "";
-    state.bulkImportFileName = "";
-    state.bulkImportPreview = null;
-    state.bulkImportErrors = [];
-    state.bulkImportWarnings = [];
+    state.bulkImportText = ""; state.bulkImportFileName = "";
+    state.bulkImportPreview = null; state.bulkImportErrors = []; state.bulkImportWarnings = [];
     renderApp();
   }
-
   function executeBulkImport() {
-    if (state.bulkImportErrors.length) { showToast("Fix the errors first.", "error"); return; }
+    if (state.bulkImportErrors.length) { showToast("Fix errors first.", "error"); return; }
     if (!state.bulkImportPreview) return;
-
     const text = (state.bulkImportText || "").trim();
     if (!text) return;
-
     let data = null;
-    try {
-      data = state.bulkImportFormat === "csv" ? { materials: csvToMaterials(text) } : JSON.parse(text);
-    } catch (e) {
-      showToast("Parse error: " + e.message, "error");
-      return;
-    }
-
-    const mode = state.bulkImportMode;
-    let applied = 0;
-
-    if (data.materials) {
-      state.materials = mode === "replace" ? data.materials : mergeById(state.materials, data.materials);
-      saveMaterials();
-      applied += data.materials.length;
-    }
-    if (data.courses) {
-      state.courses = mode === "replace" ? data.courses : mergeById(state.courses, data.courses);
-      saveCourses();
-      applied += data.courses.length;
-    }
-    if (data.customPages) {
-      state.customPages = mode === "replace" ? data.customPages : mergeById(state.customPages, data.customPages);
-      saveCustomPages();
-      applied += data.customPages.length;
-    }
-    if (data.customLinks) {
-      state.customLinks = mode === "replace" ? data.customLinks : mergeById(state.customLinks, data.customLinks);
-      saveCustomLinks();
-      applied += data.customLinks.length;
-    }
-
+    try { data = state.bulkImportFormat === "csv" ? { materials: csvToMaterials(text) } : JSON.parse(text); }
+    catch (e) { showToast("Parse error: " + e.message, "error"); return; }
+    const mode = state.bulkImportMode; let applied = 0;
+    if (data.materials)   { state.materials   = mode === "replace" ? data.materials   : mergeById(state.materials,   data.materials);   saveMaterials();   applied += data.materials.length; }
+    if (data.courses)     { state.courses     = mode === "replace" ? data.courses     : mergeById(state.courses,     data.courses);     saveCourses();     applied += data.courses.length; }
+    if (data.customPages) { state.customPages = mode === "replace" ? data.customPages : mergeById(state.customPages, data.customPages); saveCustomPages(); applied += data.customPages.length; }
+    if (data.customLinks) { state.customLinks = mode === "replace" ? data.customLinks : mergeById(state.customLinks, data.customLinks); saveCustomLinks(); applied += data.customLinks.length; }
     showToast(`Imported ${applied} item(s) — syncing to cloud`, "success");
     resetBulkImport();
   }
-
   async function handleBulkFileChange(event) {
     const file = event.target.files && event.target.files[0];
     if (!file) return;
@@ -2152,16 +2361,12 @@
       const text = await file.text();
       state.bulkImportText = text;
       state.bulkImportFileName = file.name;
-      const nameLower = file.name.toLowerCase();
-      state.bulkImportFormat = nameLower.endsWith(".csv") ? "csv" : "json";
+      state.bulkImportFormat = file.name.toLowerCase().endsWith(".csv") ? "csv" : "json";
       analyzeBulkImport();
       renderApp();
       showToast(`Loaded ${file.name}`, "success");
-    } catch (e) {
-      showToast("Could not read file: " + e.message, "error");
-    }
+    } catch (e) { showToast("Read error: " + e.message, "error"); }
   }
-
   async function handleBulkDrop(event, el) {
     event.preventDefault();
     el.classList.remove("border-brand-500", "bg-brand-50");
@@ -2171,121 +2376,35 @@
       const text = await file.text();
       state.bulkImportText = text;
       state.bulkImportFileName = file.name;
-      const nameLower = file.name.toLowerCase();
-      state.bulkImportFormat = nameLower.endsWith(".csv") ? "csv" : "json";
+      state.bulkImportFormat = file.name.toLowerCase().endsWith(".csv") ? "csv" : "json";
       analyzeBulkImport();
       renderApp();
       showToast(`Loaded ${file.name}`, "success");
-    } catch (e) {
-      showToast("Could not read file: " + e.message, "error");
-    }
+    } catch (e) { showToast("Read error: " + e.message, "error"); }
   }
-
   function downloadBulkTemplate(kind) {
     let content, filename, mime = "text/plain";
-
     if (kind === "posts-csv") {
-      content =
-        "id,audience,category,date,duration,videoUrl,titleEn,titleAm,summaryEn,summaryAm,bodyEn,bodyAm\n" +
-        '"mat-demo-1","parents","Thermal Care","2026-12-15","4 min read","",' +
-        '"Kangaroo Mother Care","የካንጋሮ እናት እንክብካቤ","Short summary","አጭር መግለጫ",' +
-        '"<h3>Details</h3><p>Body HTML</p>","<h3>ዝርዝሮች</h3><p>የአካል ክፍል</p>"\n';
-      filename = "posts-template.csv";
-      mime = "text/csv";
+      content = "id,audience,category,date,duration,videoUrl,titleEn,titleAm,summaryEn,summaryAm,bodyEn,bodyAm\n" +
+        '"mat-demo-1","parents","Thermal Care","2026-12-15","4 min read","","Kangaroo Mother Care","የካንጋሮ እናት እንክብካቤ","Short summary","አጭር መግለጫ","<h3>Details</h3><p>Body HTML</p>","<h3>ዝርዝሮች</h3><p>የአካል ክፍል</p>"\n';
+      filename = "posts-template.csv"; mime = "text/csv";
     } else if (kind === "posts-json") {
-      content = JSON.stringify({
-        materials: [{
-          id: "mat-demo-1",
-          audience: "parents",
-          category: "Thermal Care",
-          date: "2026-12-15",
-          duration: "4 min read",
-          videoUrl: "",
-          titleEn: "Kangaroo Mother Care",
-          titleAm: "የካንጋሮ እናት እንክብካቤ",
-          summaryEn: "Short summary",
-          summaryAm: "አጭር መግለጫ",
-          bodyEn: "<h3>Details</h3><p>Body HTML here.</p>",
-          bodyAm: "<h3>ዝርዝሮች</h3><p>የአካል ክፍል እዚህ።</p>"
-        }]
-      }, null, 2);
-      filename = "posts-template.json";
-      mime = "application/json";
+      content = JSON.stringify({ materials: [{ id:"mat-demo-1", audience:"parents", category:"Thermal Care", date:"2026-12-15", duration:"4 min read", videoUrl:"", titleEn:"Kangaroo Mother Care", titleAm:"የካንጋሮ እናት እንክብካቤ", summaryEn:"Short summary", summaryAm:"አጭር መግለጫ", bodyEn:"<h3>Details</h3><p>Body HTML here.</p>", bodyAm:"<h3>ዝርዝሮች</h3><p>የአካል ክፍል እዚህ።</p>" }] }, null, 2);
+      filename = "posts-template.json"; mime = "application/json";
     } else if (kind === "courses-json") {
-      content = JSON.stringify({
-        courses: [{
-          id: "course-demo",
-          code: "DEMO-101",
-          audience: "nurses",
-          levelEn: "Core Clinical",
-          levelAm: "መሰረታዊ ክሊኒካል",
-          titleEn: "Demo Course Title",
-          titleAm: "የማሳያ ኮርስ ርዕስ",
-          descEn: "What this course covers.",
-          descAm: "ይህ ኮርስ ምን እንደሚሸፍን።",
-          lessons: [
-            {
-              id: "lesson-demo-1",
-              titleEn: "Lesson 1: Intro",
-              titleAm: "ትምህርት 1: መግቢያ",
-              duration: "10 min",
-              videoUrl: "",
-              summaryEn: "Lesson summary.",
-              summaryAm: "የትምህርት ማጠቃለያ።",
-              bodyEn: "<p>Lesson body HTML.</p>",
-              bodyAm: "<p>የትምህርት አካል።</p>",
-              quiz: {
-                questionEn: "Sample question?",
-                questionAm: "የማሳያ ጥያቄ?",
-                optionsEn: ["Option A", "Option B", "Option C", "Option D"],
-                optionsAm: ["አማራጭ A", "አማራጭ B", "አማራጭ C", "አማራጭ D"],
-                correctIndex: 1
-              }
-            }
-          ]
-        }]
-      }, null, 2);
-      filename = "courses-template.json";
-      mime = "application/json";
+      content = JSON.stringify({ courses: [{ id:"course-demo", code:"DEMO-101", audience:"nurses", levelEn:"Core Clinical", levelAm:"መሰረታዊ ክሊኒካል", titleEn:"Demo Course Title", titleAm:"የማሳያ ኮርስ ርዕስ", descEn:"What this course covers.", descAm:"ይህ ኮርስ ምን እንደሚሸፍን።", lessons:[{ id:"lesson-demo-1", titleEn:"Lesson 1: Intro", titleAm:"ትምህርት 1: መግቢያ", duration:"10 min", videoUrl:"", summaryEn:"Lesson summary.", summaryAm:"የትምህርት ማጠቃለያ።", bodyEn:"<p>Lesson body HTML.</p>", bodyAm:"<p>የትምህርት አካል።</p>", quiz:{ questionEn:"Sample question?", questionAm:"የማሳያ ጥያቄ?", optionsEn:["Option A","Option B","Option C","Option D"], optionsAm:["አማራጭ A","አማራጭ B","አማራጭ C","አማራጭ D"], correctIndex:1 } }] }] }, null, 2);
+      filename = "courses-template.json"; mime = "application/json";
     } else if (kind === "everything-json") {
-      content = JSON.stringify({
-        materials: [{
-          id: "mat-demo-1", audience: "parents", category: "Thermal Care", date: "2026-12-15", duration: "4 min read",
-          videoUrl: "", titleEn: "Demo Post EN", titleAm: "የማሳያ ጽሑፍ", summaryEn: "Summary", summaryAm: "ማጠቃለያ",
-          bodyEn: "<p>Body</p>", bodyAm: "<p>አካል</p>"
-        }],
-        courses: [{
-          id: "course-demo", code: "DEMO-101", audience: "nurses", levelEn: "Core", levelAm: "መሰረታዊ",
-          titleEn: "Demo Course", titleAm: "የማሳያ ኮርስ", descEn: "Desc", descAm: "መግለጫ",
-          lessons: [{
-            id: "lesson-demo-1", titleEn: "Lesson", titleAm: "ትምህርት", duration: "10 min", videoUrl: "",
-            summaryEn: "Summary", summaryAm: "ማጠቃለያ", bodyEn: "<p>Body</p>", bodyAm: "<p>አካል</p>",
-            quiz: { questionEn: "Q?", questionAm: "ጥያቄ?", optionsEn: ["A","B"], optionsAm: ["A","B"], correctIndex: 0 }
-          }]
-        }],
-        customPages: [{
-          id: "page-demo", slug: "about-demo", navOrder: 5, showInNav: true,
-          titleEn: "About (Demo)", titleAm: "ስለ (ማሳያ)", navLabelEn: "About", navLabelAm: "ስለ",
-          bodyEn: "<p>About body</p>", bodyAm: "<p>የስለ አካል</p>"
-        }],
-        customLinks: [{
-          id: "link-demo", labelEn: "WHO", labelAm: "WHO", url: "https://www.who.int", navOrder: 10, showInNav: false
-        }]
-      }, null, 2);
-      filename = "everything-template.json";
-      mime = "application/json";
+      content = JSON.stringify({ materials: [{ id:"mat-demo-1", audience:"parents", category:"Thermal Care", date:"2026-12-15", duration:"4 min read", videoUrl:"", titleEn:"Demo Post EN", titleAm:"የማሳያ ጽሑፍ", summaryEn:"Summary", summaryAm:"ማጠቃለያ", bodyEn:"<p>Body</p>", bodyAm:"<p>አካል</p>" }], courses: [{ id:"course-demo", code:"DEMO-101", audience:"nurses", titleEn:"Demo Course", titleAm:"የማሳያ ኮርስ", descEn:"Desc", descAm:"መግለጫ", lessons:[{ id:"lesson-demo-1", titleEn:"Lesson", titleAm:"ትምህርት", duration:"10 min", videoUrl:"", bodyEn:"<p>Body</p>", bodyAm:"<p>አካል</p>", quiz:{ questionEn:"Q?", questionAm:"ጥያቄ?", optionsEn:["A","B"], optionsAm:["A","B"], correctIndex:0 } }] }], customPages: [{ id:"page-demo", slug:"about-demo", navOrder:5, showInNav:true, titleEn:"About (Demo)", titleAm:"ስለ (ማሳያ)", navLabelEn:"About", navLabelAm:"ስለ", bodyEn:"<p>About body</p>", bodyAm:"<p>የስለ አካል</p>" }], customLinks: [{ id:"link-demo", labelEn:"WHO", labelAm:"WHO", url:"https://www.who.int", navOrder:10, showInNav:false }] }, null, 2);
+      filename = "everything-template.json"; mime = "application/json";
     }
-
     const blob = new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("Template downloaded: " + filename, "success");
+    showToast("Downloaded: " + filename, "success");
   }
 
   /* ============================================================
@@ -2304,7 +2423,7 @@
       <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div class="flex items-center gap-2 mb-4">
           <button onclick="navigateTo('#/')" class="text-xs font-semibold text-brand-700 hover:text-brand-800"><i class="fa-solid fa-arrow-left mr-1"></i>${isAm ? "ወደ መነሻ" : "Home"}</button>
-          <button onclick="readCustomPageAloud('${page.id}')" class="ml-auto px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold">
+          <button onclick="readCustomPageAloud('${escapeAttr(page.id)}')" class="ml-auto px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold">
             <i class="fa-solid fa-volume-high mr-1"></i>${t("listenAudio")}
           </button>
         </div>
@@ -2321,10 +2440,8 @@
     updateStaticTranslations();
     renderApp();
     renderDangerAdvice();
-
-    if (state.backendUrl) {
-      setTimeout(() => pullFromBackendApi(true), 400);
-    }
+    if (state.backendUrl) setTimeout(() => pullFromBackendApi(true), 300);
+    window.addEventListener("online", () => { if (state.backendUrl) pullFromBackendApi(true); });
   })();
   </script>
 </body>
