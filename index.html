@@ -303,6 +303,45 @@
     }
   ];
 
+  const DEFAULT_EXAMS = [
+    {
+      id: "exam-enc-midterm",
+      code: "EXAM-101",
+      audience: "nurses",
+      passMarkPct: 70,
+      titleEn: "Essential Newborn Care & Resuscitation Practice Exam",
+      titleAm: "መሰረታዊ የጨቅላ ሕፃናት እንክብካቤ መለማመጃ ፈተና",
+      descEn: "Navigate through all multiple-choice questions using Next and Previous buttons, then submit once at the end.",
+      descAm: "ሁሉንም ምርጫ ጥያቄዎች በቀጣይ እና በቀዳሚ ቁልፎች በመጠቀም ይስሩና መጨረሻ ላይ አንድ ጊዜ ያስገቡ።",
+      questions: [
+        {
+          id: "q1",
+          questionEn: "What is the recommended minimum delivery room temperature to prevent neonatal cold stress?",
+          questionAm: "የጨቅላ ሕፃን የሙቀት መቀነስን ለመከላከል የሚመከር አነስተኛ የወሊድ ክፍል ሙቀት ስንት ነው?",
+          optionsEn: ["18°C", "25°C or higher", "15°C", "30°C"],
+          optionsAm: ["18°C", "25°C ወይም ከዚያ በላይ", "15°C", "30°C"],
+          correctIndex: 1
+        },
+        {
+          id: "q2",
+          questionEn: "A term newborn is apneic at 30 seconds after drying and stimulation. What is the immediate priority action?",
+          questionAm: "አንድ የተሟላ ጊዜ የሞላው ሕፃን ከማድረቅ እና ከማነቃቃት በኋላ በ30 ሰከንድ አይተነፍስም። ቅድሚያ የሚሰጠው እርምጃ ምንድን ነው?",
+          optionsEn: ["Give free-flow oxygen by mask", "Start positive pressure ventilation (PPV) at 40–60 breaths/min", "Wait another 60 seconds", "Administer epinephrine"],
+          optionsAm: ["በማስክ ኦክስጅን መስጠት", "በአምቡ ባግ በደቂቃ 40–60 ጊዜ PPV መጀመር", "ተጨማሪ 60 ሰከንድ መጠበቅ", "ኤፒኔፍሪን መስጠት"],
+          correctIndex: 1
+        },
+        {
+          id: "q3",
+          questionEn: "When should delayed cord clamping be performed in a vigorous term newborn?",
+          questionAm: "በተሟላ ጊዜ በተወለደ ጤናማ ሕፃን ላይ እምብርትን ዘግይቶ መቁረጥ መቼ መደረግ አለበት?",
+          optionsEn: ["Within 10 seconds of birth", "After 1–3 minutes", "Only after 24 hours", "Before drying the baby"],
+          optionsAm: ["ከተወለደ በ10 ሰከንድ ውስጥ", "ከ1–3 ደቂቃ በኋላ", "ከ24 ሰዓት በኋላ ብቻ", "ሕፃኑን ከማድረቅ በፊት"],
+          correctIndex: 1
+        }
+      ]
+    }
+  ];
+
   /* ============================================================
    * 3. STATE & STORAGE
    * ============================================================ */
@@ -310,6 +349,7 @@
 
   const STORAGE_KEYS = {
     LANG:"tenaye_lang_v3", MATERIALS:"tenaye_materials_v3", COURSES:"tenaye_courses_v3",
+    EXAMS:"tenaye_exams_v3",
     CUSTOM_PAGES:"tenaye_custom_pages_v3", CUSTOM_LINKS:"tenaye_custom_links_v3",
     USERS:"tenaye_users_v3", SESSION:"tenaye_session_v3", ADMIN_AUTH:"tenaye_admin_auth_v3",
     LEARNER_RECORDS:"tenaye_learner_records_v3", BACKEND_URL:"tenaye_backend_url_v3",
@@ -326,6 +366,7 @@
     route: window.location.hash || "#/",
     materials: loadJsonStorage(STORAGE_KEYS.MATERIALS, DEFAULT_MATERIALS),
     courses: loadJsonStorage(STORAGE_KEYS.COURSES, DEFAULT_LMS_COURSES),
+    exams: loadJsonStorage(STORAGE_KEYS.EXAMS, DEFAULT_EXAMS),
     customPages: loadJsonStorage(STORAGE_KEYS.CUSTOM_PAGES, []),
     customLinks: loadJsonStorage(STORAGE_KEYS.CUSTOM_LINKS, []),
     users: loadJsonStorage(STORAGE_KEYS.USERS, []),
@@ -340,6 +381,11 @@
     checklistState: loadJsonStorage(STORAGE_KEYS.GUEST_CHECKLIST, {}),
     quizAnswers: loadJsonStorage(STORAGE_KEYS.GUEST_QUIZ, {}),
     activeLmsCourseId: null, activeLmsLessonId: null, activeLmsQuizAnswers: {},
+    // Stepped Exam runner state (Next / Previous without per-question submission)
+    activeExamId: null,
+    examCurrentIndex: 0,
+    examDraftAnswers: {}, // { [examId]: { [questionIndex]: optionIndex } }
+    examReviewMode: {},   // { [examId]: boolean }
     adminTab: "posts",
     editingMaterialId: null, editingPageId: null, editingLinkId: null,
     // Visual course editor state
@@ -348,6 +394,13 @@
     lessonFormDraft: null,
     lessonFormMode: "new",
     lessonFormIndex: -1,
+    // Exams tab bulk MCQ import state
+    examImportText: "",
+    examImportFileName: "",
+    examImportFormat: "json",
+    examImportMode: "merge",
+    examImportPreview: null,
+    examImportErrors: [],
     // Bulk import state
     bulkImportText: "", bulkImportFileName: "", bulkImportFormat: "json",
     bulkImportMode: "merge", bulkImportPreview: null,
@@ -357,6 +410,7 @@
 
   const saveMaterials     = () => { localStorage.setItem(STORAGE_KEYS.MATERIALS, JSON.stringify(state.materials));           if (state.isAdminAuthenticated) scheduleAutoSync(); };
   const saveCourses       = () => { localStorage.setItem(STORAGE_KEYS.COURSES, JSON.stringify(state.courses));               if (state.isAdminAuthenticated) scheduleAutoSync(); };
+  const saveExams         = () => { localStorage.setItem(STORAGE_KEYS.EXAMS, JSON.stringify(state.exams));                   if (state.isAdminAuthenticated) scheduleAutoSync(); };
   const saveCustomPages   = () => { localStorage.setItem(STORAGE_KEYS.CUSTOM_PAGES, JSON.stringify(state.customPages));       if (state.isAdminAuthenticated) scheduleAutoSync(); };
   const saveCustomLinks   = () => { localStorage.setItem(STORAGE_KEYS.CUSTOM_LINKS, JSON.stringify(state.customLinks));       if (state.isAdminAuthenticated) scheduleAutoSync(); };
   const saveUsers         = () => { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users));                   if (state.isAdminAuthenticated) scheduleAutoSync(); };
@@ -441,9 +495,11 @@
           if (Array.isArray(data.state.customPages))                                 state.customPages   = data.state.customPages;
           if (Array.isArray(data.state.customLinks))                                 state.customLinks   = data.state.customLinks;
           if (Array.isArray(data.state.courses) && data.state.courses.length)        state.courses       = data.state.courses;
+          if (Array.isArray(data.state.exams) && data.state.exams.length)            state.exams         = data.state.exams;
           if (data.state.learnerRecords)                                             state.learnerRecords= data.state.learnerRecords;
           localStorage.setItem(STORAGE_KEYS.MATERIALS, JSON.stringify(state.materials));
           localStorage.setItem(STORAGE_KEYS.COURSES, JSON.stringify(state.courses));
+          localStorage.setItem(STORAGE_KEYS.EXAMS, JSON.stringify(state.exams));
           localStorage.setItem(STORAGE_KEYS.CUSTOM_PAGES, JSON.stringify(state.customPages));
           localStorage.setItem(STORAGE_KEYS.CUSTOM_LINKS, JSON.stringify(state.customLinks));
           localStorage.setItem(STORAGE_KEYS.LEARNER_RECORDS, JSON.stringify(state.learnerRecords));
@@ -465,7 +521,7 @@
       adminEmail: ADMIN_CREDENTIALS.email, adminPassword: ADMIN_CREDENTIALS.password,
       state: {
         materials: state.materials, customPages: state.customPages, customLinks: state.customLinks,
-        courses: state.courses, learnerRecords: state.learnerRecords
+        courses: state.courses, exams: state.exams, learnerRecords: state.learnerRecords
       },
       users: state.users
     });
@@ -482,7 +538,8 @@
    * 5. LEARNER RECORDS
    * ============================================================ */
   function getUserRecord(userId) {
-    if (!state.learnerRecords[userId]) state.learnerRecords[userId] = { completedLessons:[], quizScores:{}, adminNotes:"" };
+    if (!state.learnerRecords[userId]) state.learnerRecords[userId] = { completedLessons:[], quizScores:{}, examScores:{}, adminNotes:"" };
+    if (!state.learnerRecords[userId].examScores) state.learnerRecords[userId].examScores = {};
     return state.learnerRecords[userId];
   }
   function computeUserGradeSummary(userId) {
@@ -492,7 +549,11 @@
     const completedCount = (rec.completedLessons || []).filter(id => allLessons.some(l => l.id === id)).length;
     const completionPct = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
     const scoresObj = rec.quizScores || {};
-    const scored = Object.values(scoresObj).filter(s => typeof s.scorePct === "number");
+    const examScoresObj = rec.examScores || {};
+    const scored = [
+      ...Object.values(scoresObj).filter(s => typeof s.scorePct === "number"),
+      ...Object.values(examScoresObj).filter(s => typeof s.scorePct === "number")
+    ];
     const avgQuizPct = scored.length ? Math.round(scored.reduce((s, x) => s + x.scorePct, 0) / scored.length) : null;
     const overallGradePct = avgQuizPct !== null ? Math.round(completionPct * 0.5 + avgQuizPct * 0.5) : completionPct;
     let letterGrade = "N/A";
@@ -500,7 +561,7 @@
     else if (overallGradePct >= 80) letterGrade = "B";
     else if (overallGradePct >= 70) letterGrade = "C";
     else if (overallGradePct >= 60) letterGrade = "D";
-    else if (totalLessons) letterGrade = "F";
+    else if (totalLessons || scored.length) letterGrade = "F";
     return { totalLessons, completedCount, completionPct, avgQuizPct, overallGradePct, letterGrade };
   }
 
@@ -1043,6 +1104,8 @@
     state.activeLmsCourseId = null;
     state.activeLmsLessonId = null;
     state.activeLmsQuizAnswers = {};
+    state.activeExamId = null;
+    state.examCurrentIndex = 0;
     renderApp();
     showToast("Signed out.", "success");
   }
@@ -1062,6 +1125,9 @@
             </div>
           </div>
         </section>`;
+    }
+    if (state.activeExamId) {
+      return renderExamPlayerView();
     }
     if (state.activeLmsCourseId) {
       if (state.activeLmsLessonId) return renderLessonView();
@@ -1085,26 +1151,261 @@
           </div>
         </div>
       </section>
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          ${state.courses.map(c => {
-            const done = (rec.completedLessons || []).filter(id => c.lessons.some(l => l.id === id)).length;
-            const pct = c.lessons.length ? Math.round(done / c.lessons.length * 100) : 0;
-            return `
-              <article class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition p-5 flex flex-col">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${escapeHtml(c.code)}</span>
-                  <span class="text-xs font-bold text-brand-700">${c.lessons.length} ${isAm ? "ትምህርቶች" : "lessons"}</span>
-                </div>
-                <h3 class="font-extrabold text-slate-900 leading-snug ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? c.titleAm : c.titleEn)}</h3>
-                <p class="text-xs text-slate-500 mt-1 flex-1 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? c.descAm : c.descEn)}</p>
-                <div class="mt-3">
-                  <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-brand-600" style="width:${pct}%"></div></div>
-                  <div class="text-[11px] text-slate-500 mt-1">${pct}% ${isAm ? "ተጠናቅቋል" : "complete"}</div>
-                </div>
-                <button onclick="openCourse('${escapeAttr(c.id)}')" class="mt-3 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition">${isAm ? "ኮርሱን ክፈት" : "Open Course"}</button>
-              </article>`;
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900 mb-4 ${isAm ? "ethiopic-text" : ""}">${isAm ? "የትምህርት ኮርሶች" : "Learning Courses"}</h2>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${state.courses.map(c => {
+              const done = (rec.completedLessons || []).filter(id => c.lessons.some(l => l.id === id)).length;
+              const pct = c.lessons.length ? Math.round(done / c.lessons.length * 100) : 0;
+              return `
+                <article class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition p-5 flex flex-col">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${escapeHtml(c.code)}</span>
+                    <span class="text-xs font-bold text-brand-700">${c.lessons.length} ${isAm ? "ትምህርቶች" : "lessons"}</span>
+                  </div>
+                  <h3 class="font-extrabold text-slate-900 leading-snug ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? c.titleAm : c.titleEn)}</h3>
+                  <p class="text-xs text-slate-500 mt-1 flex-1 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? c.descAm : c.descEn)}</p>
+                  <div class="mt-3">
+                    <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-brand-600" style="width:${pct}%"></div></div>
+                    <div class="text-[11px] text-slate-500 mt-1">${pct}% ${isAm ? "ተጠናቅቋል" : "complete"}</div>
+                  </div>
+                  <button onclick="openCourse('${escapeAttr(c.id)}')" class="mt-3 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition">${isAm ? "ኮርሱን ክፈት" : "Open Course"}</button>
+                </article>`;
+            }).join("")}
+          </div>
+        </div>
+
+        ${state.exams.length > 0 ? `
+        <div class="border-t border-slate-200 pt-10">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2 ${isAm ? "ethiopic-text" : ""}">
+                <i class="fa-solid fa-clipboard-question text-warm-600"></i>
+                <span>${isAm ? "ፈተናዎች እና የእውቀት መመዘኛ (MCQs)" : "Exams & Bulk MCQ Assessments"}</span>
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5 ${isAm ? "ethiopic-text" : ""}">${isAm ? "ጥያቄዎችን በቀጣይ እና በቀዳሚ ቁልፎች እየተዘዋወሩ ይስሩና መጨረሻ ላይ ያስገቡ።" : "Move through all questions using Next & Previous buttons without individual submissions, then submit once at the end."}</p>
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${state.exams.map(ex => {
+              const savedScore = rec.examScores && rec.examScores[ex.id];
+              const qCount = Array.isArray(ex.questions) ? ex.questions.length : 0;
+              return `
+                <article class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition p-5 flex flex-col">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-warm-50 text-warm-600 border border-warm-100 font-bold">${escapeHtml(ex.code || "EXAM")}</span>
+                    <span class="text-xs font-bold text-slate-600">${qCount} ${isAm ? "ጥያቄዎች" : "MCQs"}</span>
+                  </div>
+                  <h3 class="font-extrabold text-slate-900 leading-snug ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? (ex.titleAm || ex.titleEn) : ex.titleEn)}</h3>
+                  <p class="text-xs text-slate-500 mt-1 flex-1 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? (ex.descAm || ex.descEn || "") : (ex.descEn || ""))}</p>
+                  <div class="mt-3 flex items-center justify-between text-xs">
+                    ${savedScore
+                      ? `<span class="px-2.5 py-1 rounded-full ${savedScore.scorePct >= (ex.passMarkPct || 70) ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"} font-bold">${isAm ? "የመጨረሻ ውጤት" : "Last Score"}: ${savedScore.scorePct}% (${savedScore.correctCount}/${savedScore.totalQuestions})</span>`
+                      : `<span class="text-slate-400">${isAm ? "እስካሁን አልተወሰደም" : "Not attempted yet"}</span>`}
+                  </div>
+                  <button onclick="openExam('${escapeAttr(ex.id)}')" class="mt-3 px-4 py-2 rounded-xl bg-warm-500 hover:bg-warm-600 text-white text-xs font-bold transition">
+                    <i class="fa-solid fa-pen-to-square mr-1.5"></i>${savedScore ? (isAm ? "ፈተናውን እንደገና ውሰድ" : "Retake / Review Exam") : (isAm ? "ፈተናውን ጀምር" : "Start Exam")}
+                  </button>
+                </article>`;
+            }).join("")}
+          </div>
+        </div>` : ""}
+      </section>`;
+  }
+
+  function openExam(examId) {
+    state.activeExamId = examId;
+    state.examCurrentIndex = 0;
+    if (!state.examDraftAnswers[examId]) state.examDraftAnswers[examId] = {};
+    state.examReviewMode[examId] = false;
+    renderApp();
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+
+  function selectExamOption(examId, qIndex, optionIndex) {
+    if (!state.examDraftAnswers[examId]) state.examDraftAnswers[examId] = {};
+    state.examDraftAnswers[examId][qIndex] = optionIndex;
+    renderApp();
+  }
+
+  function goToExamQuestion(totalQuestions, targetIndex) {
+    if (targetIndex < 0 || targetIndex >= totalQuestions) return;
+    state.examCurrentIndex = targetIndex;
+    renderApp();
+  }
+
+  function submitFullExam(examId) {
+    if (!state.currentUser) return;
+    const exam = state.exams.find(e => e.id === examId);
+    if (!exam || !Array.isArray(exam.questions) || !exam.questions.length) return;
+    const isAm = state.lang === "am";
+    const draft = state.examDraftAnswers[examId] || {};
+    const total = exam.questions.length;
+    const unanswered = exam.questions.filter((_, i) => draft[i] === undefined).length;
+    if (unanswered > 0) {
+      const msg = isAm
+        ? `${unanswered} ያልተመለሱ ጥያቄዎች አሉ። አሁንም ፈተናውን ማስገባት ይፈልጋሉ?`
+        : `${unanswered} question(s) are still unanswered. Submit exam anyway?`;
+      if (!confirm(msg)) return;
+    }
+    let correctCount = 0;
+    exam.questions.forEach((q, idx) => {
+      if (draft[idx] === Number(q.correctIndex)) correctCount++;
+    });
+    const scorePct = Math.round((correctCount / total) * 100);
+    const rec = getUserRecord(state.currentUser.id);
+    rec.examScores[examId] = {
+      scorePct,
+      correctCount,
+      totalQuestions: total,
+      answers: { ...draft },
+      submittedAt: new Date().toISOString()
+    };
+    state.examReviewMode[examId] = true;
+    saveLearnerRecords();
+    showToast(
+      isAm ? `ፈተናው ተመዝግቧል፡ ${correctCount}/${total} (${scorePct}%)` : `Exam submitted: ${correctCount}/${total} (${scorePct}%)`,
+      scorePct >= (exam.passMarkPct || 70) ? "success" : "info"
+    );
+    renderApp();
+  }
+
+  function retakeExam(examId) {
+    state.examDraftAnswers[examId] = {};
+    state.examReviewMode[examId] = false;
+    state.examCurrentIndex = 0;
+    renderApp();
+  }
+
+  function renderExamPlayerView() {
+    const isAm = state.lang === "am";
+    const exam = state.exams.find(e => e.id === state.activeExamId);
+    if (!exam || !Array.isArray(exam.questions) || !exam.questions.length) {
+      state.activeExamId = null;
+      return renderCourseList();
+    }
+    const questions = exam.questions;
+    const total = questions.length;
+    const idx = Math.min(Math.max(0, state.examCurrentIndex), total - 1);
+    const currentQ = questions[idx];
+    const draft = state.examDraftAnswers[exam.id] || {};
+    const answeredCount = Object.keys(draft).filter(k => draft[k] !== undefined).length;
+    const isReview = !!state.examReviewMode[exam.id];
+    const rec = getUserRecord(state.currentUser.id);
+    const lastResult = rec.examScores && rec.examScores[exam.id];
+    const opts = isAm ? (currentQ.optionsAm && currentQ.optionsAm.length ? currentQ.optionsAm : currentQ.optionsEn) : currentQ.optionsEn;
+
+    return `
+      <section class="bg-slate-900 text-white border-b border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <button onclick="state.activeExamId=null; renderApp();" class="text-xs font-semibold text-brand-300 hover:text-brand-200 mb-3 inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i>${isAm ? "ወደ LMS ፖርታል ተመለስ" : "Back to LMS Courses & Exams"}
+          </button>
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-amber-300">${escapeHtml(exam.code || "EXAM")}</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold mt-1 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? (exam.titleAm || exam.titleEn) : exam.titleEn)}</h1>
+            </div>
+            <div class="text-right text-xs text-slate-300">
+              <p class="font-bold">${isAm ? "የተመለሱ" : "Answered"}: ${answeredCount} / ${total}</p>
+              <p class="text-slate-400">${isAm ? "ጥያቄ" : "Question"} ${idx + 1} ${isAm ? "ከ" : "of"} ${total}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        ${isReview && lastResult ? `
+          <div class="p-5 rounded-3xl border ${lastResult.scorePct >= (exam.passMarkPct || 70) ? "bg-emerald-50 border-emerald-300 text-emerald-950" : "bg-amber-50 border-amber-300 text-amber-950"} flex items-center justify-between flex-wrap gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider opacity-75">${isAm ? "የፈተና ውጤት" : "Exam Result Summary"}</p>
+              <p class="text-2xl font-extrabold mt-0.5">${lastResult.scorePct}% <span class="text-sm font-semibold">(${lastResult.correctCount} / ${lastResult.totalQuestions} ${isAm ? "ትክክል" : "correct"})</span></p>
+              <p class="text-xs mt-1">${isAm ? "ከታች በቀጣይ እና በቀዳሚ ቁልፎች በመዘዋወር ትክክለኛ መልሶችን መመልከት ይችላሉ።" : "Use Next and Previous below to review each question and see the correct answers."}</p>
+            </div>
+            <button onclick="retakeExam('${escapeAttr(exam.id)}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+              <i class="fa-solid fa-rotate-right mr-1.5"></i>${isAm ? "እንደገና ጀምር" : "Retake Exam"}
+            </button>
+          </div>` : ""}
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold text-slate-500 mr-1">${isAm ? "ጥያቄዎች:" : "Questions:"}</span>
+          ${questions.map((qItem, qIdx) => {
+            const isCurrent = qIdx === idx;
+            const isAnswered = draft[qIdx] !== undefined;
+            let pillCls = "bg-slate-100 text-slate-600 hover:bg-slate-200";
+            if (isReview) {
+              const isRight = draft[qIdx] === Number(qItem.correctIndex);
+              pillCls = isRight ? "bg-emerald-100 text-emerald-800 border border-emerald-300" : "bg-rose-100 text-rose-800 border border-rose-300";
+            } else if (isAnswered) {
+              pillCls = "bg-brand-100 text-brand-800 border border-brand-300";
+            }
+            if (isCurrent) pillCls += " ring-2 ring-slate-900 font-extrabold";
+            return `<button onclick="goToExamQuestion(${total}, ${qIdx})" class="w-8 h-8 rounded-lg text-xs font-bold transition ${pillCls}">${qIdx + 1}</button>`;
           }).join("")}
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5 animate-fade-slide">
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span class="font-bold text-brand-700 uppercase tracking-wider">${isAm ? `ጥያቄ ${idx + 1} / ${total}` : `Question ${idx + 1} of ${total}`}</span>
+            <span>${draft[idx] !== undefined ? (isAm ? "ተመልሷል ✓" : "Answered ✓") : (isAm ? "ያልተመለሰ" : "Unanswered")}</span>
+          </div>
+
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug ${isAm ? "ethiopic-text" : ""}">
+            ${escapeHtml(isAm ? (currentQ.questionAm || currentQ.questionEn) : currentQ.questionEn)}
+          </h2>
+
+          <div class="space-y-2.5">
+            ${opts.map((optText, oi) => {
+              const checked = draft[idx] === oi;
+              let cardStyle = checked
+                ? "border-brand-600 bg-brand-50/70 ring-1 ring-brand-600"
+                : "border-slate-200 hover:border-brand-300 hover:bg-slate-50";
+              let badgeHtml = "";
+              if (isReview) {
+                const isCorrectOpt = oi === Number(currentQ.correctIndex);
+                if (isCorrectOpt) {
+                  cardStyle = "border-emerald-500 bg-emerald-50";
+                  badgeHtml = `<span class="ml-auto text-[11px] font-bold text-emerald-700"><i class="fa-solid fa-check mr-1"></i>${isAm ? "ትክክለኛ መልስ" : "Correct"}</span>`;
+                } else if (checked && !isCorrectOpt) {
+                  cardStyle = "border-rose-500 bg-rose-50";
+                  badgeHtml = `<span class="ml-auto text-[11px] font-bold text-rose-700"><i class="fa-solid fa-xmark mr-1"></i>${isAm ? "የእርስዎ ምርጫ" : "Your choice"}</span>`;
+                }
+              }
+              return `
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl border transition ${isReview ? "cursor-default" : "cursor-pointer"} ${cardStyle}">
+                  <input type="radio"
+                         name="exam-q-${idx}"
+                         ${checked ? "checked" : ""}
+                         ${isReview ? "disabled" : `onchange="selectExamOption('${escapeAttr(exam.id)}', ${idx}, ${oi})"`}
+                         class="w-4 h-4 accent-brand-600 flex-shrink-0" />
+                  <span class="text-sm font-medium text-slate-800 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(optText)}</span>
+                  ${badgeHtml}
+                </label>`;
+            }).join("")}
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between flex-wrap gap-3">
+            <button onclick="goToExamQuestion(${total}, ${idx - 1})"
+                    ${idx === 0 ? "disabled" : ""}
+                    class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-left"></i><span>${isAm ? "ቀዳሚ" : "Previous"}</span>
+            </button>
+
+            <div class="flex items-center gap-2">
+              ${!isReview ? `
+                <button onclick="submitFullExam('${escapeAttr(exam.id)}')"
+                        class="px-5 py-2.5 rounded-xl ${idx === total - 1 ? "bg-emerald-600 hover:bg-emerald-700" : "bg-slate-800 hover:bg-slate-900"} text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-paper-plane"></i><span>${isAm ? "ፈተናውን አስገባ" : "Submit Exam"} (${answeredCount}/${total})</span>
+                </button>` : ""}
+
+              <button onclick="goToExamQuestion(${total}, ${idx + 1})"
+                      ${idx === total - 1 ? "disabled" : ""}
+                      class="px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5">
+                <span>${isAm ? "ቀጣይ" : "Next"}</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
         </div>
       </section>`;
   }
@@ -1399,12 +1700,13 @@
   function adminTabs() {
     const isAm = state.lang === "am";
     return [
-      { key:"posts",    icon:"fa-newspaper",       label: isAm ? "ጽሑፎች" : "Posts" },
-      { key:"pages",    icon:"fa-file-lines",      label: isAm ? "ገጾች" : "Pages" },
-      { key:"links",    icon:"fa-link",            label: isAm ? "ሊንኮች" : "Links" },
-      { key:"courses",  icon:"fa-graduation-cap",  label: isAm ? "ኮርሶች" : "Courses" },
-      { key:"students", icon:"fa-users",           label: isAm ? "ተማሪዎች" : "Students" },
-      { key:"bulk",     icon:"fa-cloud-arrow-up",  label: isAm ? "ጅምላ ጫን" : "Bulk Import" }
+      { key:"posts",    icon:"fa-newspaper",          label: isAm ? "ጽሑፎች" : "Posts" },
+      { key:"pages",    icon:"fa-file-lines",         label: isAm ? "ገጾች" : "Pages" },
+      { key:"links",    icon:"fa-link",               label: isAm ? "ሊንኮች" : "Links" },
+      { key:"courses",  icon:"fa-graduation-cap",     label: isAm ? "ኮርሶች" : "Courses" },
+      { key:"exams",    icon:"fa-clipboard-question", label: isAm ? "ፈተናዎች (MCQs)" : "Exams" },
+      { key:"students", icon:"fa-users",              label: isAm ? "ተማሪዎች" : "Students" },
+      { key:"bulk",     icon:"fa-cloud-arrow-up",     label: isAm ? "ጅምላ ጫን" : "Bulk Import" }
     ];
   }
 
@@ -1443,6 +1745,7 @@
       case "pages":    return renderAdminPagesTab();
       case "links":    return renderAdminLinksTab();
       case "courses":  return renderAdminCoursesTab();
+      case "exams":    return renderAdminExamsTab();
       case "students": return renderAdminStudentsTab();
       case "bulk":     return renderAdminBulkTab();
       case "posts": default: return renderAdminPostsTab();
@@ -2047,7 +2350,6 @@
     if (draft.quiz) {
       const qEn = (draft.quiz.questionEn || "").trim();
       if (!qEn) { showToast("Quiz question (EN) is required", "error"); return; }
-      // Trim empty trailing options
       const optsEn = (draft.quiz.optionsEn || []).map(o => (o || "").trim());
       const optsAm = (draft.quiz.optionsAm || []).map(o => (o || "").trim());
       const nonEmpty = optsEn.filter(o => o).length;
@@ -2111,6 +2413,386 @@
     renderApp();
   }
 
+  /* ============================================================
+   * 15d. ADMIN — EXAMS (SEPARATE BULK MCQ IMPORT & MANAGEMENT)
+   * ============================================================ */
+  function renderAdminExamsTab() {
+    const isAm = state.lang === "am";
+    const preview = state.examImportPreview;
+    const errs = state.examImportErrors || [];
+    return `
+      <div class="space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">
+                <i class="fa-solid fa-clipboard-question text-brand-700 mr-1.5"></i>
+                ${isAm ? "የፈተናዎች (MCQs) ጅምላ መጫኛ" : "Exams — Bulk MCQ Importer"}
+              </h3>
+              <p class="text-xs text-slate-500 mt-1 ${isAm ? "ethiopic-text" : ""}">
+                ${isAm ? "ብዙ ምርጫ ጥያቄዎችን (MCQs) በCSV ወይም በJSON ቅርጸት ይጫኑ። ተማሪዎች በቀጣይ እና በቀዳሚ ቁልፎች እየተዘዋወሩ ይሰሩና መጨረሻ ላይ ያስገባሉ።" : "Upload or paste MCQs-only exam sets in CSV or JSON. Learners navigate with Next & Previous buttons and submit once at the end."}
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="downloadExamTemplate('csv')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">
+                <i class="fa-solid fa-file-csv mr-1"></i>${isAm ? "MCQ ናሙና (CSV)" : "MCQs Template (CSV)"}
+              </button>
+              <button onclick="downloadExamTemplate('json')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">
+                <i class="fa-solid fa-file-code mr-1"></i>${isAm ? "MCQ ናሙና (JSON)" : "MCQs Template (JSON)"}
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <input type="file" id="exam-file-input" accept=".json,.csv,.txt" onchange="handleExamFileChange(event)" class="hidden" />
+            <div ondragover="event.preventDefault(); this.classList.add('border-brand-500','bg-brand-50');"
+                 ondragleave="this.classList.remove('border-brand-500','bg-brand-50');"
+                 ondrop="handleExamDrop(event, this)"
+                 onclick="document.getElementById('exam-file-input').click()"
+                 class="cursor-pointer border-2 border-dashed border-slate-300 hover:border-brand-400 rounded-xl p-6 text-center transition">
+              <i class="fa-solid fa-file-circle-question text-2xl text-brand-600 mb-1.5"></i>
+              <p class="text-sm font-semibold text-slate-800">${isAm ? "የMCQ ፋይል ለመምረጥ ይጫኑ ወይም እዚህ ይጣሉት" : "Click to choose an MCQ file, or drag & drop here"}</p>
+              <p class="text-xs text-slate-500 mt-0.5">${state.examImportFileName ? `<strong>${escapeHtml(state.examImportFileName)}</strong>` : ".json or .csv"}</p>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+              <label class="text-xs font-bold text-slate-700">${isAm ? "ወይም MCQs እዚህ ይለጥፉ" : "Or Paste MCQs Here"}</label>
+              <select onchange="state.examImportFormat = this.value; analyzeExamImport(); renderApp();" class="px-2 py-1 rounded-lg border border-slate-300 text-xs font-semibold">
+                <option value="json" ${state.examImportFormat === 'json' ? 'selected' : ''}>JSON</option>
+                <option value="csv" ${state.examImportFormat === 'csv' ? 'selected' : ''}>CSV</option>
+              </select>
+            </div>
+            <textarea rows="8"
+                      oninput="state.examImportText = this.value; analyzeExamImport(); renderApp();"
+                      placeholder="${state.examImportFormat === 'json'
+                        ? '{\n  "exams": [\n    {\n      "id": "exam-1",\n      "code": "EXAM-101",\n      "titleEn": "Neonatal Exam",\n      "titleAm": "የጨቅላ ሕፃናት ፈተና",\n      "questions": [\n        { "questionEn": "Q1?", "optionsEn": ["A","B","C","D"], "correctIndex": 1 }\n      ]\n    }\n  ]\n}'
+                        : 'examId,examCode,examTitleEn,examTitleAm,questionEn,questionAm,option1En,option2En,option3En,option4En,option1Am,option2Am,option3Am,option4Am,correctIndex'}"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs outline-none"
+            >${escapeHtml(state.examImportText)}</textarea>
+          </div>
+
+          ${preview ? `
+            <div class="mt-3 p-3 rounded-xl bg-brand-50 border border-brand-200 flex flex-wrap items-center gap-3 text-xs font-bold text-brand-900">
+              <span><i class="fa-solid fa-eye mr-1"></i>${isAm ? "ቅድመ እይታ:" : "Preview:"}</span>
+              <span>${preview.examCount} ${isAm ? "ፈተና(ዎች)" : "exam(s)"}</span>
+              <span>•</span>
+              <span>${preview.questionCount} ${isAm ? "ጥያቄዎች (MCQs)" : "total MCQ(s)"}</span>
+            </div>` : ""}
+
+          ${errs.length ? `
+            <div class="mt-3 bg-rose-50 border border-rose-300 rounded-xl p-3 space-y-1">
+              <p class="font-extrabold text-rose-900 text-xs"><i class="fa-solid fa-circle-exclamation mr-1"></i>Errors (${errs.length})</p>
+              <ul class="text-xs text-rose-800 list-disc pl-5 max-h-36 overflow-y-auto">${errs.slice(0, 30).map(e => `<li>${escapeHtml(e)}</li>`).join("")}</ul>
+            </div>` : ""}
+
+          ${preview && !errs.length ? `
+            <div class="mt-3 pt-3 border-t border-slate-100 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <label class="flex items-start gap-2 p-2.5 rounded-xl border ${state.examImportMode === 'merge' ? 'border-brand-500 bg-brand-50' : 'border-slate-200'} cursor-pointer">
+                  <input type="radio" name="exam-import-mode" value="merge" onchange="state.examImportMode='merge'; renderApp();" ${state.examImportMode === 'merge' ? 'checked' : ''} class="mt-0.5" />
+                  <div><p class="text-xs font-bold">Merge</p><p class="text-[11px] text-slate-500">Add new exams; update existing by id</p></div>
+                </label>
+                <label class="flex items-start gap-2 p-2.5 rounded-xl border ${state.examImportMode === 'replace' ? 'border-rose-500 bg-rose-50' : 'border-slate-200'} cursor-pointer">
+                  <input type="radio" name="exam-import-mode" value="replace" onchange="state.examImportMode='replace'; renderApp();" ${state.examImportMode === 'replace' ? 'checked' : ''} class="mt-0.5" />
+                  <div><p class="text-xs font-bold">Replace</p><p class="text-[11px] text-slate-500">Overwrite all existing exams</p></div>
+                </label>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="executeExamImport()" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">
+                  <i class="fa-solid fa-upload mr-1.5"></i>${isAm ? `ፈተናዎችን አስመጣ (${preview.examCount})` : `Import ${preview.examCount} Exam(s) (${preview.questionCount} MCQs)`}
+                </button>
+                <button onclick="resetExamImport()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">${isAm ? "አጽዳ" : "Clear"}</button>
+              </div>
+            </div>` : ""}
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${isAm ? "የተጫኑ ፈተናዎች" : "Published Exams"} (${state.exams.length})</h3>
+          </div>
+          ${state.exams.length === 0 ? `<p class="text-sm text-slate-500 text-center py-6">${isAm ? "እስካሁን ፈተና የለም።" : "No exams uploaded yet."}</p>` : ""}
+          <div class="space-y-2.5">
+            ${state.exams.map(ex => `
+              <div class="p-4 rounded-xl border border-slate-200 hover:border-brand-300 transition flex items-center justify-between flex-wrap gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHtml(ex.code || "EXAM")}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-warm-50 text-warm-600 font-bold">${Array.isArray(ex.questions) ? ex.questions.length : 0} MCQs</span>
+                    <span class="text-[11px] text-slate-500">Pass: ${ex.passMarkPct || 70}%</span>
+                  </div>
+                  <p class="text-sm font-bold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? (ex.titleAm || ex.titleEn) : ex.titleEn)}</p>
+                </div>
+                <div class="flex gap-1.5 flex-shrink-0">
+                  <button onclick="loadExamIntoEditor('${escapeAttr(ex.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold" title="Edit JSON">
+                    <i class="fa-solid fa-code mr-1"></i>JSON
+                  </button>
+                  <button onclick="deleteExam('${escapeAttr(ex.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              </div>`).join("")}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- Exams Bulk Import Helpers ---------- */
+  function csvToExams(text) {
+    const rows = parseCSVText(text);
+    if (rows.length < 2) throw new Error("CSV needs a header row and at least 1 MCQ row.");
+    const headers = rows[0].map(h => h.trim());
+    if (!headers.includes("questionEn")) throw new Error("CSV missing required column: questionEn");
+    const examMap = new Map();
+    rows.slice(1).forEach((row, rIdx) => {
+      const obj = {};
+      headers.forEach((h, i) => { obj[h] = (row[i] || "").trim(); });
+      const examId = obj.examId || "exam-imported-1";
+      if (!examMap.has(examId)) {
+        examMap.set(examId, {
+          id: examId,
+          code: obj.examCode || "EXAM-101",
+          audience: obj.audience || "nurses",
+          passMarkPct: Number(obj.passMarkPct) || 70,
+          titleEn: obj.examTitleEn || "Imported MCQ Exam",
+          titleAm: obj.examTitleAm || obj.examTitleEn || "የገባ ፈተና",
+          descEn: obj.examDescEn || "",
+          descAm: obj.examDescAm || "",
+          questions: []
+        });
+      }
+      const optionsEn = [obj.option1En, obj.option2En, obj.option3En, obj.option4En].filter(Boolean);
+      const optionsAmRaw = [obj.option1Am, obj.option2Am, obj.option3Am, obj.option4Am];
+      const optionsAm = optionsEn.map((o, i) => (optionsAmRaw[i] || "").trim() || o);
+      const correctIndex = Number(obj.correctIndex);
+      if (!obj.questionEn) throw new Error(`Row ${rIdx + 2}: questionEn is required`);
+      if (optionsEn.length < 2) throw new Error(`Row ${rIdx + 2}: at least 2 options (option1En, option2En) are required`);
+      if (isNaN(correctIndex) || correctIndex < 0 || correctIndex >= optionsEn.length) {
+        throw new Error(`Row ${rIdx + 2}: correctIndex must be 0 to ${optionsEn.length - 1}`);
+      }
+      examMap.get(examId).questions.push({
+        id: obj.questionId || `q-${rIdx + 1}`,
+        questionEn: obj.questionEn,
+        questionAm: obj.questionAm || obj.questionEn,
+        optionsEn,
+        optionsAm,
+        correctIndex
+      });
+    });
+    return Array.from(examMap.values());
+  }
+
+  function normalizeExamsPayload(raw) {
+    // Accepts { exams: [...] }, an array of exams, or { questions: [...], titleEn: "..." }
+    if (Array.isArray(raw)) return raw;
+    if (raw && Array.isArray(raw.exams)) return raw.exams;
+    if (raw && Array.isArray(raw.questions)) {
+      return [{
+        id: raw.id || "exam-" + Date.now(),
+        code: raw.code || "EXAM-101",
+        audience: raw.audience || "nurses",
+        passMarkPct: Number(raw.passMarkPct) || 70,
+        titleEn: raw.titleEn || "MCQ Exam",
+        titleAm: raw.titleAm || raw.titleEn || "የምርጫ ፈተና",
+        descEn: raw.descEn || "",
+        descAm: raw.descAm || "",
+        questions: raw.questions
+      }];
+    }
+    throw new Error('JSON must be { "exams": [ ... ] } or { "titleEn": "...", "questions": [ ... ] }.');
+  }
+
+  function analyzeExamImport() {
+    state.examImportErrors = [];
+    state.examImportPreview = null;
+    const text = (state.examImportText || "").trim();
+    if (!text) return;
+    let exams = [];
+    try {
+      if (state.examImportFormat === "csv") {
+        exams = csvToExams(text);
+      } else {
+        exams = normalizeExamsPayload(JSON.parse(text));
+      }
+    } catch (e) {
+      state.examImportErrors.push(e.message);
+      return;
+    }
+
+    const errors = [];
+    let questionCount = 0;
+    if (!exams.length) errors.push("No exams found to import.");
+    exams.forEach((ex, i) => {
+      if (!ex.titleEn) errors.push(`exams[${i}].titleEn is required`);
+      if (!Array.isArray(ex.questions) || !ex.questions.length) {
+        errors.push(`exams[${i}].questions must be a non-empty array`);
+      } else {
+        ex.questions.forEach((q, j) => {
+          if (!q.questionEn) errors.push(`exams[${i}].questions[${j}].questionEn is required`);
+          if (!Array.isArray(q.optionsEn) || q.optionsEn.length < 2) {
+            errors.push(`exams[${i}].questions[${j}].optionsEn needs at least 2 choices`);
+          } else if (typeof q.correctIndex !== "number" || q.correctIndex < 0 || q.correctIndex >= q.optionsEn.length) {
+            errors.push(`exams[${i}].questions[${j}].correctIndex is out of range`);
+          }
+          questionCount++;
+        });
+      }
+    });
+
+    state.examImportErrors = errors;
+    state.examImportPreview = { examCount: exams.length, questionCount };
+  }
+
+  function executeExamImport() {
+    if (state.examImportErrors.length) { showToast("Fix errors before importing.", "error"); return; }
+    const text = (state.examImportText || "").trim();
+    if (!text) return;
+    let incoming = [];
+    try {
+      incoming = state.examImportFormat === "csv"
+        ? csvToExams(text)
+        : normalizeExamsPayload(JSON.parse(text));
+    } catch (e) {
+      showToast("Parse error: " + e.message, "error");
+      return;
+    }
+    incoming = incoming.map((ex, idx) => ({
+      id: ex.id || "exam-" + Date.now() + "-" + idx,
+      code: ex.code || "EXAM-" + (100 + idx),
+      audience: ex.audience || "nurses",
+      passMarkPct: Number(ex.passMarkPct) || 70,
+      titleEn: ex.titleEn,
+      titleAm: ex.titleAm || ex.titleEn,
+      descEn: ex.descEn || "",
+      descAm: ex.descAm || "",
+      questions: ex.questions.map((q, qIdx) => ({
+        id: q.id || `q-${qIdx + 1}`,
+        questionEn: q.questionEn,
+        questionAm: q.questionAm || q.questionEn,
+        optionsEn: q.optionsEn,
+        optionsAm: (Array.isArray(q.optionsAm) && q.optionsAm.length === q.optionsEn.length) ? q.optionsAm : q.optionsEn,
+        correctIndex: Number(q.correctIndex)
+      }))
+    }));
+    state.exams = state.examImportMode === "replace" ? incoming : mergeById(state.exams, incoming);
+    saveExams();
+    const totalQ = incoming.reduce((s, e) => s + e.questions.length, 0);
+    showToast(`Imported ${incoming.length} exam(s) (${totalQ} MCQs) — syncing to cloud`, "success");
+    resetExamImport();
+  }
+
+  function resetExamImport() {
+    state.examImportText = "";
+    state.examImportFileName = "";
+    state.examImportPreview = null;
+    state.examImportErrors = [];
+    renderApp();
+  }
+
+  function loadExamIntoEditor(examId) {
+    const ex = state.exams.find(e => e.id === examId);
+    if (!ex) return;
+    state.examImportText = JSON.stringify({ exams: [ex] }, null, 2);
+    state.examImportFormat = "json";
+    state.examImportMode = "merge";
+    analyzeExamImport();
+    renderApp();
+    window.scrollTo({ top:0, behavior:"smooth" });
+    showToast("Exam loaded above — edit JSON and click Import to save", "info");
+  }
+
+  function deleteExam(examId) {
+    if (!confirm("Delete this exam?")) return;
+    state.exams = state.exams.filter(e => e.id !== examId);
+    saveExams();
+    showToast("Exam deleted — syncing to cloud", "success");
+    renderApp();
+  }
+
+  async function handleExamFileChange(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      state.examImportText = text;
+      state.examImportFileName = file.name;
+      state.examImportFormat = file.name.toLowerCase().endsWith(".csv") ? "csv" : "json";
+      analyzeExamImport();
+      renderApp();
+      showToast(`Loaded ${file.name}`, "success");
+    } catch (e) { showToast("Read error: " + e.message, "error"); }
+  }
+
+  async function handleExamDrop(event, el) {
+    event.preventDefault();
+    el.classList.remove("border-brand-500", "bg-brand-50");
+    const file = event.dataTransfer.files && event.dataTransfer.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      state.examImportText = text;
+      state.examImportFileName = file.name;
+      state.examImportFormat = file.name.toLowerCase().endsWith(".csv") ? "csv" : "json";
+      analyzeExamImport();
+      renderApp();
+      showToast(`Loaded ${file.name}`, "success");
+    } catch (e) { showToast("Read error: " + e.message, "error"); }
+  }
+
+  function downloadExamTemplate(kind) {
+    let content, filename, mime = "text/plain";
+    if (kind === "csv") {
+      content = "examId,examCode,examTitleEn,examTitleAm,questionEn,questionAm,option1En,option2En,option3En,option4En,option1Am,option2Am,option3Am,option4Am,correctIndex\n" +
+        '"exam-neonatal-1","EXAM-201","Neonatal Sepsis & Thermal Care Exam","የጨቅላ ሕፃናት ሴፕሲስ እና ሙቀት ፈተና","What is the normal axillary temperature range for a newborn?","የጨቅላ ሕፃን መደበኛ የሰውነት ሙቀት ስንት ነው?","35.0–35.4°C","36.5–37.5°C","38.0–38.5°C","34.0–34.9°C","35.0–35.4°C","36.5–37.5°C","38.0–38.5°C","34.0–34.9°C",1\n' +
+        '"exam-neonatal-1","EXAM-201","Neonatal Sepsis & Thermal Care Exam","የጨቅላ ሕፃናት ሴፕሲስ እና ሙቀት ፈተና","Which respiratory rate indicates fast breathing in a newborn?","በጨቅላ ሕፃን ላይ ፈጣን አተነፋፈስ የሚባለው ስንት ነው?","30 breaths/min","45 breaths/min","60 breaths/min or more","20 breaths/min","30 በደቂቃ","45 በደቂቃ","60 ወይም ከዚያ በላይ በደቂቃ","20 በደቂቃ",2\n';
+      filename = "mcqs-exam-template.csv";
+      mime = "text/csv";
+    } else {
+      content = JSON.stringify({
+        exams: [
+          {
+            id: "exam-neonatal-1",
+            code: "EXAM-201",
+            audience: "nurses",
+            passMarkPct: 70,
+            titleEn: "Neonatal Sepsis & Thermal Care Exam",
+            titleAm: "የጨቅላ ሕፃናት ሴፕሲስ እና ሙቀት ፈተና",
+            descEn: "Answer all MCQs using Next and Previous buttons, then submit once at the end.",
+            descAm: "ሁሉንም ጥያቄዎች በቀጣይ እና በቀዳሚ ቁልፎች ይስሩና መጨረሻ ላይ ያስገቡ።",
+            questions: [
+              {
+                id: "q1",
+                questionEn: "What is the normal axillary temperature range for a newborn?",
+                questionAm: "የጨቅላ ሕፃን መደበኛ የሰውነት ሙቀት ስንት ነው?",
+                optionsEn: ["35.0–35.4°C", "36.5–37.5°C", "38.0–38.5°C", "34.0–34.9°C"],
+                optionsAm: ["35.0–35.4°C", "36.5–37.5°C", "38.0–38.5°C", "34.0–34.9°C"],
+                correctIndex: 1
+              },
+              {
+                id: "q2",
+                questionEn: "Which respiratory rate indicates fast breathing in a newborn?",
+                questionAm: "በጨቅላ ሕፃን ላይ ፈጣን አተነፋፈስ የሚባለው ስንት ነው?",
+                optionsEn: ["30 breaths/min", "45 breaths/min", "60 breaths/min or more", "20 breaths/min"],
+                optionsAm: ["30 በደቂቃ", "45 በደቂቃ", "60 ወይም ከዚያ በላይ በደቂቃ", "20 በደቂቃ"],
+                correctIndex: 2
+              }
+            ]
+          }
+        ]
+      }, null, 2);
+      filename = "mcqs-exam-template.json";
+      mime = "application/json";
+    }
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("Downloaded: " + filename, "success");
+  }
+
   function renderAdminStudentsTab() {
     const isAm = state.lang === "am";
     const q = (state.studentSearchQuery || "").toLowerCase();
@@ -2148,7 +2830,7 @@
     const preview = state.bulkImportPreview;
     const errs = state.bulkImportErrors || [];
     const warns = state.bulkImportWarnings || [];
-    const total = preview ? (preview.materials || 0) + (preview.courses || 0) + (preview.customPages || 0) + (preview.customLinks || 0) : 0;
+    const total = preview ? (preview.materials || 0) + (preview.courses || 0) + (preview.exams || 0) + (preview.customPages || 0) + (preview.customLinks || 0) : 0;
     return `
       <div class="space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
@@ -2184,7 +2866,7 @@
             </select>
           </div>
           <textarea id="bulk-text" rows="10" oninput="state.bulkImportText = this.value; analyzeBulkImport(); renderApp();"
-                    placeholder="${state.bulkImportFormat === 'json' ? '{\n  "materials": [ ... ],\n  "courses": [ ... ]\n}' : 'id,audience,category,date,duration,videoUrl,titleEn,titleAm,summaryEn,summaryAm,bodyEn,bodyAm'}"
+                    placeholder="${state.bulkImportFormat === 'json' ? '{\n  "materials": [ ... ],\n  "courses": [ ... ],\n  "exams": [ ... ]\n}' : 'id,audience,category,date,duration,videoUrl,titleEn,titleAm,summaryEn,summaryAm,bodyEn,bodyAm'}"
                     class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs outline-none"
           >${escapeHtml(state.bulkImportText)}</textarea>
         </div>
@@ -2192,9 +2874,10 @@
         ${preview ? `
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-2">
             <h3 class="font-extrabold ${isAm ? "ethiopic-text" : ""}"><i class="fa-solid fa-eye text-brand-700 mr-1.5"></i>${isAm ? "ቅድመ እይታ" : "Preview"}</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
               ${preview.materials ? `<div class="p-2 rounded-xl bg-brand-50 border border-brand-200 text-xs font-bold text-brand-800">${preview.materials} posts</div>` : ""}
               ${preview.courses ? `<div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">${preview.courses} courses</div>` : ""}
+              ${preview.exams ? `<div class="p-2 rounded-xl bg-purple-50 border border-purple-200 text-xs font-bold text-purple-800">${preview.exams} exams</div>` : ""}
               ${preview.customPages ? `<div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">${preview.customPages} pages</div>` : ""}
               ${preview.customLinks ? `<div class="p-2 rounded-xl bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800">${preview.customLinks} links</div>` : ""}
             </div>
@@ -2285,7 +2968,7 @@
       try { data = JSON.parse(text); }
       catch (e) { state.bulkImportErrors.push("Invalid JSON: " + e.message); return; }
     }
-    const counts = { materials: 0, courses: 0, customPages: 0, customLinks: 0 };
+    const counts = { materials: 0, courses: 0, exams: 0, customPages: 0, customLinks: 0 };
     const errors = [], warnings = [];
     if (data.materials) {
       if (!Array.isArray(data.materials)) errors.push("materials must be array");
@@ -2310,6 +2993,19 @@
         counts.courses++;
       });
     }
+    if (data.exams) {
+      if (!Array.isArray(data.exams)) errors.push("exams must be array");
+      else data.exams.forEach((ex, i) => {
+        if (!ex.titleEn) errors.push(`exams[${i}].titleEn required`);
+        if (!Array.isArray(ex.questions) || !ex.questions.length) errors.push(`exams[${i}].questions required`);
+        else ex.questions.forEach((q, j) => {
+          if (!q.questionEn) errors.push(`exams[${i}].questions[${j}].questionEn required`);
+          if (!Array.isArray(q.optionsEn) || q.optionsEn.length < 2) errors.push(`exams[${i}].questions[${j}].optionsEn required`);
+          else if (typeof q.correctIndex !== "number" || q.correctIndex < 0 || q.correctIndex >= q.optionsEn.length) errors.push(`exams[${i}].questions[${j}].correctIndex out of range`);
+        });
+        counts.exams++;
+      });
+    }
     if (data.customPages) {
       if (!Array.isArray(data.customPages)) errors.push("customPages must be array");
       else data.customPages.forEach((p, i) => {
@@ -2326,7 +3022,7 @@
         counts.customLinks++;
       });
     }
-    if (!counts.materials && !counts.courses && !counts.customPages && !counts.customLinks && !errors.length) errors.push("Nothing to import.");
+    if (!counts.materials && !counts.courses && !counts.exams && !counts.customPages && !counts.customLinks && !errors.length) errors.push("Nothing to import.");
     state.bulkImportErrors = errors;
     state.bulkImportWarnings = warnings;
     state.bulkImportPreview = counts;
@@ -2347,6 +3043,7 @@
     const mode = state.bulkImportMode; let applied = 0;
     if (data.materials)   { state.materials   = mode === "replace" ? data.materials   : mergeById(state.materials,   data.materials);   saveMaterials();   applied += data.materials.length; }
     if (data.courses)     { state.courses     = mode === "replace" ? data.courses     : mergeById(state.courses,     data.courses);     saveCourses();     applied += data.courses.length; }
+    if (data.exams)       { state.exams       = mode === "replace" ? data.exams       : mergeById(state.exams,       data.exams);       saveExams();       applied += data.exams.length; }
     if (data.customPages) { state.customPages = mode === "replace" ? data.customPages : mergeById(state.customPages, data.customPages); saveCustomPages(); applied += data.customPages.length; }
     if (data.customLinks) { state.customLinks = mode === "replace" ? data.customLinks : mergeById(state.customLinks, data.customLinks); saveCustomLinks(); applied += data.customLinks.length; }
     showToast(`Imported ${applied} item(s) — syncing to cloud`, "success");
@@ -2393,7 +3090,7 @@
       content = JSON.stringify({ courses: [{ id:"course-demo", code:"DEMO-101", audience:"nurses", levelEn:"Core Clinical", levelAm:"መሰረታዊ ክሊኒካል", titleEn:"Demo Course Title", titleAm:"የማሳያ ኮርስ ርዕስ", descEn:"What this course covers.", descAm:"ይህ ኮርስ ምን እንደሚሸፍን።", lessons:[{ id:"lesson-demo-1", titleEn:"Lesson 1: Intro", titleAm:"ትምህርት 1: መግቢያ", duration:"10 min", videoUrl:"", summaryEn:"Lesson summary.", summaryAm:"የትምህርት ማጠቃለያ።", bodyEn:"<p>Lesson body HTML.</p>", bodyAm:"<p>የትምህርት አካል።</p>", quiz:{ questionEn:"Sample question?", questionAm:"የማሳያ ጥያቄ?", optionsEn:["Option A","Option B","Option C","Option D"], optionsAm:["አማራጭ A","አማራጭ B","አማራጭ C","አማራጭ D"], correctIndex:1 } }] }] }, null, 2);
       filename = "courses-template.json"; mime = "application/json";
     } else if (kind === "everything-json") {
-      content = JSON.stringify({ materials: [{ id:"mat-demo-1", audience:"parents", category:"Thermal Care", date:"2026-12-15", duration:"4 min read", videoUrl:"", titleEn:"Demo Post EN", titleAm:"የማሳያ ጽሑፍ", summaryEn:"Summary", summaryAm:"ማጠቃለያ", bodyEn:"<p>Body</p>", bodyAm:"<p>አካል</p>" }], courses: [{ id:"course-demo", code:"DEMO-101", audience:"nurses", titleEn:"Demo Course", titleAm:"የማሳያ ኮርስ", descEn:"Desc", descAm:"መግለጫ", lessons:[{ id:"lesson-demo-1", titleEn:"Lesson", titleAm:"ትምህርት", duration:"10 min", videoUrl:"", bodyEn:"<p>Body</p>", bodyAm:"<p>አካል</p>", quiz:{ questionEn:"Q?", questionAm:"ጥያቄ?", optionsEn:["A","B"], optionsAm:["A","B"], correctIndex:0 } }] }], customPages: [{ id:"page-demo", slug:"about-demo", navOrder:5, showInNav:true, titleEn:"About (Demo)", titleAm:"ስለ (ማሳያ)", navLabelEn:"About", navLabelAm:"ስለ", bodyEn:"<p>About body</p>", bodyAm:"<p>የስለ አካል</p>" }], customLinks: [{ id:"link-demo", labelEn:"WHO", labelAm:"WHO", url:"https://www.who.int", navOrder:10, showInNav:false }] }, null, 2);
+      content = JSON.stringify({ materials: [{ id:"mat-demo-1", audience:"parents", category:"Thermal Care", date:"2026-12-15", duration:"4 min read", videoUrl:"", titleEn:"Demo Post EN", titleAm:"የማሳያ ጽሑፍ", summaryEn:"Summary", summaryAm:"ማጠቃለያ", bodyEn:"<p>Body</p>", bodyAm:"<p>አካል</p>" }], courses: [{ id:"course-demo", code:"DEMO-101", audience:"nurses", titleEn:"Demo Course", titleAm:"የማሳያ ኮርስ", descEn:"Desc", descAm:"መግለጫ", lessons:[{ id:"lesson-demo-1", titleEn:"Lesson", titleAm:"ትምህርት", duration:"10 min", videoUrl:"", bodyEn:"<p>Body</p>", bodyAm:"<p>አካል</p>", quiz:{ questionEn:"Q?", questionAm:"ጥያቄ?", optionsEn:["A","B"], optionsAm:["A","B"], correctIndex:0 } }] }], exams: [{ id:"exam-demo", code:"EXAM-101", audience:"nurses", passMarkPct:70, titleEn:"Demo Exam", titleAm:"የማሳያ ፈተና", questions:[{ id:"q1", questionEn:"Q1?", questionAm:"ጥያቄ 1?", optionsEn:["A","B"], optionsAm:["A","B"], correctIndex:1 }] }], customPages: [{ id:"page-demo", slug:"about-demo", navOrder:5, showInNav:true, titleEn:"About (Demo)", titleAm:"ስለ (ማሳያ)", navLabelEn:"About", navLabelAm:"ስለ", bodyEn:"<p>About body</p>", bodyAm:"<p>የስለ አካል</p>" }], customLinks: [{ id:"link-demo", labelEn:"WHO", labelAm:"WHO", url:"https://www.who.int", navOrder:10, showInNav:false }] }, null, 2);
       filename = "everything-template.json"; mime = "application/json";
     }
     const blob = new Blob([content], { type: mime });
