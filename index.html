@@ -31,6 +31,8 @@
     .prose ul { list-style:disc; padding-left:1.25rem; }
     .prose ol { list-style:decimal; padding-left:1.25rem; }
     .prose li { margin:0.35rem 0; }
+    .nb-dc-timer-note { font-size: 0.75rem; color: #334155; line-height: 1.5; }
+    .nb-dc-timer-note.is-fast { color: #b91c1c; font-weight: 700; background: #fef2f2; border: 1px solid #fecaca; padding: 0.5rem 0.75rem; border-radius: 0.75rem; }
     @media print { .no-print{display:none!important;} .print-only{display:block!important;} }
   </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8076789449324493"
@@ -184,6 +186,52 @@
   const BACKEND_URL_DEFAULT =
     "https://script.google.com/macros/s/AKfycbyh60M0zCUziDp2nrey9FeDg27iNvF_NpQ6UUmPo2vsdRRCB63unkgnerk9qKUOO8Df/exec";
   const CANONICAL_ORIGIN = "https://newborns.et";
+
+  // Google AdSense manual display ad slots (replace placeholder slot IDs with your AdSense unit IDs)
+  const ADSENSE_CONFIG = {
+    client: "ca-pub-8076789449324493",
+    slots: {
+      homeBanner: "1111111111",      // Horizontal responsive banner on Home (#/)
+      parentsSidebar: "2222222222",  // Responsive unit in Parents sidebar (#/parents)
+      nursesSidebar: "3333333333"    // Responsive unit in Nurses sidebar (#/nurses)
+    }
+  };
+
+  function renderAdUnit(slotKey, wrapperClass = "") {
+    const slotId = ADSENSE_CONFIG.slots[slotKey];
+    if (!slotId) return "";
+    const label = state.lang === "am" ? "ማስታወቂያ" : "Advertisement";
+    return `
+      <div class="no-print ${wrapperClass}" aria-label="Advertisement">
+        <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3 text-center overflow-hidden">
+          <span class="block text-[10px] uppercase tracking-widest text-slate-400 mb-1.5">${label}</span>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="${ADSENSE_CONFIG.client}"
+               data-ad-slot="${slotId}"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+        </div>
+      </div>`;
+  }
+
+  function initVisibleAds() {
+    // Only initialize on public educational routes; keep LMS (#/lms), Login (#/login), and Admin (#/admin) strictly ad-free
+    const cleanRoute = (state.route || "#/").split("?")[0];
+    const allowedRoutes = ["#/", "#/parents", "#/nurses"];
+    if (!allowedRoutes.includes(cleanRoute)) return;
+    requestAnimationFrame(() => {
+      document.querySelectorAll("#app-viewport ins.adsbygoogle").forEach(ins => {
+        if (!ins.getAttribute("data-adsbygoogle-status")) {
+          try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          } catch (e) {
+            console.warn("AdSense push skipped:", e.message);
+          }
+        }
+      });
+    });
+  }
 
   const I18N = {
     en: {
@@ -836,25 +884,34 @@
       case "#/": default: viewport.innerHTML = renderHomePage(); break;
     }
     renderDangerAdvice();
+    renderTimerAm();
+    initVisibleAds();
   }
 
   /* ============================================================
-   * 10. HOME
+   * 10. HOME & DANGER SIGN CARDS + 60-SEC BREATH COUNTER
    * ============================================================ */
   function dangerSigns() {
     return [
-      { key:"feeding",   labelEn:"Not able to feed at all or stopped feeding well",       labelAm:"ጡት መጥባት አለመቻል ወይም መቀነስ" },
-      { key:"breathing", labelEn:"Fast breathing (≥60 breaths/min) or severe chest indrawing", labelAm:"ፈጣን ትንፋሽ ወይም የደረት ወደ ውስጥ መስመጥ" },
-      { key:"temp",      labelEn:"Feels very hot (≥37.5°C) or cold (<35.5°C)",           labelAm:"በጣም ሞቃት ወይም ቀዝቃዛ መሆን" },
-      { key:"convulsion",labelEn:"Convulsions or unusual body stiffening",                labelAm:"መንቀጥቀጥ ወይም ያልተለመደ የሰውነት መወጠር" },
-      { key:"cord",      labelEn:"Cord stump: redness, pus, or foul smell",               labelAm:"እንብርት: መቅላት፣ መግል ወይም መጥፎ ሽታ" }
+      { key:"feeding",    icon:"fa-bottle-droplet",   labelEn:"Not able to feed at all or stopped feeding well",          labelAm:"ጡት መጥባት አለመቻል ወይም መቀነስ",          actionEn:"Keep baby warm and go to a health facility immediately.", actionAm:"ልጁን ሞቅ አድርገው ወዲያውኑ ወደ ጤና ተቋም ይሂዱ።" },
+      { key:"breathing",  icon:"fa-lungs",            labelEn:"Fast breathing (≥60 breaths/min) or severe chest indrawing", labelAm:"ፈጣን ትንፋሽ (≥60/ደቂቃ) ወይም የደረት ወደ ውስጥ መሳብ", actionEn:"Use the 60-sec counter below; if ≥60 or chest pulls in, seek urgent care.", actionAm:"ከታች ያለውን የ60 ሰከንድ መቁጠሪያ ይጠቀሙ፤ ≥60 ከሆነ ወዲያውኑ ሕክምና ይፈልጉ።" },
+      { key:"temp",       icon:"fa-temperature-high", labelEn:"Feels very hot (≥37.5°C) or very cold (<35.5°C)",         labelAm:"በጣም ሞቃት (≥37.5°C) ወይም በጣም ቀዝቃዛ (<35.5°C) መሆን", actionEn:"Place skin-to-skin on bare chest, cover head, and go to clinic.", actionAm:"ቆዳ ለቆዳ ደረት ላይ አድርገው ይሸፍኑትና ወደ ጤና ጣቢያ ይሂዱ።" },
+      { key:"convulsion", icon:"fa-bolt",             labelEn:"Convulsions, fits, or unusual body stiffening",            labelAm:"መንቀጥቀጥ ወይም ያልተለመደ የሰውነት መወጠር",          actionEn:"Turn baby gently on their side, keep airway clear, rush to hospital.", actionAm:"ልጁን በጎኑ አስተኝተው ወዲያውኑ ወደ ሆስፒታል ይውሰዱ።" },
+      { key:"lethargy",   icon:"fa-bed",              labelEn:"Moves only when stimulated, or does not move at all",      labelAm:"ሲነኩት ብቻ መንቀሳቀስ ወይም ጨርሶ አለመንቀሳቀስ",      actionEn:"Emergency sign of severe infection—seek immediate care.", actionAm:"የከባድ ኢንፌክሽን ምልክት ስለሆነ በአስቸኳይ ሕክምና ይፈልጉ።" },
+      { key:"cord",       icon:"fa-bandage",          labelEn:"Cord stump: redness spreading to skin, pus, or foul smell", labelAm:"እንብርት፡ ወደ ቆዳ የሚሰራጭ መቅላት፣ መግል ወይም መጥፎ ሽታ",   actionEn:"Do not apply home remedies; have a clinician examine today.", actionAm:"ምንም የቤት ውስጥ መድኃኒት አይቀቡ፤ ዛሬውኑ በባለሙያ ያሳዩ።" },
+      { key:"jaundice",   icon:"fa-sun",              labelEn:"Yellow palms or soles, or yellowing within 24 hours of birth", labelAm:"ቢጫ መዳፍ/እግር ወይም በተወለደ በ24 ሰዓት ውስጥ ቢጫ መሆን", actionEn:"Needs urgent bilirubin check at a health facility.", actionAm:"በጤና ተቋም አስቸኳይ ምርመራ ያስፈልገዋል።" }
     ];
   }
 
   function toggleDangerSign(key) {
     const i = state.selectedDangerSigns.indexOf(key);
     if (i === -1) state.selectedDangerSigns.push(key); else state.selectedDangerSigns.splice(i, 1);
-    renderDangerAdvice();
+    renderApp();
+  }
+
+  function clearDangerSigns() {
+    state.selectedDangerSigns = [];
+    renderApp();
   }
 
   function renderDangerAdvice() {
@@ -862,14 +919,96 @@
     if (!el) return;
     const isAm = state.lang === "am";
     if (state.selectedDangerSigns.length === 0) {
-      el.innerHTML = `<div class="mt-1 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium ${isAm ? "ethiopic-text" : ""}">
+      el.innerHTML = `<div class="mt-1 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium ${isAm ? "ethiopic-text" : ""}">
         <i class="fa-solid fa-circle-check mr-1.5 text-emerald-600"></i>${t("dangerSafeMsg")}</div>`;
     } else {
-      el.innerHTML = `<div class="mt-1 p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 space-y-1 animate-fade-slide">
-        <p class="font-extrabold text-sm ${isAm ? "ethiopic-text" : ""}"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>${t("dangerAlertTitle")}</p>
+      const selectedItems = dangerSigns().filter(s => state.selectedDangerSigns.includes(s.key));
+      el.innerHTML = `<div class="mt-1 p-4 rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-950 space-y-2 animate-fade-slide">
+        <div class="flex items-center justify-between gap-2">
+          <p class="font-extrabold text-sm text-rose-800 ${isAm ? "ethiopic-text" : ""}"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>${t("dangerAlertTitle")} (${selectedItems.length})</p>
+          <button onclick="clearDangerSigns()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 hover:bg-rose-100">${isAm ? "አጽዳ" : "Reset"}</button>
+        </div>
         <p class="text-xs leading-relaxed ${isAm ? "ethiopic-text" : ""}">${t("dangerAlertBody")}</p>
+        <ul class="text-xs space-y-1 pt-1 border-t border-rose-200">
+          ${selectedItems.map(s => `<li class="${isAm ? "ethiopic-text" : ""}"><strong>• ${escapeHtml(isAm ? s.labelAm : s.labelEn)}:</strong> ${escapeHtml(isAm ? s.actionAm : s.actionEn)}</li>`).join("")}
+        </ul>
       </div>`;
     }
+  }
+
+  /* 60-Second Respiratory Rate Breath Counter (merged from Danger Sign Cards.js, bilingual EN & AM) */
+  var secLeftAm = 60, breathCountAm = 0, timerIdAm = null;
+
+  function renderTimerAm() {
+    var readoutAm = document.getElementById("nb-dc-timer-readout-am");
+    var noteAm = document.getElementById("nb-dc-timer-note-am");
+    if (!readoutAm || !noteAm) return;
+    var isAm = state.lang === "am";
+    readoutAm.textContent = isAm
+      ? ("ጊዜ፡ " + secLeftAm + " ሰከንድ | እስትንፋስ፡ " + breathCountAm)
+      : ("Time: " + secLeftAm + " sec | Breaths: " + breathCountAm);
+    if (secLeftAm === 0) {
+      if (breathCountAm >= 60) {
+        noteAm.className = "nb-dc-timer-note is-fast";
+        noteAm.textContent = isAm
+          ? ("ቆጠራው ≥ 60 እስትንፋስ/ደቂቃ ነው (" + breathCountAm + ")። ልጁ ጸጥ ሲል አንድ ጊዜ ደግመው ይቁጠሩ፤ አሁንም ≥ 60 ከሆነ ወዲያውኑ ወደ ጤና ተቋም ይሂዱ።")
+          : ("Count is ≥ 60 breaths/min (" + breathCountAm + "). Repeat once when baby is calm; if still ≥ 60, go to a health facility immediately.");
+      } else {
+        noteAm.className = "nb-dc-timer-note";
+        noteAm.textContent = isAm
+          ? ("የ60 ሰከንድ ቆጠራ ተጠናቋል፡ " + breathCountAm + " እስትንፋስ/ደቂቃ (ከ60 በታች)። የደረት ወደ ውስጥ መሳብ ወይም ሌላ የአደጋ ምልክት ካለ ግን ወዲያውኑ ሕክምና ይፈልጉ።")
+          : ("60-second count complete: " + breathCountAm + " breaths/min (under 60). If chest indrawing or any other danger sign is present, still seek care immediately.");
+      }
+    }
+  }
+
+  function startBreathTimer() {
+    var noteAm = document.getElementById("nb-dc-timer-note-am");
+    if (timerIdAm) return;
+    if (secLeftAm === 0) { secLeftAm = 60; breathCountAm = 0; }
+    var isAm = state.lang === "am";
+    if (noteAm) {
+      noteAm.className = "nb-dc-timer-note";
+      noteAm.textContent = isAm
+        ? "60 ሰከንድ እየተቆጠረ ነው—ልጅዎ ጸጥ ሲል ለእያንዳንዱ እስትንፋስ አንድ ጊዜ ይንኩ።"
+        : "Counting 60 seconds—tap once for every breath while your baby is calm.";
+    }
+    renderTimerAm();
+    timerIdAm = setInterval(function () {
+      secLeftAm -= 1;
+      if (secLeftAm <= 0) {
+        secLeftAm = 0;
+        clearInterval(timerIdAm);
+        timerIdAm = null;
+      }
+      renderTimerAm();
+    }, 1000);
+  }
+
+  function tapBreathCounter() {
+    if (!timerIdAm && secLeftAm === 60) {
+      startBreathTimer();
+    }
+    if (secLeftAm > 0) {
+      breathCountAm += 1;
+      renderTimerAm();
+    }
+  }
+
+  function resetBreathTimer() {
+    clearInterval(timerIdAm);
+    timerIdAm = null;
+    secLeftAm = 60;
+    breathCountAm = 0;
+    var noteAm = document.getElementById("nb-dc-timer-note-am");
+    var isAm = state.lang === "am";
+    if (noteAm) {
+      noteAm.className = "nb-dc-timer-note";
+      noteAm.textContent = isAm
+        ? 'ልጅዎ ጸጥ ሲል «የ60 ሰከንድ ሰዓት ጀምር» ይጫኑ፣ ከዚያ ሆዱ ከፍ ባለ ቁጥር «እያንዳንዱን እስትንፋስ ይንኩ» ይጫኑ።'
+        : 'When your baby is calm, tap "Start 60s Timer", then tap "Tap Each Breath" each time the belly rises.';
+    }
+    renderTimerAm();
   }
 
   function renderMaterialCard(m) {
@@ -916,21 +1055,60 @@
               </div>
             </div>
             <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 space-y-4">
-              <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-triangle-exclamation"></i></div>
-                <div>
-                  <h3 class="font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${t("dangerCheckerTitle")}</h3>
-                  <p class="text-xs text-slate-500 ${isAm ? "ethiopic-text" : ""}">${t("dangerCheckerSubtitle")}</p>
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-triangle-exclamation text-lg"></i></div>
+                  <div>
+                    <h3 class="font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${t("dangerCheckerTitle")}</h3>
+                    <p class="text-xs text-slate-500 ${isAm ? "ethiopic-text" : ""}">${t("dangerCheckerSubtitle")}</p>
+                  </div>
                 </div>
+                ${state.selectedDangerSigns.length ? `<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold">${state.selectedDangerSigns.length}</span>` : ""}
               </div>
-              <div id="danger-signs-list" class="grid grid-cols-1 gap-2">
-                ${dangerSigns().map(s => `
-                  <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40 cursor-pointer transition">
-                    <input type="checkbox" onchange="toggleDangerSign('${escapeAttr(s.key)}')" ${state.selectedDangerSigns.includes(s.key) ? "checked" : ""} class="accent-rose-600 w-4 h-4" />
-                    <span class="text-sm font-medium text-slate-700 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? s.labelAm : s.labelEn)}</span>
-                  </label>`).join("")}
+
+              <div id="danger-signs-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${dangerSigns().map(s => {
+                  const active = state.selectedDangerSigns.includes(s.key);
+                  return `
+                  <button type="button" onclick="toggleDangerSign('${escapeAttr(s.key)}')"
+                          aria-pressed="${active}"
+                          class="text-left flex items-start gap-2.5 p-3 rounded-2xl border transition ${active ? "border-rose-500 bg-rose-50/90 ring-1 ring-rose-500 shadow-sm" : "border-slate-200 hover:border-brand-400 bg-slate-50 hover:bg-brand-50/40"}">
+                    <span class="w-7 h-7 rounded-xl ${active ? "bg-rose-600 text-white" : "bg-white text-slate-600 border border-slate-200"} flex items-center justify-center text-xs flex-shrink-0 mt-0.5">
+                      <i class="fa-solid ${active ? "fa-check" : s.icon}"></i>
+                    </span>
+                    <span class="text-xs font-semibold leading-snug ${active ? "text-rose-950" : "text-slate-700"} ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? s.labelAm : s.labelEn)}</span>
+                  </button>`;
+                }).join("")}
               </div>
+
               <div id="danger-advice"></div>
+
+              <!-- 60-Second Respiratory Rate Breath Counter -->
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5 ${isAm ? "ethiopic-text" : ""}">
+                    <i class="fa-solid fa-stopwatch text-brand-700"></i>
+                    ${isAm ? "የ60 ሰከንድ የአተነፋፈስ መቁጠሪያ" : "60-Second Breath Counter"}
+                  </span>
+                  <span id="nb-dc-timer-readout-am" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-900 ${isAm ? "ethiopic-text" : ""}">
+                    ${isAm ? ("ጊዜ፡ " + secLeftAm + " ሰከንድ | እስትንፋስ፡ " + breathCountAm) : ("Time: " + secLeftAm + " sec | Breaths: " + breathCountAm)}
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="nb-dc-start-am" onclick="startBreathTimer()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition ${isAm ? "ethiopic-text" : ""}">
+                    <i class="fa-solid fa-play mr-1"></i>${isAm ? "የ60 ሰከንድ ሰዓት ጀምር" : "Start 60s Timer"}
+                  </button>
+                  <button type="button" id="nb-dc-tap-am" onclick="tapBreathCounter()" class="flex-1 min-w-[140px] px-3 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 active:scale-[0.99] text-white text-xs font-extrabold shadow-sm transition ${isAm ? "ethiopic-text" : ""}">
+                    <i class="fa-solid fa-hand-pointer mr-1"></i>${isAm ? "እያንዳንዱን እስትንፋስ ይንኩ" : "Tap Each Breath"}
+                  </button>
+                  <button type="button" id="nb-dc-treset-am" onclick="resetBreathTimer()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold transition ${isAm ? "ethiopic-text" : ""}">
+                    <i class="fa-solid fa-rotate-left mr-1"></i>${isAm ? "እንደገና" : "Reset"}
+                  </button>
+                </div>
+                <p id="nb-dc-timer-note-am" class="nb-dc-timer-note ${isAm ? "ethiopic-text" : ""}">
+                  ${isAm ? 'ልጅዎ ጸጥ ሲል «የ60 ሰከንድ ሰዓት ጀምር» ይጫኑ፣ ከዚያ ሆዱ ከፍ ባለ ቁጥር «እያንዳንዱን እስትንፋስ ይንኩ» ይጫኑ።' : 'When your baby is calm, tap "Start 60s Timer", then tap "Tap Each Breath" each time the belly rises.'}
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -948,6 +1126,7 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           ${featured.map(m => renderMaterialCard(m)).join("")}
         </div>
+        ${renderAdUnit("homeBanner", "mt-10")}
       </section>`;
   }
 
@@ -1009,6 +1188,7 @@
             <h3 class="font-extrabold text-rose-900 flex items-center gap-2 ${isAm ? "ethiopic-text" : ""}"><i class="fa-solid fa-triangle-exclamation"></i>${t("dangerCheckerTitle")}</h3>
             <button onclick="navigateTo('#/')" class="mt-2 text-xs font-bold text-rose-700 hover:text-rose-900">${isAm ? "ወደ መመርመሪያው ይሂዱ →" : "Go to Checker →"}</button>
           </div>
+          ${renderAdUnit("parentsSidebar")}
         </aside>
       </section>`;
   }
@@ -1086,6 +1266,7 @@
             </button>
             ${!state.currentUser ? `<p class="text-[11px] text-slate-500 mt-1 text-center">${t("signInToSync")}</p>` : ""}
           </div>
+          ${renderAdUnit("nursesSidebar")}
         </aside>
       </section>`;
   }
@@ -2800,28 +2981,221 @@
     const q = (state.studentSearchQuery || "").toLowerCase();
     const users = state.users.filter(u => !q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
     return `
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-        <h3 class="font-extrabold mb-3 ${isAm ? "ethiopic-text" : ""}">${isAm ? "ተማሪዎች እና ውጤቶች" : "Students & Grades"}</h3>
-        <input oninput="state.studentSearchQuery=this.value; renderApp();" placeholder="${isAm ? "ፈልግ..." : "Search..."}" value="${escapeAttr(state.studentSearchQuery)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm mb-3" />
-        <div class="space-y-2">
-          ${users.length === 0 ? `<p class="text-xs text-slate-500 text-center py-4">${isAm ? "ተማሪ አልተመዘገበም" : "No learners registered yet."}</p>` : ""}
-          ${users.map(u => {
-            const g = computeUserGradeSummary(u.id);
-            return `
-              <div class="p-3 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p class="text-sm font-bold">${escapeHtml(u.name)}</p>
-                  <p class="text-xs text-slate-500">${escapeHtml(u.email)}</p>
-                </div>
-                <div class="flex items-center gap-3 text-xs">
-                  <span class="px-2 py-1 rounded-full bg-brand-50 text-brand-700 font-bold">${g.completionPct}% ${isAm ? "የተጠናቀቀ" : "done"}</span>
-                  <span class="px-2 py-1 rounded-full bg-slate-100 font-bold">${g.avgQuizPct !== null ? g.avgQuizPct + "% quiz" : "no quiz"}</span>
-                  <span class="px-2 py-1 rounded-full ${g.letterGrade === "A" ? "bg-emerald-100 text-emerald-700" : g.letterGrade === "F" ? "bg-rose-100 text-rose-700" : "bg-amber-100 text-amber-700"} font-extrabold">${g.letterGrade}</span>
-                </div>
-              </div>`;
-          }).join("")}
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div>
+            <h3 class="font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${isAm ? "ተማሪዎች እና የውጤት መዝገብ" : "Students & Grading Sheet"}</h3>
+            <p class="text-xs text-slate-500 mt-0.5 ${isAm ? "ethiopic-text" : ""}">${isAm ? "የተማሪዎችን ውጤት በCSV፣ Excel (.xls) ወይም PDF/Print ይላኩ።" : "View learner progress, quiz & exam scores, and export the Student Grading Sheet."}</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="exportStudentGradingSheet('csv')" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-file-csv"></i><span>${isAm ? "CSV አውርድ" : "Export CSV"}</span>
+            </button>
+            <button onclick="exportStudentGradingSheet('xls')" class="px-3 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-file-excel"></i><span>${isAm ? "Excel አውርድ" : "Export Excel (.xls)"}</span>
+            </button>
+            <button onclick="exportStudentGradingSheet('print')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-print"></i><span>${isAm ? "አትም / PDF" : "Print / PDF Sheet"}</span>
+            </button>
+          </div>
         </div>
+
+        <input oninput="state.studentSearchQuery=this.value; renderApp();" placeholder="${isAm ? "በስም ወይም በኢሜይል ፈልግ..." : "Search by student name or email..."}" value="${escapeAttr(state.studentSearchQuery)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+
+        ${users.length === 0 ? `<p class="text-xs text-slate-500 text-center py-6">${isAm ? "ተማሪ አልተመዘገበም" : "No learners registered yet."}</p>` : `
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
+            <thead class="bg-slate-50 text-slate-700 font-bold uppercase tracking-wider">
+              <tr>
+                <th class="px-3.5 py-3">#</th>
+                <th class="px-3.5 py-3">${isAm ? "የተማሪ ስም" : "Student Name"}</th>
+                <th class="px-3.5 py-3">Email</th>
+                <th class="px-3.5 py-3 text-center">${isAm ? "ትምህርቶች" : "Lessons"}</th>
+                <th class="px-3.5 py-3 text-center">${isAm ? "መጠናቀቅ" : "Completion"}</th>
+                <th class="px-3.5 py-3 text-center">${isAm ? "ፈተና/ኩዊዝ አማካይ" : "Quiz/Exam Avg"}</th>
+                <th class="px-3.5 py-3 text-center">${isAm ? "ጠቅላላ (%)" : "Overall (%)"}</th>
+                <th class="px-3.5 py-3 text-center">${isAm ? "ደረጃ" : "Grade"}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 bg-white">
+              ${users.map((u, idx) => {
+                const g = computeUserGradeSummary(u.id);
+                const gradeBadge = g.letterGrade === "A"
+                  ? "bg-emerald-100 text-emerald-800"
+                  : g.letterGrade === "B"
+                    ? "bg-brand-100 text-brand-800"
+                    : g.letterGrade === "F"
+                      ? "bg-rose-100 text-rose-800"
+                      : "bg-amber-100 text-amber-800";
+                return `
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="px-3.5 py-2.5 text-slate-500 font-mono">${idx + 1}</td>
+                    <td class="px-3.5 py-2.5 font-bold text-slate-900">${escapeHtml(u.name)}</td>
+                    <td class="px-3.5 py-2.5 text-slate-600">${escapeHtml(u.email)}</td>
+                    <td class="px-3.5 py-2.5 text-center font-mono">${g.completedCount}/${g.totalLessons}</td>
+                    <td class="px-3.5 py-2.5 text-center font-bold text-brand-700">${g.completionPct}%</td>
+                    <td class="px-3.5 py-2.5 text-center font-semibold">${g.avgQuizPct !== null ? g.avgQuizPct + "%" : "—"}</td>
+                    <td class="px-3.5 py-2.5 text-center font-extrabold text-slate-900">${g.overallGradePct}%</td>
+                    <td class="px-3.5 py-2.5 text-center"><span class="px-2.5 py-0.5 rounded-full font-extrabold ${gradeBadge}">${g.letterGrade}</span></td>
+                  </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>`}
       </div>`;
+  }
+
+  function buildStudentGradingRows() {
+    const q = (state.studentSearchQuery || "").toLowerCase();
+    const users = state.users.filter(u => !q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q));
+    return users.map((u, idx) => {
+      const rec = getUserRecord(u.id);
+      const g = computeUserGradeSummary(u.id);
+      const examDetails = state.exams.map(ex => {
+        const sc = rec.examScores && rec.examScores[ex.id];
+        return `${ex.code || ex.titleEn}: ${sc ? sc.scorePct + "% (" + sc.correctCount + "/" + sc.totalQuestions + ")" : "N/A"}`;
+      }).join(" | ");
+      return {
+        no: idx + 1,
+        id: u.id,
+        name: u.name,
+        email: u.email,
+        registeredAt: u.createdAt ? u.createdAt.slice(0, 10) : "",
+        lessonsCompleted: `${g.completedCount}/${g.totalLessons}`,
+        completionPct: g.completionPct,
+        avgAssessmentPct: g.avgQuizPct !== null ? g.avgQuizPct : "",
+        overallGradePct: g.overallGradePct,
+        letterGrade: g.letterGrade,
+        examBreakdown: examDetails || "None",
+        adminNotes: rec.adminNotes || ""
+      };
+    });
+  }
+
+  function exportStudentGradingSheet(format) {
+    const rows = buildStudentGradingRows();
+    if (!rows.length) {
+      showToast(state.lang === "am" ? "የሚላክ የተማሪ መረጃ የለም" : "No student records to export.", "error");
+      return;
+    }
+    const stamp = new Date().toISOString().slice(0, 10);
+
+    if (format === "csv") {
+      const headers = ["No", "Student ID", "Student Name", "Email", "Registered Date", "Lessons Completed", "Completion (%)", "Quiz & Exam Avg (%)", "Overall Score (%)", "Letter Grade", "Exam Breakdown", "Admin Notes"];
+      const csvEscape = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [
+        headers.map(csvEscape).join(","),
+        ...rows.map(r => [
+          r.no, r.id, r.name, r.email, r.registeredAt, r.lessonsCompleted,
+          r.completionPct, r.avgAssessmentPct, r.overallGradePct, r.letterGrade,
+          r.examBreakdown, r.adminNotes
+        ].map(csvEscape).join(","))
+      ];
+      // UTF-8 BOM ensures Amharic characters open cleanly in Microsoft Excel
+      const blob = new Blob(["﻿" + lines.join("
+")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `TenayeNewborn-Student-Grading-Sheet-${stamp}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Student Grading Sheet (CSV) exported!", "success");
+      return;
+    }
+
+    if (format === "xls") {
+      const tableHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8" /></head>
+        <body>
+          <h3>TenayeNewborn (newborns.et) — Student Grading Sheet (${stamp})</h3>
+          <table border="1" cellspacing="0" cellpadding="6">
+            <thead>
+              <tr style="background:#0F766E;color:#FFFFFF;font-weight:bold;">
+                <th>No</th><th>Student Name</th><th>Email</th><th>Registered Date</th>
+                <th>Lessons Completed</th><th>Completion (%)</th><th>Quiz/Exam Avg (%)</th>
+                <th>Overall Score (%)</th><th>Letter Grade</th><th>Exam Breakdown</th><th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td>${r.no}</td>
+                  <td>${escapeHtml(r.name)}</td>
+                  <td>${escapeHtml(r.email)}</td>
+                  <td>${escapeHtml(r.registeredAt)}</td>
+                  <td>${escapeHtml(r.lessonsCompleted)}</td>
+                  <td>${r.completionPct}</td>
+                  <td>${r.avgAssessmentPct === "" ? "N/A" : r.avgAssessmentPct}</td>
+                  <td>${r.overallGradePct}</td>
+                  <td><strong>${escapeHtml(r.letterGrade)}</strong></td>
+                  <td>${escapeHtml(r.examBreakdown)}</td>
+                  <td>${escapeHtml(r.adminNotes)}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </body></html>`;
+      const blob = new Blob(["﻿" + tableHtml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `TenayeNewborn-Student-Grading-Sheet-${stamp}.xls`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Student Grading Sheet (Excel) exported!", "success");
+      return;
+    }
+
+    if (format === "print") {
+      const win = window.open("", "_blank", "width=1000,height=750");
+      if (!win) { showToast("Please allow pop-ups to print the grading sheet.", "error"); return; }
+      win.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="UTF-8" />
+          <title>Student Grading Sheet — newborns.et (${stamp})</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 24px; color: #0f172a; }
+            h1 { font-size: 18px; margin: 0 0 4px; }
+            p { font-size: 12px; color: #475569; margin: 0 0 16px; }
+            table { width: 100%; border-collapse: collapse; font-size: 12px; }
+            th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; }
+            th { background: #0f766e; color: #ffffff; }
+            tr:nth-child(even) { background: #f8fafc; }
+          </style>
+        </head>
+        <body>
+          <h1>TenayeNewborn (newborns.et) — Official Student Grading Sheet</h1>
+          <p>Generated on ${stamp} • Total Learners: ${rows.length}</p>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>Student Name</th><th>Email</th><th>Lessons</th>
+                <th>Completion</th><th>Quiz/Exam Avg</th><th>Overall</th><th>Grade</th><th>Exam Breakdown</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td>${r.no}</td>
+                  <td>${escapeHtml(r.name)}</td>
+                  <td>${escapeHtml(r.email)}</td>
+                  <td>${escapeHtml(r.lessonsCompleted)}</td>
+                  <td>${r.completionPct}%</td>
+                  <td>${r.avgAssessmentPct === "" ? "—" : r.avgAssessmentPct + "%"}</td>
+                  <td><strong>${r.overallGradePct}%</strong></td>
+                  <td><strong>${escapeHtml(r.letterGrade)}</strong></td>
+                  <td>${escapeHtml(r.examBreakdown)}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+          <script>window.onload = function(){ window.print(); };<\/script>
+        </body>
+        </html>`);
+      win.document.close();
+    }
   }
 
   /* ============================================================
