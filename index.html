@@ -250,8 +250,10 @@
       dangerSafeMsg:"No danger signs selected. Continue exclusive breastfeeding, skin-to-skin warmth, and clean cord care.",
       dangerAlertTitle:"URGENT: Take Your Baby to a Health Facility Immediately!",
       dangerAlertBody:"Even ONE danger sign in a newborn can become life-threatening quickly. Keep the baby warm skin-to-skin on the way to the nearest clinic or hospital.",
-      featuredTitle:"Latest Educational Guides & Videos",
-      featuredSubtitle:"Published by our clinical educators. Switch between English and Amharic anytime.",
+      featuredTitle:"Latest Educational Guides & Public Posts",
+      featuredSubtitle:"Published by our clinical educators for everyone. Switch between English and Amharic anytime.",
+      publicPostsTitle:"Public Announcements & Community Posts",
+      publicPostsSubtitle:"Open-access health updates and guides—no account required.",
       readMore:"Open Guide / Watch",
       parentsHeaderTitle:"Parents & Families Health Hub",
       parentsHeaderSub:"Easy-to-understand, step-by-step advice for caring for your newborn during the crucial first 28 days of life.",
@@ -263,7 +265,7 @@
       lmsHeaderSub:"Track your modules, watch video lectures, complete assessments, and generate your certificate.",
       loginTitle:"Sign In to LMS", forgotTitle:"Reset Your Password", createAccountTitle:"Create New Account",
       adminHeaderTitle:"Admin Content, LMS & Backend Studio",
-      adminHeaderSub:"Manage bilingual posts, custom pages, LMS courses, students & users, password resets, and cloud sync.",
+      adminHeaderSub:"Manage bilingual posts, default & custom pages, LMS courses, students & users, password resets, and cloud sync.",
       footerDesc:"Accessible, evidence-based newborn health education in Plain English and Amharic.",
       navPrivacy:"Privacy Policy", footerLinks:"Platform Routes", footerAdminTitle:"Administration & Hosting",
       saveProgress:"Save Progress", signInToSync:"Sign in to save across devices",
@@ -280,8 +282,10 @@
       dangerSafeMsg:"ምንም አደገኛ ምልክት አልተመረጠም። ጡት ማጥባትን፣ ሙቀት መጠበቅን እና የእንብርት ንጽህናን ይቀጥሉ።",
       dangerAlertTitle:"አስቸኳይ ማሳሰቢያ፡ ልጅዎን በአስቸኳይ ወደ ጤና ተቋም ይውሰዱ!",
       dangerAlertBody:"በጨቅላ ሕፃን ላይ አንድ አደገኛ ምልክት እንኳን ከታየ በፍጥነት ለሕይወት አስጊ ሊሆን ይችላል።",
-      featuredTitle:"አዳዲስ የትምህርት ጽሑፎች እና ቪዲዮዎች",
-      featuredSubtitle:"በጤና ባለሙያዎች የተዘጋጁ ትምህርቶች።",
+      featuredTitle:"አዳዲስ የትምህርት ጽሑፎች እና ይፋዊ ልጥፎች",
+      featuredSubtitle:"በጤና ባለሙያዎች ለሁሉም የተዘጋጁ ትምህርቶች።",
+      publicPostsTitle:"ይፋዊ ማስታወቂያዎች እና የማህበረሰብ ጽሑፎች",
+      publicPostsSubtitle:"ያለምንም ምዝገባ ለሁሉም ክፍት የሆኑ የጤና መረጃዎች።",
       readMore:"ሙሉውን ያንብቡ / ቪዲዮ ይመልከቱ",
       parentsHeaderTitle:"የወላጆች እና ቤተሰቦች የጤና ማዕከል",
       parentsHeaderSub:"በመጀመሪያዎቹ 28 ወሳኝ ቀናት ጨቅላ ልጅዎን እንዴት እንደሚንከባከቡ በቀላል ቋንቋ የተዘጋጀ መመሪያ።",
@@ -293,7 +297,7 @@
       lmsHeaderSub:"ኮርሶችዎን ይከታተሉ፣ የቪዲዮ ትምህርቶችን ይመልከቱ፣ ፈተናዎችን ይውሰዱ እና የምስክር ወረቀት ያግኙ።",
       loginTitle:"ወደ LMS ይግቡ", forgotTitle:"የይለፍ ቃልዎን ይቀይሩ", createAccountTitle:"አዲስ አካውንት ይፍጠሩ",
       adminHeaderTitle:"የአስተዳዳሪ ይዘት፣ LMS እና ባክኤንድ ስቱዲዮ",
-      adminHeaderSub:"ጽሑፎችን፣ አዳዲስ ገጾችን፣ የLMS ኮርሶችን፣ የተማሪዎችን እና ተጠቃሚዎችን ሁኔታ ያስተዳድሩ።",
+      adminHeaderSub:"ጽሑፎችን፣ ነባር እና አዳዲስ ገጾችን፣ የLMS ኮርሶችን፣ የተማሪዎችን እና ተጠቃሚዎችን ሁኔታ ያስተዳድሩ።",
       footerDesc:"ለወላጆች፣ ለአዋላጆች፣ ለነርሶች እና ለጤና ተማሪዎች በቀላል እንግሊዝኛ እና በአማርኛ የተዘጋጀ የጨቅላ ሕፃናት ጤና ትምህርት።",
       navPrivacy:"የግላዊነት ፖሊሲ (Privacy Policy)", footerLinks:"የገጽ አቅጣጫዎች", footerAdminTitle:"አስተዳደር እና ሆስቲንግ",
       saveProgress:"ሂደቱን አስቀምጥ", signInToSync:"በሁሉም መሣሪያዎች ለማስቀመጥ ይግቡ",
@@ -302,8 +306,43 @@
   };
 
   /* ============================================================
-   * 2. DEFAULT DATA
+   * 2. DEFAULT DATA (INCLUDING EDITABLE DEFAULT PAGES)
    * ============================================================ */
+  const DEFAULT_PAGES_CONTENT = {
+    home: {
+      badgeEn: "Bilingual Health Education • English & አማርኛ",
+      badgeAm: "በሁለት ቋንቋ • English እና አማርኛ",
+      heroTitleEn: I18N.en.heroTitle,
+      heroTitleAm: I18N.am.heroTitle,
+      heroSubtitleEn: I18N.en.heroSubtitle,
+      heroSubtitleAm: I18N.am.heroSubtitle,
+      featuredTitleEn: I18N.en.featuredTitle,
+      featuredTitleAm: I18N.am.featuredTitle,
+      featuredSubtitleEn: I18N.en.featuredSubtitle,
+      featuredSubtitleAm: I18N.am.featuredSubtitle
+    },
+    parents: {
+      titleEn: I18N.en.parentsHeaderTitle,
+      titleAm: I18N.am.parentsHeaderTitle,
+      subtitleEn: I18N.en.parentsHeaderSub,
+      subtitleAm: I18N.am.parentsHeaderSub
+    },
+    nurses: {
+      titleEn: I18N.en.nursesHeaderTitle,
+      titleAm: I18N.am.nursesHeaderTitle,
+      subtitleEn: I18N.en.nursesHeaderSub,
+      subtitleAm: I18N.am.nursesHeaderSub
+    },
+    privacy: {
+      titleEn: "Privacy Policy",
+      titleAm: "የግላዊነት ፖሊሲ (Privacy Policy)",
+      updatedEn: "Last updated: December 2026",
+      updatedAm: "የመጨረሻ ዝመና፡ ታህሳስ 2026",
+      bodyEn: `<div><h3>1. Information We Collect</h3><p>When you browse public educational guides on <strong>newborns.et</strong>, no account is required. If you register for the Learning Management System (LMS), we collect your name, email address, password, course completion records, checklist selections, and quiz/exam scores so your progress can sync across devices via our Google Apps Script & Google Sheets backend.</p></div><div><h3>2. Cookies, Local Storage & Third-Party Advertising (Google AdSense)</h3><p>We use browser <code>localStorage</code> to save your language preference (English/Amharic), danger-sign selections, daily checklist, and LMS session. In addition, we use <strong>Google AdSense</strong> to display advertisements on public educational pages (Home, For Parents, and Nurses &amp; Students).</p></div><div><h3>3. Medical Disclaimer</h3><p>All content on TenayeNewborn (newborns.et) is strictly for educational and informational purposes. It is not a substitute for professional medical advice, diagnosis, or emergency clinical care.</p></div><div><h3>4. Contact &amp; Data Requests</h3><p>To request updates or deletion of your LMS learner account, contact <strong>yaregalsemanew@gmail.com</strong>.</p></div>`,
+      bodyAm: `<div><h3>1. የምንሰበስበው መረጃ</h3><p>በ<strong>newborns.et</strong> ላይ ይፋዊ የትምህርት ጽሑፎችን ለማንበብ ምንም አይነት አካውንት አያስፈልግም። በLMS ከተመዘገቡ ስምዎ፣ ኢሜይልዎ እና የትምህርት ሂደትዎ ይቀመጣል።</p></div><div><h3>2. ኩኪስ እና ማስታወቂያ (Google AdSense)</h3><p>የቋንቋ ምርጫዎን እና የዕለት ተዕለት እንቅስቃሴዎን ለማስቀመጥ የአሳሽ <code>localStorage</code> እንጠቀማለን። እንዲሁም በይፋዊ ገጾች ላይ የ<strong>Google AdSense</strong> ማስታወቂያዎች ሊታዩ ይችላሉ።</p></div><div><h3>3. የሕክምና ማሳሰቢያ</h3><p>በTenayeNewborn (newborns.et) ላይ ያለው መረጃ ለትምህርት ዓላማ ብቻ ነው። ለአስቸኳይ ሕክምና ወደ ጤና ተቋም ይሂዱ።</p></div><div><h3>4. አድራሻ</h3><p>ለማንኛውም ጥያቄ በ<strong>yaregalsemanew@gmail.com</strong> ያግኙን።</p></div>`
+    }
+  };
+
   const DEFAULT_MATERIALS = [
     { id:"mat-101", audience:"parents", category:"Thermal Care", date:"2026-11-28", duration:"4 min read",
       videoUrl:"https://www.youtube.com/embed/71s571R67-M",
@@ -405,6 +444,7 @@
   const STORAGE_KEYS = {
     LANG:"tenaye_lang_v3", MATERIALS:"tenaye_materials_v3", COURSES:"tenaye_courses_v3",
     EXAMS:"tenaye_exams_v3",
+    DEFAULT_PAGES:"tenaye_default_pages_v1",
     CUSTOM_PAGES:"tenaye_custom_pages_v3", CUSTOM_LINKS:"tenaye_custom_links_v3",
     USERS:"tenaye_users_v3", SESSION:"tenaye_session_v3", ADMIN_AUTH:"tenaye_admin_auth_v3",
     LEARNER_RECORDS:"tenaye_learner_records_v3", BACKEND_URL:"tenaye_backend_url_v3",
@@ -416,12 +456,24 @@
     catch (e) { console.error("Storage parse error", key, e); return fallback; }
   }
 
+  function mergeDefaultPages(saved) {
+    const base = JSON.parse(JSON.stringify(DEFAULT_PAGES_CONTENT));
+    if (!saved || typeof saved !== "object") return base;
+    Object.keys(base).forEach(k => {
+      if (saved[k] && typeof saved[k] === "object") {
+        base[k] = { ...base[k], ...saved[k] };
+      }
+    });
+    return base;
+  }
+
   let state = {
     lang: localStorage.getItem(STORAGE_KEYS.LANG) || "en",
     route: window.location.hash || "#/",
     materials: loadJsonStorage(STORAGE_KEYS.MATERIALS, DEFAULT_MATERIALS),
     courses: loadJsonStorage(STORAGE_KEYS.COURSES, DEFAULT_LMS_COURSES),
     exams: loadJsonStorage(STORAGE_KEYS.EXAMS, DEFAULT_EXAMS),
+    defaultPages: mergeDefaultPages(loadJsonStorage(STORAGE_KEYS.DEFAULT_PAGES, null)),
     customPages: loadJsonStorage(STORAGE_KEYS.CUSTOM_PAGES, []),
     customLinks: loadJsonStorage(STORAGE_KEYS.CUSTOM_LINKS, []),
     users: loadJsonStorage(STORAGE_KEYS.USERS, []),
@@ -442,6 +494,7 @@
     examReviewMode: {},
     adminTab: "posts",
     editingMaterialId: null, editingPageId: null, editingLinkId: null,
+    editingDefaultPageKey: null,
     editingUserId: null,
     editingCourseFormId: null,
     courseFormDraft: null,
@@ -463,6 +516,7 @@
   const saveMaterials     = () => { localStorage.setItem(STORAGE_KEYS.MATERIALS, JSON.stringify(state.materials));           if (state.isAdminAuthenticated) scheduleAutoSync(); };
   const saveCourses       = () => { localStorage.setItem(STORAGE_KEYS.COURSES, JSON.stringify(state.courses));               if (state.isAdminAuthenticated) scheduleAutoSync(); };
   const saveExams         = () => { localStorage.setItem(STORAGE_KEYS.EXAMS, JSON.stringify(state.exams));                   if (state.isAdminAuthenticated) scheduleAutoSync(); };
+  const saveDefaultPages  = () => { localStorage.setItem(STORAGE_KEYS.DEFAULT_PAGES, JSON.stringify(state.defaultPages));    if (state.isAdminAuthenticated) scheduleAutoSync(); };
   const saveCustomPages   = () => { localStorage.setItem(STORAGE_KEYS.CUSTOM_PAGES, JSON.stringify(state.customPages));       if (state.isAdminAuthenticated) scheduleAutoSync(); };
   const saveCustomLinks   = () => { localStorage.setItem(STORAGE_KEYS.CUSTOM_LINKS, JSON.stringify(state.customLinks));       if (state.isAdminAuthenticated) scheduleAutoSync(); };
   const saveUsers         = () => { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users));                   if (state.isAdminAuthenticated) scheduleAutoSync(); };
@@ -544,6 +598,10 @@
       if (data && data.ok) {
         if (data.state) {
           if (Array.isArray(data.state.materials) && data.state.materials.length)   state.materials     = data.state.materials;
+          if (data.state.defaultPages && typeof data.state.defaultPages === "object") {
+            state.defaultPages = mergeDefaultPages(data.state.defaultPages);
+            localStorage.setItem(STORAGE_KEYS.DEFAULT_PAGES, JSON.stringify(state.defaultPages));
+          }
           if (Array.isArray(data.state.customPages))                                 state.customPages   = data.state.customPages;
           if (Array.isArray(data.state.customLinks))                                 state.customLinks   = data.state.customLinks;
           if (Array.isArray(data.state.courses) && data.state.courses.length)        state.courses       = data.state.courses;
@@ -572,7 +630,7 @@
       action:"savePlatformState",
       adminEmail: ADMIN_CREDENTIALS.email, adminPassword: ADMIN_CREDENTIALS.password,
       state: {
-        materials: state.materials, customPages: state.customPages, customLinks: state.customLinks,
+        materials: state.materials, defaultPages: state.defaultPages, customPages: state.customPages, customLinks: state.customLinks,
         courses: state.courses, exams: state.exams, learnerRecords: state.learnerRecords
       },
       users: state.users
@@ -806,8 +864,11 @@
     const title = isAm ? item.titleAm : item.titleEn;
     const body  = isAm ? item.bodyAm  : item.bodyEn;
     const alt   = isAm ? item.titleEn : item.titleAm;
+    const audienceLabel = item.audience === "public"
+      ? (isAm ? "ይፋዊ / ለሁሉም" : "Public / Everyone")
+      : (item.audience === "parents" ? (isAm ? "ለወላጆች" : "Parents") : (isAm ? "ለነርሶች" : "Nurses/Students"));
 
-    document.getElementById("modal-badge").textContent = `${item.category} • ${item.audience === "parents" ? (isAm ? "ለወላጆች" : "Parents") : (isAm ? "ለነርሶች" : "Nurses/Students")}`;
+    document.getElementById("modal-badge").textContent = `${item.category} • ${audienceLabel}`;
     document.getElementById("modal-date").textContent = `${item.date} • ${item.duration || "Guide"}`;
 
     let videoHtml = "";
@@ -1015,12 +1076,16 @@
 
   function renderMaterialCard(m) {
     const isAm = state.lang === "am";
+    const isPublic = m.audience === "public";
     return `
-      <article class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition overflow-hidden flex flex-col">
+      <article class="bg-white rounded-3xl border ${isPublic ? "border-brand-300 ring-1 ring-brand-100" : "border-slate-200"} shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition overflow-hidden flex flex-col">
         <div class="p-5 flex-1 space-y-2">
-          <div class="flex items-center gap-2 text-xs">
-            <span class="px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 font-bold">${escapeHtml(m.category)}</span>
+          <div class="flex items-center flex-wrap gap-2 text-xs">
+            <span class="px-2 py-0.5 rounded-full ${isPublic ? "bg-emerald-100 text-emerald-800" : "bg-brand-50 text-brand-700"} font-bold">
+              ${isPublic ? (isAm ? "ይፋዊ • " : "Public • ") : ""}${escapeHtml(m.category)}
+            </span>
             <span class="text-slate-400">${escapeHtml(m.duration || "")}</span>
+            ${m.date ? `<span class="text-slate-400 ml-auto text-[11px]">${escapeHtml(m.date)}</span>` : ""}
           </div>
           <h3 class="font-extrabold text-slate-900 leading-snug ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? m.titleAm : m.titleEn)}</h3>
           <p class="text-sm text-slate-600 leading-relaxed ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? m.summaryAm : m.summaryEn)}</p>
@@ -1033,17 +1098,19 @@
 
   function renderHomePage() {
     const isAm = state.lang === "am";
-    const featured = [...state.materials].slice(0, 3);
+    const hp = state.defaultPages.home;
+    const publicPosts = [...state.materials].filter(m => m.audience === "public").sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    const featured = [...state.materials].sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 6);
     return `
       <section class="bg-gradient-to-br from-brand-50 via-white to-warm-50 border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
           <div class="grid md:grid-cols-2 gap-10 items-center">
             <div class="space-y-5">
               <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-brand-200 text-brand-800 text-xs font-bold shadow-sm ${isAm ? "ethiopic-text" : ""}">
-                <i class="fa-solid fa-globe text-brand-600"></i>${isAm ? "በሁለት ቋንቋ • English እና አማርኛ" : "Bilingual Health Education • English & አማርኛ"}
+                <i class="fa-solid fa-globe text-brand-600"></i>${escapeHtml(isAm ? hp.badgeAm : hp.badgeEn)}
               </span>
-              <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight ${isAm ? "ethiopic-text" : ""}">${t("heroTitle")}</h1>
-              <p class="text-slate-600 text-base sm:text-lg leading-relaxed ${isAm ? "ethiopic-text" : ""}">${t("heroSubtitle")}</p>
+              <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? hp.heroTitleAm : hp.heroTitleEn)}</h1>
+              <p class="text-slate-600 text-base sm:text-lg leading-relaxed ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? hp.heroSubtitleAm : hp.heroSubtitleEn)}</p>
               <div class="flex flex-wrap gap-3 pt-1">
                 <button onclick="navigateTo('#/parents')" class="px-5 py-3 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold shadow-md transition flex items-center gap-2">
                   <i class="fa-solid fa-baby-carriage"></i>${t("ctaParents")}
@@ -1114,11 +1181,28 @@
           </div>
         </div>
       </section>
+
+      ${publicPosts.length > 0 ? `
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+        <div class="flex items-end justify-between flex-wrap gap-2 mb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold mb-1.5">
+              <i class="fa-solid fa-bullhorn"></i>${isAm ? "ለሁሉም ክፍት" : "Open to Everyone"}
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${t("publicPostsTitle")}</h2>
+            <p class="text-sm text-slate-500 mt-1 ${isAm ? "ethiopic-text" : ""}">${t("publicPostsSubtitle")}</p>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${publicPosts.map(m => renderMaterialCard(m)).join("")}
+        </div>
+      </section>` : ""}
+
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div class="flex items-end justify-between flex-wrap gap-2 mb-6">
           <div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${t("featuredTitle")}</h2>
-            <p class="text-sm text-slate-500 mt-1 ${isAm ? "ethiopic-text" : ""}">${t("featuredSubtitle")}</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? hp.featuredTitleAm : hp.featuredTitleEn)}</h2>
+            <p class="text-sm text-slate-500 mt-1 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? hp.featuredSubtitleAm : hp.featuredSubtitleEn)}</p>
           </div>
           <button onclick="navigateTo('#/parents')" class="text-sm font-semibold text-brand-700 hover:text-brand-800 flex items-center gap-1.5">
             View all<i class="fa-solid fa-arrow-right text-xs"></i>
@@ -1138,7 +1222,8 @@
 
   function renderParentsPage() {
     const isAm = state.lang === "am";
-    const parentsMaterials = state.materials.filter(m => m.audience === "parents");
+    const pp = state.defaultPages.parents;
+    const parentsMaterials = state.materials.filter(m => m.audience === "parents" || m.audience === "public");
     const checklist = [
       { key:"bf",   labelEn:"Breastfeeding on demand (8–12 times/day)",          labelAm:"ፍላጎት ሲኖር ጡት ማጥባት (በቀን 8–12 ጊዜ)" },
       { key:"warm", labelEn:"Skin-to-skin contact & warm clothing",              labelAm:"ቆዳ ለቆዳ ግንኙነት እና ሞቃት ልብስ" },
@@ -1150,8 +1235,8 @@
     return `
       <section class="bg-gradient-to-br from-brand-50 to-white border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${t("parentsHeaderTitle")}</h1>
-          <p class="text-slate-600 mt-2 max-w-3xl ${isAm ? "ethiopic-text" : ""}">${t("parentsHeaderSub")}</p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? pp.titleAm : pp.titleEn)}</h1>
+          <p class="text-slate-600 mt-2 max-w-3xl ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? pp.subtitleAm : pp.subtitleEn)}</p>
         </div>
       </section>
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid lg:grid-cols-3 gap-8">
@@ -1159,7 +1244,7 @@
           ${parentsMaterials.map(m => `
             <article class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-2 hover:shadow-md transition">
               <div class="flex items-center gap-2 text-xs">
-                <span class="px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 font-bold">${escapeHtml(m.category)}</span>
+                <span class="px-2 py-0.5 rounded-full ${m.audience === "public" ? "bg-emerald-100 text-emerald-800" : "bg-brand-50 text-brand-700"} font-bold">${m.audience === "public" ? (isAm ? "ይፋዊ • " : "Public • ") : ""}${escapeHtml(m.category)}</span>
                 <span class="text-slate-400">${escapeHtml(m.date)}</span>
               </div>
               <h3 class="text-lg font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? m.titleAm : m.titleEn)}</h3>
@@ -1205,7 +1290,8 @@
    * ============================================================ */
   function renderNursesPage() {
     const isAm = state.lang === "am";
-    const nurseMaterials = state.materials.filter(m => m.audience === "nurses");
+    const np = state.defaultPages.nurses;
+    const nurseMaterials = state.materials.filter(m => m.audience === "nurses" || m.audience === "public");
     const quizQuestions = [
       { q:"A term newborn is not breathing at 30 seconds after drying and stimulation. What is the FIRST action?",
         qAm:"አንድ የተሟላ ጊዜ የሞላው ሕፃን ከማድረቅ እና ከማነቃቃት በኋላ በ30 ሰከንድ አይተነፍስም። የመጀመሪያው እርምጃ ምንድን ነው?",
@@ -1225,8 +1311,8 @@
     return `
       <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-900 text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <h1 class="text-3xl sm:text-4xl font-extrabold ${isAm ? "ethiopic-text" : ""}">${t("nursesHeaderTitle")}</h1>
-          <p class="text-slate-300 mt-2 max-w-3xl ${isAm ? "ethiopic-text" : ""}">${t("nursesHeaderSub")}</p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? np.titleAm : np.titleEn)}</h1>
+          <p class="text-slate-300 mt-2 max-w-3xl ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? np.subtitleAm : np.subtitleEn)}</p>
         </div>
       </section>
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid lg:grid-cols-3 gap-8">
@@ -1234,7 +1320,7 @@
           ${nurseMaterials.map(m => `
             <article class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-2 hover:shadow-md transition">
               <div class="flex items-center gap-2 text-xs">
-                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold">${escapeHtml(m.category)}</span>
+                <span class="px-2 py-0.5 rounded-full ${m.audience === "public" ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-700"} font-bold">${m.audience === "public" ? (isAm ? "ይፋዊ • " : "Public • ") : ""}${escapeHtml(m.category)}</span>
                 <span class="text-slate-400">${escapeHtml(m.date)} • ${escapeHtml(m.duration)}</span>
               </div>
               <h3 class="text-lg font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? m.titleAm : m.titleEn)}</h3>
@@ -1939,9 +2025,12 @@
     const isAm = state.lang === "am";
     return `
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${isAm ? "የትምህርት ጽሑፎች" : "Educational Posts"}</h3>
-          <button onclick="startNewPost()" class="px-3 py-1.5 rounded-xl bg-brand-700 text-white text-xs font-bold">+ ${isAm ? "አዲስ" : "New"}</button>
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <div>
+            <h3 class="font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${isAm ? "የትምህርት ጽሑፎች እና ይፋዊ ልጥፎች" : "Educational Posts & Public Announcements"}</h3>
+            <p class="text-xs text-slate-500 mt-0.5">${isAm ? "«ይፋዊ (Public)» ተብሎ የተመረጠ ጽሑፍ በመነሻ ገጽ ላይ ለሁሉም (ያልተመዘገቡ) ተጠቃሚዎች ይታያል።" : "Posts set to Public (Home Page) appear directly on the Home Page for non-registered visitors."}</p>
+          </div>
+          <button onclick="startNewPost()" class="px-3 py-1.5 rounded-xl bg-brand-700 text-white text-xs font-bold">+ ${isAm ? "አዲስ ጽሑፍ" : "New Post"}</button>
         </div>
         ${state.editingMaterialId !== null ? renderPostEditor(isAm) : ""}
         <div class="space-y-2">
@@ -1949,7 +2038,12 @@
             <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200">
               <div>
                 <p class="text-sm font-bold text-slate-800 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? m.titleAm : m.titleEn)}</p>
-                <p class="text-xs text-slate-500">${escapeHtml(m.category)} • ${escapeHtml(m.audience)}</p>
+                <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
+                  <span>${escapeHtml(m.category)}</span>
+                  <span>•</span>
+                  <span class="px-1.5 py-0.5 rounded font-bold ${m.audience === "public" ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-700"}">${escapeHtml(m.audience)}</span>
+                  ${m.date ? `<span>• ${escapeHtml(m.date)}</span>` : ""}
+                </p>
               </div>
               <div class="flex gap-1">
                 <button onclick="editPost('${escapeAttr(m.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 text-xs font-bold">${isAm ? "አርትዕ" : "Edit"}</button>
@@ -1961,24 +2055,27 @@
   }
 
   function renderPostEditor(isAm) {
-    const m = state.editingMaterialId === "new" ? { id:"", titleEn:"", titleAm:"", category:"", audience:"parents", date:"", duration:"", videoUrl:"", summaryEn:"", summaryAm:"", bodyEn:"", bodyAm:"" } : state.materials.find(x => x.id === state.editingMaterialId);
+    const m = state.editingMaterialId === "new"
+      ? { id:"", titleEn:"", titleAm:"", category:"Announcement", audience:"public", date:new Date().toISOString().slice(0,10), duration:"3 min read", videoUrl:"", summaryEn:"", summaryAm:"", bodyEn:"", bodyAm:"" }
+      : state.materials.find(x => x.id === state.editingMaterialId);
     return `
       <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 mb-4 space-y-2">
-        <div class="grid grid-cols-2 gap-2">
-          <input id="post-title-en" placeholder="Title (EN)" value="${escapeAttr(m.titleEn)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
-          <input id="post-title-am" placeholder="Title (AM)" value="${escapeAttr(m.titleAm)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text" />
-          <input id="post-category" placeholder="Category" value="${escapeAttr(m.category)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
-          <select id="post-audience" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="post-title-en" placeholder="Title (EN)" value="${escapeAttr(m.titleEn)}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
+          <input id="post-title-am" placeholder="Title (AM)" value="${escapeAttr(m.titleAm)}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text" />
+          <input id="post-category" placeholder="Category (e.g. Announcement, Thermal Care)" value="${escapeAttr(m.category)}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
+          <select id="post-audience" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold">
+            <option value="public" ${m.audience==="public"?"selected":""}>Public (Home Page / Everyone)</option>
             <option value="parents" ${m.audience==="parents"?"selected":""}>Parents</option>
-            <option value="nurses" ${m.audience==="nurses"?"selected":""}>Nurses</option>
+            <option value="nurses" ${m.audience==="nurses"?"selected":""}>Nurses & Students</option>
           </select>
-          <input id="post-date" placeholder="Date (YYYY-MM-DD)" value="${escapeAttr(m.date)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
-          <input id="post-duration" placeholder="Duration" value="${escapeAttr(m.duration)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
-          <input id="post-video" placeholder="Video URL" value="${escapeAttr(m.videoUrl)}" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
-          <textarea id="post-summary-en" placeholder="Summary EN" rows="2" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm">${escapeHtml(m.summaryEn)}</textarea>
-          <textarea id="post-summary-am" placeholder="Summary AM" rows="2" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text">${escapeHtml(m.summaryAm)}</textarea>
-          <textarea id="post-body-en" placeholder="Body EN (HTML)" rows="3" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm">${escapeHtml(m.bodyEn)}</textarea>
-          <textarea id="post-body-am" placeholder="Body AM (HTML)" rows="3" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text">${escapeHtml(m.bodyAm)}</textarea>
+          <input id="post-date" placeholder="Date (YYYY-MM-DD)" value="${escapeAttr(m.date)}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
+          <input id="post-duration" placeholder="Duration (e.g. 4 min read)" value="${escapeAttr(m.duration)}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
+          <input id="post-video" placeholder="Video URL (optional)" value="${escapeAttr(m.videoUrl)}" class="sm:col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
+          <textarea id="post-summary-en" placeholder="Summary EN" rows="2" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm">${escapeHtml(m.summaryEn)}</textarea>
+          <textarea id="post-summary-am" placeholder="Summary AM" rows="2" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text">${escapeHtml(m.summaryAm)}</textarea>
+          <textarea id="post-body-en" placeholder="Body EN (HTML allowed)" rows="3" class="sm:col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm">${escapeHtml(m.bodyEn)}</textarea>
+          <textarea id="post-body-am" placeholder="Body AM (HTML allowed)" rows="3" class="sm:col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text">${escapeHtml(m.bodyAm)}</textarea>
         </div>
         <div class="flex gap-2">
           <button onclick="savePostForm()" class="px-3 py-1.5 rounded-xl bg-brand-700 text-white text-xs font-bold">${isAm ? "አስቀምጥ" : "Save"}</button>
@@ -2003,9 +2100,9 @@
       id,
       titleEn: document.getElementById("post-title-en").value,
       titleAm: document.getElementById("post-title-am").value,
-      category: document.getElementById("post-category").value,
+      category: document.getElementById("post-category").value || "General",
       audience: document.getElementById("post-audience").value,
-      date: document.getElementById("post-date").value,
+      date: document.getElementById("post-date").value || new Date().toISOString().slice(0, 10),
       duration: document.getElementById("post-duration").value,
       videoUrl: document.getElementById("post-video").value,
       summaryEn: document.getElementById("post-summary-en").value,
@@ -2013,35 +2110,171 @@
       bodyEn: document.getElementById("post-body-en").value,
       bodyAm: document.getElementById("post-body-am").value
     };
-    if (isNew) state.materials.push(data);
+    if (isNew) state.materials.unshift(data);
     else state.materials = state.materials.map(m => m.id === id ? data : m);
     saveMaterials();
     state.editingMaterialId = null;
-    showToast("Post saved — syncing", "success");
+    showToast(data.audience === "public" ? "Public post published to Home Page — syncing" : "Post saved — syncing", "success");
+    renderApp();
+  }
+
+  /* ============================================================
+   * 15a. ADMIN — DEFAULT PAGES & CUSTOM PAGES
+   * ============================================================ */
+  function renderDefaultPageEditor(isAm) {
+    const key = state.editingDefaultPageKey;
+    if (!key || !state.defaultPages[key]) return "";
+    const dp = state.defaultPages[key];
+    let fieldsHtml = "";
+    if (key === "home") {
+      fieldsHtml = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <div><label class="text-[11px] font-bold text-slate-600">Top Badge (EN)</label><input id="dp-badge-en" value="${escapeAttr(dp.badgeEn)}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Top Badge (AM)</label><input id="dp-badge-am" value="${escapeAttr(dp.badgeAm)}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Hero Title (EN)</label><input id="dp-hero-title-en" value="${escapeAttr(dp.heroTitleEn)}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Hero Title (AM)</label><input id="dp-hero-title-am" value="${escapeAttr(dp.heroTitleAm)}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Hero Subtitle (EN)</label><textarea id="dp-hero-sub-en" rows="2" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm">${escapeHtml(dp.heroSubtitleEn)}</textarea></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Hero Subtitle (AM)</label><textarea id="dp-hero-sub-am" rows="2" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text">${escapeHtml(dp.heroSubtitleAm)}</textarea></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Featured Section Title (EN)</label><input id="dp-feat-title-en" value="${escapeAttr(dp.featuredTitleEn)}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Featured Section Title (AM)</label><input id="dp-feat-title-am" value="${escapeAttr(dp.featuredTitleAm)}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Featured Subtitle (EN)</label><input id="dp-feat-sub-en" value="${escapeAttr(dp.featuredSubtitleEn)}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Featured Subtitle (AM)</label><input id="dp-feat-sub-am" value="${escapeAttr(dp.featuredSubtitleAm)}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text" /></div>
+        </div>`;
+    } else if (key === "parents" || key === "nurses") {
+      fieldsHtml = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <div><label class="text-[11px] font-bold text-slate-600">Page Title (EN)</label><input id="dp-title-en" value="${escapeAttr(dp.titleEn)}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Page Title (AM)</label><input id="dp-title-am" value="${escapeAttr(dp.titleAm)}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Page Subtitle (EN)</label><textarea id="dp-sub-en" rows="2" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm">${escapeHtml(dp.subtitleEn)}</textarea></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Page Subtitle (AM)</label><textarea id="dp-sub-am" rows="2" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text">${escapeHtml(dp.subtitleAm)}</textarea></div>
+        </div>`;
+    } else if (key === "privacy") {
+      fieldsHtml = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <div><label class="text-[11px] font-bold text-slate-600">Title (EN)</label><input id="dp-title-en" value="${escapeAttr(dp.titleEn)}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Title (AM)</label><input id="dp-title-am" value="${escapeAttr(dp.titleAm)}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Updated Note (EN)</label><input id="dp-upd-en" value="${escapeAttr(dp.updatedEn)}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Updated Note (AM)</label><input id="dp-upd-am" value="${escapeAttr(dp.updatedAm)}" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text" /></div>
+          <div class="md:col-span-2"><label class="text-[11px] font-bold text-slate-600">Body HTML (EN)</label><textarea id="dp-body-en" rows="6" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-mono text-xs">${escapeHtml(dp.bodyEn)}</textarea></div>
+          <div class="md:col-span-2"><label class="text-[11px] font-bold text-slate-600">Body HTML (AM)</label><textarea id="dp-body-am" rows="6" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-mono text-xs ethiopic-text">${escapeHtml(dp.bodyAm)}</textarea></div>
+        </div>`;
+    }
+    return `
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-4 space-y-3 animate-fade-slide">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h4 class="font-extrabold text-amber-950 text-sm uppercase tracking-wider">
+            <i class="fa-solid fa-pen-to-square mr-1.5"></i>${isAm ? "ነባር ገጽ አርትዕ" : "Edit Default Page"}: ${escapeHtml(key)}
+          </h4>
+          <button onclick="resetDefaultPage('${escapeAttr(key)}')" class="text-[11px] font-bold text-rose-700 hover:underline">${isAm ? "ወደ መጀመሪያው መልስ" : "Reset to Default"}</button>
+        </div>
+        ${fieldsHtml}
+        <div class="flex gap-2">
+          <button onclick="saveDefaultPageForm('${escapeAttr(key)}')" class="px-4 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">${isAm ? "አስቀምጥ" : "Save Changes"}</button>
+          <button onclick="state.editingDefaultPageKey=null; renderApp();" class="px-4 py-1.5 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">${isAm ? "ሰርዝ" : "Cancel"}</button>
+        </div>
+      </div>`;
+  }
+
+  function editDefaultPage(key) {
+    state.editingDefaultPageKey = key;
+    state.editingPageId = null;
+    renderApp();
+  }
+
+  function saveDefaultPageForm(key) {
+    if (key === "home") {
+      state.defaultPages.home = {
+        badgeEn: document.getElementById("dp-badge-en").value,
+        badgeAm: document.getElementById("dp-badge-am").value,
+        heroTitleEn: document.getElementById("dp-hero-title-en").value,
+        heroTitleAm: document.getElementById("dp-hero-title-am").value,
+        heroSubtitleEn: document.getElementById("dp-hero-sub-en").value,
+        heroSubtitleAm: document.getElementById("dp-hero-sub-am").value,
+        featuredTitleEn: document.getElementById("dp-feat-title-en").value,
+        featuredTitleAm: document.getElementById("dp-feat-title-am").value,
+        featuredSubtitleEn: document.getElementById("dp-feat-sub-en").value,
+        featuredSubtitleAm: document.getElementById("dp-feat-sub-am").value
+      };
+    } else if (key === "parents" || key === "nurses") {
+      state.defaultPages[key] = {
+        titleEn: document.getElementById("dp-title-en").value,
+        titleAm: document.getElementById("dp-title-am").value,
+        subtitleEn: document.getElementById("dp-sub-en").value,
+        subtitleAm: document.getElementById("dp-sub-am").value
+      };
+    } else if (key === "privacy") {
+      state.defaultPages.privacy = {
+        titleEn: document.getElementById("dp-title-en").value,
+        titleAm: document.getElementById("dp-title-am").value,
+        updatedEn: document.getElementById("dp-upd-en").value,
+        updatedAm: document.getElementById("dp-upd-am").value,
+        bodyEn: document.getElementById("dp-body-en").value,
+        bodyAm: document.getElementById("dp-body-am").value
+      };
+    }
+    saveDefaultPages();
+    state.editingDefaultPageKey = null;
+    showToast(`Default page "${key}" updated — syncing`, "success");
+    renderApp();
+  }
+
+  function resetDefaultPage(key) {
+    if (!confirm(`Reset "${key}" page content back to default?`)) return;
+    state.defaultPages[key] = JSON.parse(JSON.stringify(DEFAULT_PAGES_CONTENT[key]));
+    saveDefaultPages();
+    state.editingDefaultPageKey = null;
+    showToast(`"${key}" reset to default`, "info");
     renderApp();
   }
 
   function renderAdminPagesTab() {
     const isAm = state.lang === "am";
+    const defaultList = [
+      { key:"home",    route:"#/",        label: isAm ? "መነሻ ገጽ (Home)" : "Home Page" },
+      { key:"parents", route:"#/parents", label: isAm ? "ለወላጆች (Parents)" : "For Parents Page" },
+      { key:"nurses",  route:"#/nurses",  label: isAm ? "ለነርሶች (Nurses)" : "Nurses & Students Page" },
+      { key:"privacy", route:"#/privacy", label: isAm ? "የግላዊነት ፖሊሲ (Privacy)" : "Privacy Policy Page" }
+    ];
     return `
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-extrabold ${isAm ? "ethiopic-text" : ""}">${isAm ? "ብጁ ገጾች" : "Custom Pages"}</h3>
-          <button onclick="startNewPage()" class="px-3 py-1.5 rounded-xl bg-brand-700 text-white text-xs font-bold">+ ${isAm ? "አዲስ" : "New"}</button>
+      <div class="space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="font-extrabold text-slate-900 mb-1 ${isAm ? "ethiopic-text" : ""}">${isAm ? "ነባር ገጾች (Default Pages)" : "Default Pages Content"}</h3>
+          <p class="text-xs text-slate-500 mb-3">${isAm ? "ዋናዎቹን የመነሻ፣ የወላጆች፣ የነርሶች እና የግላዊነት ገጾች ጽሑፍ ያርትዑ።" : "Edit the headings, subtitles, and content of built-in public pages."}</p>
+          ${state.editingDefaultPageKey ? renderDefaultPageEditor(isAm) : ""}
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            ${defaultList.map(item => `
+              <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+                <div>
+                  <p class="text-sm font-bold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(item.label)}</p>
+                  <p class="text-[11px] font-mono text-slate-500">${escapeHtml(item.route)}</p>
+                </div>
+                <button onclick="editDefaultPage('${item.key}')" class="px-3 py-1.5 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">
+                  <i class="fa-solid fa-pen mr-1"></i>${isAm ? "አርትዕ" : "Edit"}
+                </button>
+              </div>`).join("")}
+          </div>
         </div>
-        ${state.editingPageId !== null ? renderPageEditor(isAm) : ""}
-        <div class="space-y-2">
-          ${state.customPages.map(p => `
-            <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200">
-              <div>
-                <p class="text-sm font-bold ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? p.titleAm : p.titleEn)}</p>
-                <p class="text-xs text-slate-500">/page/${escapeHtml(p.slug)}</p>
-              </div>
-              <div class="flex gap-1">
-                <button onclick="editPage('${escapeAttr(p.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 text-xs font-bold">${isAm ? "አርትዕ" : "Edit"}</button>
-                <button onclick="deletePage('${escapeAttr(p.id)}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">${isAm ? "አጥፋ" : "Delete"}</button>
-              </div>
-            </div>`).join("")}
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-extrabold ${isAm ? "ethiopic-text" : ""}">${isAm ? "ብጁ ገጾች" : "Custom Pages"}</h3>
+            <button onclick="startNewPage()" class="px-3 py-1.5 rounded-xl bg-brand-700 text-white text-xs font-bold">+ ${isAm ? "አዲስ" : "New"}</button>
+          </div>
+          ${state.editingPageId !== null ? renderPageEditor(isAm) : ""}
+          <div class="space-y-2">
+            ${state.customPages.length === 0 ? `<p class="text-xs text-slate-500 text-center py-4">${isAm ? "እስካሁን ብጁ ገጽ የለም።" : "No custom pages yet."}</p>` : ""}
+            ${state.customPages.map(p => `
+              <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200">
+                <div>
+                  <p class="text-sm font-bold ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? p.titleAm : p.titleEn)}</p>
+                  <p class="text-xs text-slate-500">/page/${escapeHtml(p.slug)}</p>
+                </div>
+                <div class="flex gap-1">
+                  <button onclick="editPage('${escapeAttr(p.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 text-xs font-bold">${isAm ? "አርትዕ" : "Edit"}</button>
+                  <button onclick="deletePage('${escapeAttr(p.id)}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">${isAm ? "አጥፋ" : "Delete"}</button>
+                </div>
+              </div>`).join("")}
+          </div>
         </div>
       </div>`;
   }
@@ -2051,12 +2284,12 @@
     return `
       <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 mb-4 space-y-2">
         <div class="grid grid-cols-2 gap-2">
-          <input id="page-slug" placeholder="slug" value="${escapeAttr(p.slug)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
-          <input id="page-order" type="number" placeholder="Nav order" value="${escapeAttr(p.navOrder)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
-          <input id="page-title-en" placeholder="Title EN" value="${escapeAttr(p.titleEn)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
-          <input id="page-title-am" placeholder="Title AM" value="${escapeAttr(p.titleAm)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text" />
-          <textarea id="page-body-en" placeholder="Body EN" rows="3" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm">${escapeHtml(p.bodyEn)}</textarea>
-          <textarea id="page-body-am" placeholder="Body AM" rows="3" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text">${escapeHtml(p.bodyAm)}</textarea>
+          <input id="page-slug" placeholder="slug" value="${escapeAttr(p.slug)}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
+          <input id="page-order" type="number" placeholder="Nav order" value="${escapeAttr(p.navOrder)}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
+          <input id="page-title-en" placeholder="Title EN" value="${escapeAttr(p.titleEn)}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
+          <input id="page-title-am" placeholder="Title AM" value="${escapeAttr(p.titleAm)}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text" />
+          <textarea id="page-body-en" placeholder="Body EN" rows="3" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm">${escapeHtml(p.bodyEn)}</textarea>
+          <textarea id="page-body-am" placeholder="Body AM" rows="3" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text">${escapeHtml(p.bodyAm)}</textarea>
           <label class="col-span-2 flex items-center gap-2 text-xs"><input id="page-innav" type="checkbox" ${p.showInNav?"checked":""} /> ${isAm ? "በናቭ አሳይ" : "Show in navigation"}</label>
         </div>
         <div class="flex gap-2">
@@ -2066,8 +2299,8 @@
       </div>`;
   }
 
-  function startNewPage() { state.editingPageId = "new"; renderApp(); }
-  function editPage(id) { state.editingPageId = id; renderApp(); }
+  function startNewPage() { state.editingPageId = "new"; state.editingDefaultPageKey = null; renderApp(); }
+  function editPage(id) { state.editingPageId = id; state.editingDefaultPageKey = null; renderApp(); }
   function deletePage(id) {
     if (!confirm("Delete page?")) return;
     state.customPages = state.customPages.filter(p => p.id !== id);
@@ -2129,10 +2362,10 @@
     return `
       <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 mb-4 space-y-2">
         <div class="grid grid-cols-2 gap-2">
-          <input id="link-label-en" placeholder="Label EN" value="${escapeAttr(l.labelEn)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
-          <input id="link-label-am" placeholder="Label AM" value="${escapeAttr(l.labelAm)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm ethiopic-text" />
-          <input id="link-url" placeholder="https:// or #/hash" value="${escapeAttr(l.url)}" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
-          <input id="link-order" type="number" placeholder="Order" value="${escapeAttr(l.navOrder)}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-sm" />
+          <input id="link-label-en" placeholder="Label EN" value="${escapeAttr(l.labelEn)}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
+          <input id="link-label-am" placeholder="Label AM" value="${escapeAttr(l.labelAm)}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm ethiopic-text" />
+          <input id="link-url" placeholder="https:// or #/hash" value="${escapeAttr(l.url)}" class="col-span-2 px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
+          <input id="link-order" type="number" placeholder="Order" value="${escapeAttr(l.navOrder)}" class="px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
           <label class="flex items-center gap-2 text-xs"><input id="link-innav" type="checkbox" ${l.showInNav?"checked":""} /> ${isAm ? "በናቭ አሳይ" : "Show in nav"}</label>
         </div>
         <div class="flex gap-2">
@@ -2636,16 +2869,30 @@
   }
 
   function resetExamImport() {
-    state.examImportText = ""; state.examImportFileName = "";
-    state.examImportPreview = null; state.examImportErrors = [];
+    state.examImportText = ""; state.examImportFileName = ""; state.examImportPreview = null; state.examImportErrors = [];
     renderApp();
+  }
+  function handleExamFileChange(e) { const f = e.target.files[0]; if (!f) return; readExamFile(f); e.target.value = ""; }
+  function handleExamDrop(e, zone) {
+    e.preventDefault(); zone.classList.remove("border-brand-500","bg-brand-50");
+    const f = e.dataTransfer.files[0]; if (!f) return; readExamFile(f);
+  }
+  function readExamFile(file) {
+    const r = new FileReader();
+    r.onload = ev => {
+      state.examImportText = ev.target.result || ""; state.examImportFileName = file.name;
+      state.examImportFormat = file.name.toLowerCase().endsWith(".csv") ? "csv" : "json";
+      analyzeExamImport(); renderApp();
+    };
+    r.readAsText(file, "UTF-8");
   }
   function loadExamIntoEditor(examId) {
     const ex = state.exams.find(e => e.id === examId);
     if (!ex) return;
     state.examImportText = JSON.stringify({ exams: [ex] }, null, 2);
     state.examImportFormat = "json"; state.examImportMode = "merge";
-    analyzeExamImport(); renderApp(); window.scrollTo({ top:0, behavior:"smooth" });
+    analyzeExamImport(); renderApp();
+    showToast("Exam loaded into importer — edit JSON and click Import to save changes.", "info");
   }
   function deleteExam(examId) {
     if (!confirm("Delete this exam?")) return;
@@ -2654,300 +2901,150 @@
     showToast("Exam deleted — syncing to cloud", "success");
     renderApp();
   }
-  async function handleExamFileChange(event) {
-    const file = event.target.files && event.target.files[0];
-    if (!file) return;
-    try {
-      const text = await file.text();
-      state.examImportText = text; state.examImportFileName = file.name;
-      state.examImportFormat = file.name.toLowerCase().endsWith(".csv") ? "csv" : "json";
-      analyzeExamImport(); renderApp(); showToast(`Loaded ${file.name}`, "success");
-    } catch (e) { showToast("Read error: " + e.message, "error"); }
-  }
-  async function handleExamDrop(event, el) {
-    event.preventDefault(); el.classList.remove("border-brand-500", "bg-brand-50");
-    const file = event.dataTransfer.files && event.dataTransfer.files[0];
-    if (!file) return;
-    try {
-      const text = await file.text();
-      state.examImportText = text; state.examImportFileName = file.name;
-      state.examImportFormat = file.name.toLowerCase().endsWith(".csv") ? "csv" : "json";
-      analyzeExamImport(); renderApp(); showToast(`Loaded ${file.name}`, "success");
-    } catch (e) { showToast("Read error: " + e.message, "error"); }
-  }
   function downloadExamTemplate(kind) {
-    let content, filename, mime = "text/plain";
     if (kind === "csv") {
-      content = "examId,examCode,examTitleEn,examTitleAm,questionEn,questionAm,option1En,option2En,option3En,option4En,option1Am,option2Am,option3Am,option4Am,correctIndex\n" +
-        '"exam-neonatal-1","EXAM-201","Neonatal Sepsis & Thermal Care Exam","የጨቅላ ሕፃናት ሴፕሲስ እና ሙቀት ፈተና","What is the normal axillary temperature range for a newborn?","የጨቅላ ሕፃን መደበኛ የሰውነት ሙቀት ስንት ነው?","35.0–35.4°C","36.5–37.5°C","38.0–38.5°C","34.0–34.9°C","35.0–35.4°C","36.5–37.5°C","38.0–38.5°C","34.0–34.9°C",1\n';
-      filename = "mcqs-exam-template.csv"; mime = "text/csv";
+      const headers = ["examId","examCode","audience","passMarkPct","examTitleEn","examTitleAm","questionId","questionEn","questionAm","option1En","option2En","option3En","option4En","option1Am","option2Am","option3Am","option4Am","correctIndex"];
+      const row1 = ["exam-hbb-1","HBB-201","nurses","70","Helping Babies Breathe Exam","የሕፃናት አተነፋፈስ ፈተና","q1","What is the ventilation rate for newborn PPV?","ለጨቅላ ሕፃን PPV የሚሰጠው የአተነፋፈስ መጠን ስንት ነው?","10-20/min","40-60/min","80-100/min","120/min","10-20/ደቂቃ","40-60/ደቂቃ","80-100/ደቂቃ","120/ደቂቃ","1"];
+      downloadFile(csvSerialize([headers, row1]), "tenaye-mcqs-template.csv", "text/csv");
     } else {
-      content = JSON.stringify({ exams: [{ id: "exam-neonatal-1", code: "EXAM-201", audience: "nurses", passMarkPct: 70, titleEn: "Neonatal Sepsis & Thermal Care Exam", titleAm: "የጨቅላ ሕፃናት ሴፕሲስ እና ሙቀት ፈተና", descEn: "Answer all MCQs using Next and Previous buttons.", descAm: "ሁሉንም ጥያቄዎች በቀጣይ እና በቀዳሚ ቁልፎች ይስሩ።", questions: [{ id: "q1", questionEn: "What is the normal axillary temperature range for a newborn?", questionAm: "የጨቅላ ሕፃን መደበኛ የሰውነት ሙቀት ስንት ነው?", optionsEn: ["35.0–35.4°C", "36.5–37.5°C", "38.0–38.5°C", "34.0–34.9°C"], optionsAm: ["35.0–35.4°C", "36.5–37.5°C", "38.0–38.5°C", "34.0–34.9°C"], correctIndex: 1 }] }] }, null, 2);
-      filename = "mcqs-exam-template.json"; mime = "application/json";
+      const payload = { exams: [DEFAULT_EXAMS[0]] };
+      downloadFile(JSON.stringify(payload, null, 2), "tenaye-mcqs-template.json", "application/json");
     }
-    const blob = new Blob([content], { type: mime });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = filename;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("Downloaded: " + filename, "success");
   }
 
   /* ============================================================
-   * 15e. ADMIN — STUDENTS & USERS (EDIT / STATUS / DELETE)
+   * 15c. ADMIN — STUDENTS & USERS MANAGEMENT
    * ============================================================ */
-  function renderUserEditor(isAm) {
-    const u = state.users.find(x => x.id === state.editingUserId);
-    if (!u) { state.editingUserId = null; return ""; }
-    const rec = getUserRecord(u.id);
-    const currentStatus = (u.status || "active").toLowerCase();
-    const currentRole = u.role || "learner";
-    return `
-      <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 sm:p-5 space-y-3 animate-fade-slide">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <h4 class="font-extrabold text-brand-900 text-sm ${isAm ? "ethiopic-text" : ""}">
-            <i class="fa-solid fa-user-pen mr-1.5"></i>${isAm ? "ተጠቃሚ / ተማሪ አርትዕ" : "Edit User / Student"}: ${escapeHtml(u.name)}
-          </h4>
-          <span class="text-[11px] font-mono text-slate-500">ID: ${escapeHtml(u.id)}</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <div>
-            <label class="text-[11px] font-bold text-slate-700">${isAm ? "ሙሉ ስም" : "Full Name"}</label>
-            <input id="edit-user-name" type="text" value="${escapeAttr(u.name)}" class="mt-0.5 w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-700">Email</label>
-            <input id="edit-user-email" type="email" value="${escapeAttr(u.email)}" class="mt-0.5 w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-700">${isAm ? "ሚና (Role)" : "Role"}</label>
-            <select id="edit-user-role" class="mt-0.5 w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm">
-              <option value="learner" ${currentRole === "learner" ? "selected" : ""}>Learner / Student</option>
-              <option value="nurse" ${currentRole === "nurse" ? "selected" : ""}>Nurse / Midwife</option>
-              <option value="instructor" ${currentRole === "instructor" ? "selected" : ""}>Instructor</option>
-              <option value="admin" ${currentRole === "admin" ? "selected" : ""}>Admin</option>
-            </select>
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-700">${isAm ? "ሁኔታ (Status)" : "Account Status"}</label>
-            <select id="edit-user-status" class="mt-0.5 w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm">
-              <option value="active" ${currentStatus === "active" ? "selected" : ""}>Active</option>
-              <option value="suspended" ${currentStatus === "suspended" ? "selected" : ""}>Suspended</option>
-              <option value="inactive" ${currentStatus === "inactive" ? "selected" : ""}>Inactive</option>
-            </select>
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-700">${isAm ? "አዲስ የይለፍ ቃል (አማራጭ)" : "New Password (optional)"}</label>
-            <input id="edit-user-password" type="password" placeholder="${isAm ? "ባዶ ከተተወ አይቀየርም" : "Leave blank to keep current"}" class="mt-0.5 w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-700">${isAm ? "የአስተዳዳሪ ማስታወሻ" : "Admin Notes"}</label>
-            <input id="edit-user-notes" type="text" value="${escapeAttr(rec.adminNotes || "")}" placeholder="${isAm ? "ማስታወሻ..." : "Optional notes..."}" class="mt-0.5 w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" />
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button onclick="saveUserEdit('${escapeAttr(u.id)}')" class="px-4 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">
-            <i class="fa-solid fa-floppy-disk mr-1"></i>${isAm ? "ለውጦችን አስቀምጥ" : "Save Changes"}
-          </button>
-          <button onclick="state.editingUserId=null; renderApp();" class="px-4 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">
-            ${isAm ? "ሰርዝ" : "Cancel"}
-          </button>
-        </div>
-      </div>`;
-  }
-
-  function startEditUser(userId) { state.editingUserId = userId; renderApp(); }
-
-  function saveUserEdit(userId) {
-    const idx = state.users.findIndex(u => u.id === userId);
-    if (idx === -1) return;
-    const name = document.getElementById("edit-user-name").value.trim();
-    const email = document.getElementById("edit-user-email").value.trim().toLowerCase();
-    const role = document.getElementById("edit-user-role").value;
-    const status = document.getElementById("edit-user-status").value;
-    const newPassword = document.getElementById("edit-user-password").value;
-    const adminNotes = document.getElementById("edit-user-notes").value.trim();
-
-    if (!name || !email) { showToast(state.lang === "am" ? "ስም እና ኢሜይል ያስፈልጋሉ" : "Name and email are required.", "error"); return; }
-    if (state.users.some(u => u.id !== userId && u.email.toLowerCase() === email)) {
-      showToast(state.lang === "am" ? "ይህ ኢሜይል አስቀድሞ ተመዝግቧል" : "Another user already uses that email.", "error"); return;
-    }
-    if (newPassword && newPassword.length < 6) {
-      showToast(state.lang === "am" ? "የይለፍ ቃል ቢያንስ 6 ፊደላት መሆን አለበት" : "New password must be at least 6 characters.", "error"); return;
-    }
-
-    state.users[idx] = { ...state.users[idx], name, email, role, status, ...(newPassword ? { password: newPassword } : {}) };
-    getUserRecord(userId).adminNotes = adminNotes;
-
-    if (state.currentUser && state.currentUser.id === userId) {
-      if (status !== "active") { state.currentUser = null; saveSession(); }
-      else { state.currentUser = { ...state.currentUser, name, email, role, status }; saveSession(); }
-    }
-
-    saveUsers();
-    localStorage.setItem(STORAGE_KEYS.LEARNER_RECORDS, JSON.stringify(state.learnerRecords));
-    state.editingUserId = null;
-    showToast(state.lang === "am" ? "የተጠቃሚ መረጃ ተሻሽሏል — በማመሳሰል ላይ" : "User updated — syncing to cloud", "success");
-    renderApp();
-  }
-
-  function toggleUserStatus(userId) {
-    const idx = state.users.findIndex(u => u.id === userId);
-    if (idx === -1) return;
-    const current = (state.users[idx].status || "active").toLowerCase();
-    const next = current === "active" ? "suspended" : "active";
-    state.users[idx].status = next;
-    if (state.currentUser && state.currentUser.id === userId && next !== "active") { state.currentUser = null; saveSession(); }
-    saveUsers();
-    showToast(state.lang === "am" ? `ሁኔታ ወደ ${next} ተቀይሯል` : `User status changed to ${next} — syncing`, next === "active" ? "success" : "info");
-    renderApp();
-  }
-
-  function deleteUser(userId) {
-    const u = state.users.find(x => x.id === userId);
-    if (!u) return;
-    const msg = state.lang === "am"
-      ? `ተጠቃሚ "${u.name}" (${u.email}) እና የትምህርት መዝገባቸውን በቋሚነት መሰረዝ ይፈልጋሉ?`
-      : `Permanently delete user "${u.name}" (${u.email}) and their learner record?`;
-    if (!confirm(msg)) return;
-    state.users = state.users.filter(x => x.id !== userId);
-    if (state.learnerRecords[userId]) {
-      delete state.learnerRecords[userId];
-      localStorage.setItem(STORAGE_KEYS.LEARNER_RECORDS, JSON.stringify(state.learnerRecords));
-    }
-    if (state.editingUserId === userId) state.editingUserId = null;
-    if (state.currentUser && state.currentUser.id === userId) { state.currentUser = null; saveSession(); }
-    saveUsers();
-    showToast(state.lang === "am" ? "ተጠቃሚው ተሰርዟል — በማመሳሰል ላይ" : "User deleted — syncing to cloud", "success");
-    renderApp();
-  }
-
   function renderAdminStudentsTab() {
     const isAm = state.lang === "am";
-    const q = (state.studentSearchQuery || "").toLowerCase();
-    const users = state.users.filter(u =>
+    const q = (state.studentSearchQuery || "").trim().toLowerCase();
+    const list = state.users.filter(u =>
       !q || (u.name || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q) ||
-      (u.role || "learner").toLowerCase().includes(q) || (u.status || "active").toLowerCase().includes(q)
+      (u.role || "").toLowerCase().includes(q) || (u.status || "active").toLowerCase().includes(q)
     );
     return `
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-        <div class="flex items-center justify-between flex-wrap gap-3">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
           <div>
-            <h3 class="font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${isAm ? "ተማሪዎች፣ ተጠቃሚዎች እና የውጤት መዝገብ" : "Students, Users & Grading Sheet"}</h3>
-            <p class="text-xs text-slate-500 mt-0.5 ${isAm ? "ethiopic-text" : ""}">${isAm ? "ተማሪዎችን እና ሌሎች ተጠቃሚዎችን ያርትዑ፣ ሁኔታቸውን ይቀይሩ ወይም ይሰርዙ።" : "Edit user details, change account status or role, delete users, and export the grading sheet."}</p>
+            <h3 class="font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">
+              <i class="fa-solid fa-users text-brand-700 mr-1.5"></i>
+              ${isAm ? "ተማሪዎች እና ተጠቃሚዎች" : "Students & Registered Users"} (${state.users.length})
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">${isAm ? "አዲስ ተጠቃሚ ይፍጠሩ፣ ያርትዑ፣ ያግዱ ወይም ይሰርዙ።" : "Create, edit, suspend, reset passwords, or delete registered user accounts."}</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="exportStudentGradingSheet('csv')" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5"><i class="fa-solid fa-file-csv"></i><span>${isAm ? "CSV አውርድ" : "Export CSV"}</span></button>
-            <button onclick="exportStudentGradingSheet('xls')" class="px-3 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5"><i class="fa-solid fa-file-excel"></i><span>${isAm ? "Excel አውርድ" : "Export Excel (.xls)"}</span></button>
-            <button onclick="exportStudentGradingSheet('print')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5"><i class="fa-solid fa-print"></i><span>${isAm ? "አትም / PDF" : "Print / PDF Sheet"}</span></button>
+            <input type="text" placeholder="${isAm ? "በስም ወይም ኢሜይል ፈልግ..." : "Search name, email, role..."}" value="${escapeAttr(state.studentSearchQuery)}" oninput="state.studentSearchQuery = this.value; renderApp();" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs outline-none w-52" />
+            <button onclick="startNewUserForm()" class="px-3 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold"><i class="fa-solid fa-user-plus mr-1"></i>${isAm ? "አዲስ ተጠቃሚ" : "New User"}</button>
           </div>
         </div>
-        ${state.editingUserId !== null ? renderUserEditor(isAm) : ""}
-        <input oninput="state.studentSearchQuery=this.value; renderApp();" placeholder="${isAm ? "በስም፣ በኢሜይል፣ በሚና ወይም በሁኔታ ፈልግ..." : "Search by name, email, role, or status..."}" value="${escapeAttr(state.studentSearchQuery)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-        ${users.length === 0 ? `<p class="text-xs text-slate-500 text-center py-6">${isAm ? "ተማሪ ወይም ተጠቃሚ አልተገኘም" : "No learners or users found."}</p>` : `
-        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
-          <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
-            <thead class="bg-slate-50 text-slate-700 font-bold uppercase tracking-wider">
-              <tr>
-                <th class="px-3 py-3">#</th>
-                <th class="px-3 py-3">${isAm ? "ስም" : "Name"}</th>
-                <th class="px-3 py-3">Email</th>
-                <th class="px-3 py-3 text-center">${isAm ? "ሚና" : "Role"}</th>
-                <th class="px-3 py-3 text-center">${isAm ? "ሁኔታ" : "Status"}</th>
-                <th class="px-3 py-3 text-center">${isAm ? "ትምህርቶች" : "Lessons"}</th>
-                <th class="px-3 py-3 text-center">${isAm ? "ጠቅላላ (%)" : "Overall (%)"}</th>
-                <th class="px-3 py-3 text-center">${isAm ? "ደረጃ" : "Grade"}</th>
-                <th class="px-3 py-3 text-right">${isAm ? "ድርጊቶች" : "Actions"}</th>
+        ${state.editingUserId !== null ? renderUserEditorForm(isAm) : ""}
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-xs uppercase text-slate-500 border-b border-slate-200">
+                <th class="py-2 pr-3">${isAm ? "ተጠቃሚ" : "User"}</th>
+                <th class="py-2 pr-3">${isAm ? "ሚና" : "Role"}</th>
+                <th class="py-2 pr-3">${isAm ? "ሁኔታ" : "Status"}</th>
+                <th class="py-2 pr-3">${isAm ? "ሂደት" : "Progress"}</th>
+                <th class="py-2 pr-3">${isAm ? "ፈተና" : "Avg Quiz/Exam"}</th>
+                <th class="py-2 pr-3">${isAm ? "ውጤት" : "Grade"}</th>
+                <th class="py-2 text-right">${isAm ? "ድርጊቶች" : "Actions"}</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 bg-white">
-              ${users.map((u, idx) => {
+            <tbody>
+              ${list.length === 0 ? `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-500">${isAm ? "ምንም ተጠቃሚ አልተገኘም።" : "No users found."}</td></tr>` : ""}
+              ${list.map(u => {
                 const g = computeUserGradeSummary(u.id);
                 const status = (u.status || "active").toLowerCase();
-                const statusBadge = status === "active" ? "bg-emerald-100 text-emerald-800" : status === "suspended" ? "bg-rose-100 text-rose-800" : "bg-slate-200 text-slate-700";
-                const gradeBadge = g.letterGrade === "A" ? "bg-emerald-100 text-emerald-800" : g.letterGrade === "B" ? "bg-brand-100 text-brand-800" : g.letterGrade === "F" ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-800";
+                const statusCls = status === "active" ? "bg-emerald-100 text-emerald-800" : status === "suspended" ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-800";
                 return `
-                  <tr class="hover:bg-slate-50/80">
-                    <td class="px-3 py-2.5 text-slate-500 font-mono">${idx + 1}</td>
-                    <td class="px-3 py-2.5 font-bold text-slate-900">${escapeHtml(u.name)}</td>
-                    <td class="px-3 py-2.5 text-slate-600">${escapeHtml(u.email)}</td>
-                    <td class="px-3 py-2.5 text-center capitalize"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold">${escapeHtml(u.role || "learner")}</span></td>
-                    <td class="px-3 py-2.5 text-center"><span class="px-2 py-0.5 rounded-full font-bold capitalize ${statusBadge}">${escapeHtml(status)}</span></td>
-                    <td class="px-3 py-2.5 text-center">${g.completedCount}/${g.totalLessons} (${g.completionPct}%)</td>
-                    <td class="px-3 py-2.5 text-center font-extrabold text-brand-800">${g.overallGradePct}%</td>
-                    <td class="px-3 py-2.5 text-center"><span class="px-2 py-0.5 rounded-full font-bold ${gradeBadge}">${g.letterGrade}</span></td>
-                    <td class="px-3 py-2.5 text-right whitespace-nowrap">
-                      <div class="inline-flex items-center gap-1">
-                        <button onclick="startEditUser('${escapeAttr(u.id)}')" title="${isAm ? "አርትዕ" : "Edit User"}" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold"><i class="fa-solid fa-pen mr-1"></i>${isAm ? "አርትዕ" : "Edit"}</button>
-                        <button onclick="toggleUserStatus('${escapeAttr(u.id)}')" title="${status === "active" ? (isAm ? "አግድ" : "Suspend") : (isAm ? "አንቃ" : "Activate")}" class="px-2 py-1 rounded-lg ${status === "active" ? "bg-amber-100 hover:bg-amber-200 text-amber-800" : "bg-emerald-100 hover:bg-emerald-200 text-emerald-800"} font-bold"><i class="fa-solid ${status === "active" ? "fa-ban" : "fa-circle-check"}"></i></button>
-                        <button onclick="deleteUser('${escapeAttr(u.id)}')" title="${isAm ? "ሰርዝ" : "Delete User"}" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold"><i class="fa-solid fa-trash"></i></button>
-                      </div>
+                  <tr class="border-b border-slate-100 hover:bg-slate-50/70">
+                    <td class="py-2.5 pr-3"><div class="font-bold text-slate-900">${escapeHtml(u.name)}</div><div class="text-xs text-slate-500">${escapeHtml(u.email)}</div></td>
+                    <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold uppercase">${escapeHtml(u.role || "learner")}</span></td>
+                    <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold capitalize ${statusCls}">${escapeHtml(status)}</span></td>
+                    <td class="py-2.5 pr-3 text-xs">${g.completedCount}/${g.totalLessons} (${g.completionPct}%)</td>
+                    <td class="py-2.5 pr-3 text-xs">${g.avgQuizPct === null ? "—" : g.avgQuizPct + "%"}</td>
+                    <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 font-bold text-xs">${g.letterGrade}</span></td>
+                    <td class="py-2.5 text-right whitespace-nowrap">
+                      <button onclick="editUser('${escapeAttr(u.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold mr-1" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                      <button onclick="toggleUserStatus('${escapeAttr(u.id)}')" class="px-2 py-1 rounded-lg ${status === "active" ? "bg-amber-100 hover:bg-amber-200 text-amber-800" : "bg-emerald-100 hover:bg-emerald-200 text-emerald-800"} text-xs font-bold mr-1" title="${status === "active" ? "Suspend" : "Activate"}"><i class="fa-solid ${status === "active" ? "fa-ban" : "fa-check"}"></i></button>
+                      <button onclick="deleteUser('${escapeAttr(u.id)}')" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold" title="Delete"><i class="fa-solid fa-trash"></i></button>
                     </td>
                   </tr>`;
               }).join("")}
             </tbody>
           </table>
-        </div>`}
+        </div>
       </div>`;
   }
 
-  function buildStudentGradingRows() {
-    const q = (state.studentSearchQuery || "").toLowerCase();
-    return state.users.filter(u =>
-      !q || (u.name || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q) ||
-      (u.role || "learner").toLowerCase().includes(q) || (u.status || "active").toLowerCase().includes(q)
-    ).map((u, idx) => {
-      const rec = getUserRecord(u.id);
-      const g = computeUserGradeSummary(u.id);
-      const examSummary = Object.entries(rec.examScores || {})
-        .map(([eid, val]) => {
-          const ex = state.exams.find(e => e.id === eid);
-          return `${ex ? (ex.code || ex.titleEn) : eid}: ${val.scorePct}% (${val.correctCount}/${val.totalQuestions})`;
-        }).join(" | ");
-      return {
-        no: idx + 1, name: u.name || "", email: u.email || "", role: u.role || "learner", status: u.status || "active",
-        registeredAt: u.createdAt ? new Date(u.createdAt).toLocaleDateString() : "",
-        lessonsCompleted: `${g.completedCount}/${g.totalLessons}`, completionPct: `${g.completionPct}%`,
-        avgScorePct: g.avgQuizPct !== null ? `${g.avgQuizPct}%` : "N/A",
-        examDetails: examSummary || "—", overallPct: `${g.overallGradePct}%`,
-        letterGrade: g.letterGrade, notes: rec.adminNotes || ""
-      };
-    });
+  function renderUserEditorForm(isAm) {
+    const isNew = state.editingUserId === "new";
+    const u = isNew ? { id:"", name:"", email:"", password:"", role:"learner", status:"active" } : state.users.find(x => x.id === state.editingUserId) || { id:"", name:"", email:"", password:"", role:"learner", status:"active" };
+    return `
+      <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 mb-4 space-y-3">
+        <div class="flex items-center justify-between"><h4 class="font-extrabold text-sm text-brand-900">${isNew ? (isAm ? "አዲስ ተጠቃሚ ፍጠር" : "Create New User") : (isAm ? "ተጠቃሚ አርትዕ" : "Edit User Account")}</h4></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+          <div><label class="text-[11px] font-bold text-slate-600">${isAm ? "ሙሉ ስም" : "Full Name"} *</label><input id="ue-name" value="${escapeAttr(u.name)}" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">Email *</label><input id="ue-email" type="email" value="${escapeAttr(u.email)}" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">${isAm ? "የይለፍ ቃል" : "Password"} ${isNew ? "*" : "(leave blank to keep)"}</label><input id="ue-password" type="password" placeholder="${isNew ? "Min 6 chars" : "••••••••"}" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm" /></div>
+          <div><label class="text-[11px] font-bold text-slate-600">${isAm ? "ሚና" : "Role"}</label><select id="ue-role" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm"><option value="learner" ${u.role === "learner" ? "selected" : ""}>Learner</option><option value="instructor" ${u.role === "instructor" ? "selected" : ""}>Instructor</option><option value="admin" ${u.role === "admin" ? "selected" : ""}>Admin</option></select></div>
+          <div><label class="text-[11px] font-bold text-slate-600">${isAm ? "ሁኔታ" : "Status"}</label><select id="ue-status" class="mt-0.5 w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-sm"><option value="active" ${(u.status || "active") === "active" ? "selected" : ""}>Active</option><option value="suspended" ${u.status === "suspended" ? "selected" : ""}>Suspended</option><option value="pending" ${u.status === "pending" ? "selected" : ""}>Pending</option></select></div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="saveUserForm()" class="px-4 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold">${isAm ? "አስቀምጥ" : "Save User"}</button>
+          <button onclick="state.editingUserId=null; renderApp();" class="px-4 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">${isAm ? "ሰርዝ" : "Cancel"}</button>
+        </div>
+      </div>`;
   }
 
-  function exportStudentGradingSheet(format = "csv") {
-    const rows = buildStudentGradingRows();
-    if (!rows.length) { showToast(state.lang === "am" ? "የሚላክ የተማሪ መረጃ የለም" : "No student data to export.", "info"); return; }
-    const headers = ["#", "Student Name", "Email", "Role", "Status", "Registered", "Lessons Completed", "Completion %", "Avg Quiz & Exam %", "Exam Details", "Overall Grade %", "Letter Grade", "Admin Notes"];
-    const dateStamp = new Date().toISOString().slice(0, 10);
-    if (format === "csv") {
-      const csvEscape = val => `"${String(val ?? "").replace(/"/g, '""')}"`;
-      const lines = [headers.map(csvEscape).join(","), ...rows.map(r => [r.no, r.name, r.email, r.role, r.status, r.registeredAt, r.lessonsCompleted, r.completionPct, r.avgScorePct, r.examDetails, r.overallPct, r.letterGrade, r.notes].map(csvEscape).join(","))];
-      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = `tenaye-grading-sheet-${dateStamp}.csv`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("CSV grading sheet downloaded!", "success"); return;
+  function startNewUserForm() { state.editingUserId = "new"; renderApp(); }
+  function editUser(userId) { state.editingUserId = userId; renderApp(); }
+  function saveUserForm() {
+    const isNew = state.editingUserId === "new";
+    const name = document.getElementById("ue-name").value.trim();
+    const email = document.getElementById("ue-email").value.trim().toLowerCase();
+    const password = document.getElementById("ue-password").value;
+    const role = document.getElementById("ue-role").value;
+    const status = document.getElementById("ue-status").value;
+    if (!name || !email) { showToast("Name and Email are required.", "error"); return; }
+    if (isNew && password.length < 6) { showToast("Password must be at least 6 characters.", "error"); return; }
+    if (state.users.some(u => u.email.toLowerCase() === email && u.id !== state.editingUserId)) { showToast("Another user already uses this email.", "error"); return; }
+    if (isNew) {
+      state.users.push({ id: "u_" + Date.now(), name, email, password, role, status, createdAt: new Date().toISOString() });
+    } else {
+      state.users = state.users.map(u => {
+        if (u.id !== state.editingUserId) return u;
+        return { ...u, name, email, role, status, password: password.length > 0 ? password : u.password };
+      });
     }
-    if (format === "xls") {
-      const tableHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8" /></head><body><h2>TenayeNewborn (newborns.et) — Student Grading Sheet (${dateStamp})</h2><table border="1" cellpadding="6" cellspacing="0"><thead><tr style="background:#0F766E;color:#ffffff;font-weight:bold;">${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><td>${r.no}</td><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.email)}</td><td>${escapeHtml(r.role)}</td><td>${escapeHtml(r.status)}</td><td>${escapeHtml(r.registeredAt)}</td><td>${escapeHtml(r.lessonsCompleted)}</td><td>${escapeHtml(r.completionPct)}</td><td>${escapeHtml(r.avgScorePct)}</td><td>${escapeHtml(r.examDetails)}</td><td>${escapeHtml(r.overallPct)}</td><td>${escapeHtml(r.letterGrade)}</td><td>${escapeHtml(r.notes)}</td></tr>`).join("")}</tbody></table></body></html>`;
-      const blob = new Blob(["\uFEFF" + tableHtml], { type: "application/vnd.ms-excel;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = `tenaye-grading-sheet-${dateStamp}.xls`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("Excel grading sheet downloaded!", "success"); return;
-    }
-    if (format === "print") {
-      const win = window.open("", "_blank");
-      if (!win) { showToast("Please allow pop-ups to print the grading sheet.", "error"); return; }
-      win.document.write(`<!DOCTYPE html><html><head><title>TenayeNewborn Grading Sheet — ${dateStamp}</title><style>body{font-family:Inter,Arial,sans-serif;padding:24px;color:#0f172a}h1{font-size:20px;margin:0 0 4px}p.sub{color:#475569;font-size:12px;margin:0 0 16px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#f1f5f9;font-weight:700}@media print{button{display:none}}</style></head><body><h1>TenayeNewborn (newborns.et) — Student Grading Sheet</h1><p class="sub">Exported: ${dateStamp} • Total Users: ${rows.length}</p><table><thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><td>${r.no}</td><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.email)}</td><td>${escapeHtml(r.role)}</td><td>${escapeHtml(r.status)}</td><td>${escapeHtml(r.registeredAt)}</td><td>${escapeHtml(r.lessonsCompleted)}</td><td>${escapeHtml(r.completionPct)}</td><td>${escapeHtml(r.avgScorePct)}</td><td>${escapeHtml(r.examDetails)}</td><td><strong>${escapeHtml(r.overallPct)}</strong></td><td><strong>${escapeHtml(r.letterGrade)}</strong></td><td>${escapeHtml(r.notes)}</td></tr>`).join("")}</tbody></table><script>window.onload=function(){window.print();}<\/script></body></html>`);
-      win.document.close();
-    }
+    saveUsers();
+    state.editingUserId = null;
+    showToast(isNew ? "User created — syncing" : "User updated — syncing", "success");
+    renderApp();
+  }
+  function toggleUserStatus(userId) {
+    const u = state.users.find(x => x.id === userId);
+    if (!u) return;
+    const current = (u.status || "active").toLowerCase();
+    const next = current === "active" ? "suspended" : "active";
+    state.users = state.users.map(x => x.id === userId ? { ...x, status: next } : x);
+    saveUsers();
+    showToast(`User ${next === "active" ? "activated" : "suspended"} — syncing`, "success");
+    renderApp();
+  }
+  function deleteUser(userId) {
+    const u = state.users.find(x => x.id === userId);
+    if (!u) return;
+    if (!confirm(`Delete user "${u.name}" (${u.email}) and their account access?`)) return;
+    state.users = state.users.filter(x => x.id !== userId);
+    saveUsers();
+    showToast("User deleted — syncing", "success");
+    renderApp();
   }
 
   /* ============================================================
-   * 16. ADMIN — BULK IMPORT
+   * 16. BULK IMPORT (courses / materials / pages / links / defaultPages)
    * ============================================================ */
   function renderAdminBulkTab() {
     const isAm = state.lang === "am";
@@ -2959,194 +3056,262 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div>
-              <h3 class="font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}"><i class="fa-solid fa-cloud-arrow-up text-brand-700 mr-1.5"></i>${isAm ? "ጅምላ ይዘት መጫኛ (Bulk Import)" : "Bulk Content Importer"}</h3>
-              <p class="text-xs text-slate-500 mt-1 ${isAm ? "ethiopic-text" : ""}">${isAm ? "ብዙ ትምህርቶችን፣ ኮርሶችን፣ ፈተናዎችን፣ ጽሑፎችን፣ ገጾችን ወይም ሊንኮችን በአንድ ጊዜ ያስመጡ።" : "Upload or paste JSON / CSV to create or update courses, exams, posts, pages, or links in one click."}</p>
+              <h3 class="font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}"><i class="fa-solid fa-cloud-arrow-up text-brand-700 mr-1.5"></i>${isAm ? "ጅምላ ጫን / ባክአፕ" : "Bulk Import & Backup"}</h3>
+              <p class="text-xs text-slate-500 mt-1 ${isAm ? "ethiopic-text" : ""}">${isAm ? "ኮርሶችን፣ ትምህርቶችን፣ ጽሑፎችን፣ ገጾችን ወይም ሊንኮችን በJSON ወይም CSV ይጫኑ።" : "Upload or paste JSON / CSV to bulk import courses, posts, pages, or links."}</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="downloadBulkTemplate('full-json')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold"><i class="fa-solid fa-file-code mr-1"></i>JSON Template</button>
-              <button onclick="downloadBulkTemplate('posts-csv')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold"><i class="fa-solid fa-file-csv mr-1"></i>Posts CSV</button>
-              <button onclick="downloadBulkTemplate('courses-json')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold"><i class="fa-solid fa-graduation-cap mr-1"></i>Courses JSON</button>
+              <button onclick="downloadBulkTemplate('json')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold"><i class="fa-solid fa-file-code mr-1"></i>JSON Template</button>
+              <button onclick="downloadBulkTemplate('csv')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold"><i class="fa-solid fa-file-csv mr-1"></i>CSV Template</button>
+              <button onclick="exportCurrentDataAsJSON()" class="px-3 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold"><i class="fa-solid fa-download mr-1"></i>Export Backup</button>
             </div>
           </div>
           <div class="mt-4">
             <input type="file" id="bulk-file-input" accept=".json,.csv,.txt" onchange="handleBulkFileChange(event)" class="hidden" />
-            <div id="bulk-dropzone" ondragover="event.preventDefault(); this.classList.add('border-brand-500','bg-brand-50');" ondragleave="this.classList.remove('border-brand-500','bg-brand-50');" ondrop="handleBulkDrop(event)" onclick="document.getElementById('bulk-file-input').click()" class="cursor-pointer border-2 border-dashed border-slate-300 hover:border-brand-400 rounded-xl p-8 text-center transition">
-              <i class="fa-solid fa-cloud-arrow-up text-3xl text-brand-600 mb-2"></i>
-              <p class="text-sm font-semibold text-slate-800">${isAm ? "ፋይል ለመምረጥ ይጫኑ ወይም እዚህ ይጣሉት" : "Click to choose a file, or drag & drop here"}</p>
-              <p class="text-xs text-slate-500 mt-1">${state.bulkImportFileName ? `<strong>${escapeHtml(state.bulkImportFileName)}</strong>` : ".json or .csv"}</p>
+            <div ondragover="event.preventDefault(); this.classList.add('border-brand-500','bg-brand-50');"
+                 ondragleave="this.classList.remove('border-brand-500','bg-brand-50');"
+                 ondrop="handleBulkDrop(event, this)"
+                 onclick="document.getElementById('bulk-file-input').click()"
+                 class="cursor-pointer border-2 border-dashed border-slate-300 hover:border-brand-400 rounded-xl p-6 text-center transition">
+              <i class="fa-solid fa-file-arrow-up text-2xl text-brand-600 mb-1.5"></i>
+              <p class="text-sm font-semibold text-slate-800">Click to choose a file, or drag & drop here</p>
+              <p class="text-xs text-slate-500 mt-0.5">${state.bulkImportFileName ? `<strong>${escapeHtml(state.bulkImportFileName)}</strong>` : ".json or .csv"}</p>
             </div>
           </div>
           <div class="mt-4">
-            <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
-              <label class="text-xs font-bold text-slate-700">${isAm ? "ወይም ይዘት እዚህ ይለጥፉ" : "Or Paste Content Here"}</label>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-bold text-slate-700">Or Paste Here</label>
               <select onchange="state.bulkImportFormat = this.value; analyzeBulkImport(); renderApp();" class="px-2 py-1 rounded-lg border border-slate-300 text-xs font-semibold">
                 <option value="json" ${state.bulkImportFormat === 'json' ? 'selected' : ''}>JSON</option>
-                <option value="csv" ${state.bulkImportFormat === 'csv' ? 'selected' : ''}>CSV (posts)</option>
+                <option value="csv" ${state.bulkImportFormat === 'csv' ? 'selected' : ''}>CSV</option>
               </select>
             </div>
-            <textarea id="bulk-textarea" rows="10" oninput="state.bulkImportText = this.value; analyzeBulkImport(); renderApp();" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs outline-none">${escapeHtml(state.bulkImportText)}</textarea>
+            <textarea rows="8" oninput="state.bulkImportText = this.value; analyzeBulkImport(); renderApp();" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-xs outline-none">${escapeHtml(state.bulkImportText)}</textarea>
           </div>
         </div>
-        ${preview ? `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5"><h4 class="font-extrabold text-slate-900 mb-3">${isAm ? "ቅድመ እይታ" : "Preview"}</h4><div class="grid grid-cols-2 sm:grid-cols-5 gap-3">${previewCard("fa-newspaper","Materials",preview.materials)}${previewCard("fa-graduation-cap","Courses",preview.courses)}${previewCard("fa-clipboard-question","Exams",preview.exams)}${previewCard("fa-file-lines","Pages",preview.customPages)}${previewCard("fa-link","Links",preview.customLinks)}</div></div>` : ""}
-        ${errs.length ? `<div class="bg-rose-50 border border-rose-300 rounded-2xl p-4 space-y-1"><p class="font-extrabold text-rose-900 text-sm">Validation Errors (${errs.length})</p><ul class="text-xs text-rose-800 list-disc pl-5">${errs.slice(0,50).map(e => `<li>${escapeHtml(e)}</li>`).join("")}</ul></div>` : ""}
-        ${warns.length ? `<div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-1"><p class="font-extrabold text-amber-900 text-sm">Warnings (${warns.length})</p><ul class="text-xs text-amber-800 list-disc pl-5">${warns.slice(0,30).map(w => `<li>${escapeHtml(w)}</li>`).join("")}</ul></div>` : ""}
-        ${preview && !errs.length ? `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3"><div class="flex flex-wrap gap-2"><button onclick="executeBulkImport()" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold"><i class="fa-solid fa-upload mr-1.5"></i>Import Now</button><button onclick="resetBulkImport()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold">Clear</button><button onclick="exportCurrentPlatformJSON()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold ml-auto"><i class="fa-solid fa-download mr-1.5"></i>Export Current State</button></div></div>` : `<div class="flex justify-end"><button onclick="exportCurrentPlatformJSON()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold"><i class="fa-solid fa-download mr-1.5"></i>Export Current State as JSON</button></div>`}
+        ${preview ? `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="p-2 rounded-xl bg-brand-50"><p class="text-xl font-extrabold text-brand-700">${preview.courses}</p><p class="text-[11px] font-semibold">Courses</p></div>
+          <div class="p-2 rounded-xl bg-emerald-50"><p class="text-xl font-extrabold text-emerald-700">${preview.lessons}</p><p class="text-[11px] font-semibold">Lessons</p></div>
+          <div class="p-2 rounded-xl bg-amber-50"><p class="text-xl font-extrabold text-amber-700">${preview.materials}</p><p class="text-[11px] font-semibold">Posts</p></div>
+          <div class="p-2 rounded-xl bg-slate-100"><p class="text-xl font-extrabold text-slate-700">${preview.customPages + preview.customLinks}</p><p class="text-[11px] font-semibold">Pages/Links</p></div>
+        </div>` : ""}
+        ${errs.length ? `<div class="bg-rose-50 border border-rose-300 rounded-2xl p-4 space-y-1"><p class="font-extrabold text-rose-900 text-xs">Errors (${errs.length})</p><ul class="text-xs text-rose-800 list-disc pl-5">${errs.slice(0,50).map(e => `<li>${escapeHtml(e)}</li>`).join("")}</ul></div>` : ""}
+        ${warns.length ? `<div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-1"><p class="font-extrabold text-amber-900 text-xs">Warnings (${warns.length})</p><ul class="text-xs text-amber-800 list-disc pl-5">${warns.slice(0,30).map(w => `<li>${escapeHtml(w)}</li>`).join("")}</ul></div>` : ""}
+        ${preview && !errs.length ? `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-start gap-2 p-2.5 rounded-xl border ${state.bulkImportMode === 'merge' ? 'border-brand-500 bg-brand-50' : 'border-slate-200'} cursor-pointer"><input type="radio" name="import-mode" value="merge" onchange="state.bulkImportMode='merge'; renderApp();" ${state.bulkImportMode === 'merge' ? 'checked' : ''} class="mt-0.5" /><div><p class="text-xs font-bold">Merge</p><p class="text-[11px] text-slate-500">Add new; update matching id</p></div></label>
+            <label class="flex items-start gap-2 p-2.5 rounded-xl border ${state.bulkImportMode === 'replace' ? 'border-rose-500 bg-rose-50' : 'border-slate-200'} cursor-pointer"><input type="radio" name="import-mode" value="replace" onchange="state.bulkImportMode='replace'; renderApp();" ${state.bulkImportMode === 'replace' ? 'checked' : ''} class="mt-0.5" /><div><p class="text-xs font-bold">Replace</p><p class="text-[11px] text-slate-500">Overwrite existing items</p></div></label>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="executeBulkImport()" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold"><i class="fa-solid fa-upload mr-1.5"></i>Import &amp; Sync</button>
+            <button onclick="resetBulkImport()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">Clear</button>
+          </div>
+        </div>` : ""}
       </div>`;
   }
 
-  function previewCard(icon, label, count) {
-    return `<div class="p-3 rounded-xl border border-slate-200 bg-slate-50 text-center"><i class="fa-solid ${icon} text-brand-700 text-lg"></i><p class="text-2xl font-extrabold text-slate-900 mt-1">${count}</p><p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">${label}</p></div>`;
+  function handleBulkFileChange(e) { const f = e.target.files[0]; if (!f) return; readBulkFile(f); e.target.value = ""; }
+  function handleBulkDrop(e, zone) {
+    e.preventDefault(); zone.classList.remove("border-brand-500","bg-brand-50");
+    const f = e.dataTransfer.files[0]; if (!f) return; readBulkFile(f);
   }
-
+  function readBulkFile(file) {
+    const r = new FileReader();
+    r.onload = ev => {
+      state.bulkImportText = ev.target.result || ""; state.bulkImportFileName = file.name;
+      state.bulkImportFormat = file.name.toLowerCase().endsWith(".csv") ? "csv" : "json";
+      analyzeBulkImport(); renderApp();
+    };
+    r.readAsText(file, "UTF-8");
+  }
   function parseCSVText(text) {
-    const rows = []; let row = [], field = "", inQuotes = false;
+    const rows = []; let row = [], cell = "", inQuotes = false;
     for (let i = 0; i < text.length; i++) {
       const c = text[i], next = text[i + 1];
-      if (inQuotes) { if (c === '"' && next === '"') { field += '"'; i++; } else if (c === '"') inQuotes = false; else field += c; }
-      else { if (c === '"') inQuotes = true; else if (c === ',') { row.push(field); field = ""; } else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ""; } else if (c === '\r') { } else field += c; }
+      if (inQuotes) { if (c === '"' && next === '"') { cell += '"'; i++; } else if (c === '"') inQuotes = false; else cell += c; }
+      else {
+        if (c === '"') inQuotes = true;
+        else if (c === ",") { row.push(cell); cell = ""; }
+        else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+        else if (c !== "\r") cell += c;
+      }
     }
-    if (field.length || row.length) { row.push(field); rows.push(row); }
-    return rows.filter(r => r.some(cell => cell.trim() !== ""));
+    if (cell.length || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(r => r.some(x => String(x).trim().length > 0));
   }
-
-  function csvToMaterials(text) {
+  function csvToPayload(text) {
     const rows = parseCSVText(text);
     if (rows.length < 2) throw new Error("CSV needs a header row and at least 1 data row.");
     const headers = rows[0].map(h => h.trim());
-    const missing = ["titleEn","titleAm","audience","category"].filter(r => !headers.includes(r));
-    if (missing.length) throw new Error("CSV missing required columns: " + missing.join(", "));
-    return rows.slice(1).map((row, idx) => {
-      const obj = {};
-      headers.forEach((h, i) => { obj[h] = (row[i] || "").trim(); });
-      if (!obj.id) obj.id = "mat-csv-" + Date.now() + "-" + idx;
-      if (!obj.date) obj.date = new Date().toISOString().slice(0, 10);
-      return obj;
+    if (!headers.includes("courseId") || !headers.includes("lessonTitleEn")) throw new Error("CSV missing required columns: courseId, lessonTitleEn");
+    const courses = new Map();
+    rows.slice(1).forEach(r => {
+      const obj = {}; headers.forEach((h, i) => obj[h] = (r[i] || "").trim());
+      if (!obj.courseId) return;
+      if (!courses.has(obj.courseId)) courses.set(obj.courseId, {
+        id: obj.courseId, code: obj.courseCode || "", audience: obj.audience || "nurses",
+        levelEn: obj.levelEn || "", levelAm: obj.levelAm || "",
+        titleEn: obj.courseTitleEn || obj.courseId, titleAm: obj.courseTitleAm || obj.courseTitleEn || obj.courseId,
+        descEn: obj.courseDescEn || "", descAm: obj.courseDescAm || "", lessons: []
+      });
+      const lesson = {
+        id: obj.lessonId || `l_${obj.courseId}_${courses.get(obj.courseId).lessons.length + 1}`,
+        titleEn: obj.lessonTitleEn, titleAm: obj.lessonTitleAm || obj.lessonTitleEn,
+        duration: obj.duration || "", videoUrl: obj.videoUrl || "",
+        summaryEn: obj.summaryEn || "", summaryAm: obj.summaryAm || "",
+        bodyEn: obj.bodyEn || "", bodyAm: obj.bodyAm || ""
+      };
+      if (obj.quizQuestionEn) {
+        lesson.quiz = {
+          questionEn: obj.quizQuestionEn, questionAm: obj.quizQuestionAm || obj.quizQuestionEn,
+          optionsEn: [obj.quizOption1En, obj.quizOption2En, obj.quizOption3En, obj.quizOption4En].filter(Boolean),
+          optionsAm: [obj.quizOption1Am, obj.quizOption2Am, obj.quizOption3Am, obj.quizOption4Am].filter(Boolean),
+          correctIndex: parseInt(obj.quizCorrectIndex || "0", 10)
+        };
+        if (lesson.quiz.optionsAm.length < lesson.quiz.optionsEn.length) lesson.quiz.optionsAm = lesson.quiz.optionsEn;
+      }
+      courses.get(obj.courseId).lessons.push(lesson);
     });
+    return { courses: Array.from(courses.values()) };
   }
-
+  function validateBulkPayload(p) {
+    const errors = [], warnings = [];
+    if (!p || typeof p !== "object") { errors.push("Root must be a JSON object."); return { errors, warnings }; }
+    if (Array.isArray(p.courses)) {
+      p.courses.forEach((c, i) => {
+        if (!c.id) errors.push(`courses[${i}].id is required`);
+        if (!c.titleEn) errors.push(`courses[${i}].titleEn is required`);
+        if (!Array.isArray(c.lessons) || !c.lessons.length) errors.push(`courses[${i}].lessons must be a non-empty array`);
+        else c.lessons.forEach((l, j) => {
+          if (!l.id) errors.push(`courses[${i}].lessons[${j}].id is required`);
+          if (!l.titleEn) errors.push(`courses[${i}].lessons[${j}].titleEn is required`);
+        });
+      });
+    }
+    if (Array.isArray(p.materials)) {
+      p.materials.forEach((m, i) => {
+        if (!m.id) errors.push(`materials[${i}].id is required`);
+        if (!m.titleEn) errors.push(`materials[${i}].titleEn is required`);
+      });
+    }
+    return { errors, warnings };
+  }
   function analyzeBulkImport() {
     state.bulkImportErrors = []; state.bulkImportWarnings = []; state.bulkImportPreview = null;
     const text = (state.bulkImportText || "").trim();
     if (!text) return;
-    let payload = {};
-    try { payload = state.bulkImportFormat === "csv" ? { materials: csvToMaterials(text) } : JSON.parse(text); }
-    catch (e) { state.bulkImportErrors.push("Parse error: " + e.message); return; }
-    const mats = Array.isArray(payload.materials) ? payload.materials : [];
-    const courses = Array.isArray(payload.courses) ? payload.courses : [];
-    const exams = Array.isArray(payload.exams) ? payload.exams : [];
-    const pages = Array.isArray(payload.customPages) ? payload.customPages : [];
-    const links = Array.isArray(payload.customLinks) ? payload.customLinks : [];
-    const errors = [], warns = [];
-    if (!mats.length && !courses.length && !exams.length && !pages.length && !links.length) warns.push("No materials, courses, exams, customPages, or customLinks arrays found.");
-    state.bulkImportErrors = errors; state.bulkImportWarnings = warns;
-    state.bulkImportPreview = { materials: mats.length, courses: courses.length, exams: exams.length, customPages: pages.length, customLinks: links.length, totalLessons: courses.reduce((s,c)=>s+(Array.isArray(c.lessons)?c.lessons.length:0),0) };
+    let payload = null;
+    try { payload = state.bulkImportFormat === "csv" ? csvToPayload(text) : JSON.parse(text); }
+    catch (e) { state.bulkImportErrors.push(e.message); return; }
+    const { errors, warnings } = validateBulkPayload(payload);
+    state.bulkImportErrors = errors; state.bulkImportWarnings = warnings;
+    state.bulkImportPreview = {
+      courses: Array.isArray(payload.courses) ? payload.courses.length : 0,
+      lessons: Array.isArray(payload.courses) ? payload.courses.reduce((s, c) => s + (Array.isArray(c.lessons) ? c.lessons.length : 0), 0) : 0,
+      materials: Array.isArray(payload.materials) ? payload.materials.length : 0,
+      customPages: Array.isArray(payload.customPages) ? payload.customPages.length : 0,
+      customLinks: Array.isArray(payload.customLinks) ? payload.customLinks.length : 0
+    };
   }
-
   function mergeById(existing, incoming) {
-    const out = existing.slice();
-    const indexById = new Map(out.map((item, i) => [item.id, i]));
-    incoming.forEach(item => {
-      const id = item.id || ("item-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7));
-      const normalized = { ...item, id };
-      if (indexById.has(id)) out[indexById.get(id)] = normalized;
-      else { out.push(normalized); indexById.set(id, out.length - 1); }
-    });
-    return out;
+    const map = new Map(existing.map(x => [x.id, x]));
+    incoming.forEach(x => map.set(x.id, x));
+    return Array.from(map.values());
   }
-
   function executeBulkImport() {
-    if (state.bulkImportErrors.length) { showToast("Fix validation errors first.", "error"); return; }
+    if (state.bulkImportErrors.length) { showToast("Fix errors first.", "error"); return; }
     const text = (state.bulkImportText || "").trim();
     if (!text) return;
-    let payload;
-    try { payload = state.bulkImportFormat === "csv" ? { materials: csvToMaterials(text) } : JSON.parse(text); }
+    let payload = null;
+    try { payload = state.bulkImportFormat === "csv" ? csvToPayload(text) : JSON.parse(text); }
     catch (e) { showToast("Parse error: " + e.message, "error"); return; }
-    const mode = state.bulkImportMode;
-    if (Array.isArray(payload.materials))   { state.materials   = mode === "replace" ? payload.materials   : mergeById(state.materials, payload.materials);     saveMaterials(); }
-    if (Array.isArray(payload.courses))     { state.courses     = mode === "replace" ? payload.courses     : mergeById(state.courses, payload.courses);         saveCourses(); }
-    if (Array.isArray(payload.exams))       { state.exams       = mode === "replace" ? payload.exams       : mergeById(state.exams, payload.exams);             saveExams(); }
-    if (Array.isArray(payload.customPages)) { state.customPages = mode === "replace" ? payload.customPages : mergeById(state.customPages, payload.customPages); saveCustomPages(); }
-    if (Array.isArray(payload.customLinks)) { state.customLinks = mode === "replace" ? payload.customLinks : mergeById(state.customLinks, payload.customLinks); saveCustomLinks(); }
-    showToast("Bulk import complete — syncing to cloud", "success");
+    const replace = state.bulkImportMode === "replace";
+    if (Array.isArray(payload.courses)) { state.courses = replace ? payload.courses : mergeById(state.courses, payload.courses); saveCourses(); }
+    if (Array.isArray(payload.materials)) { state.materials = replace ? payload.materials : mergeById(state.materials, payload.materials); saveMaterials(); }
+    if (Array.isArray(payload.customPages)) { state.customPages = replace ? payload.customPages : mergeById(state.customPages, payload.customPages); saveCustomPages(); }
+    if (Array.isArray(payload.customLinks)) { state.customLinks = replace ? payload.customLinks : mergeById(state.customLinks, payload.customLinks); saveCustomLinks(); }
+    if (payload.defaultPages && typeof payload.defaultPages === "object") { state.defaultPages = mergeDefaultPages(payload.defaultPages); saveDefaultPages(); }
+    showToast("Imported successfully — syncing", "success");
     resetBulkImport();
   }
-
   function resetBulkImport() {
     state.bulkImportText = ""; state.bulkImportFileName = "";
     state.bulkImportPreview = null; state.bulkImportErrors = []; state.bulkImportWarnings = [];
     renderApp();
   }
-  async function handleBulkFileChange(event) {
-    const file = event.target.files && event.target.files[0];
-    if (!file) return;
-    try {
-      const text = await file.text();
-      state.bulkImportText = text; state.bulkImportFileName = file.name;
-      state.bulkImportFormat = file.name.toLowerCase().endsWith(".csv") ? "csv" : "json";
-      analyzeBulkImport(); renderApp(); showToast(`Loaded ${file.name}`, "success");
-    } catch (e) { showToast("Read error: " + e.message, "error"); }
+  function csvSerialize(rows) {
+    return rows.map(r => r.map(v => {
+      const s = String(v == null ? "" : v);
+      return (s.includes(",") || s.includes('"') || s.includes("\n")) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }).join(",")).join("\n");
   }
-  async function handleBulkDrop(event) {
-    event.preventDefault();
-    const dz = document.getElementById("bulk-dropzone");
-    dz.classList.remove("border-brand-500","bg-brand-50");
-    const file = event.dataTransfer.files && event.dataTransfer.files[0];
-    if (!file) return;
-    try {
-      const text = await file.text();
-      state.bulkImportText = text; state.bulkImportFileName = file.name;
-      state.bulkImportFormat = file.name.toLowerCase().endsWith(".csv") ? "csv" : "json";
-      analyzeBulkImport(); renderApp(); showToast(`Loaded ${file.name}`, "success");
-    } catch (e) { showToast("Read error: " + e.message, "error"); }
-  }
-  function downloadBulkTemplate(kind) {
-    let content, filename, mime = "text/plain";
-    if (kind === "full-json") {
-      content = JSON.stringify({ materials: state.materials.slice(0,1), courses: state.courses.slice(0,1), exams: state.exams.slice(0,1), customPages: [], customLinks: [] }, null, 2);
-      filename = "tenaye-bulk-template.json"; mime = "application/json";
-    } else if (kind === "posts-csv") {
-      content = 'id,audience,category,date,duration,videoUrl,titleEn,titleAm,summaryEn,summaryAm,bodyEn,bodyAm\nmat-101,parents,Thermal Care,2026-12-01,4 min read,,Warmth Guide,የሙቀት መመሪያ,Short EN,አጭር AM,"<p>Body EN</p>","<p>ይዘት AM</p>"\n';
-      filename = "tenaye-posts-template.csv"; mime = "text/csv";
-    } else {
-      content = JSON.stringify({ courses: state.courses.slice(0,1) }, null, 2);
-      filename = "tenaye-courses-template.json"; mime = "application/json";
-    }
-    const blob = new Blob([content], { type: mime });
+  function downloadFile(content, filename, mime) {
+    const blob = new Blob([content], { type: mime + ";charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a"); a.href = url; a.download = filename;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("Downloaded: " + filename, "success");
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
   }
-  function exportCurrentPlatformJSON() {
-    const content = JSON.stringify({ materials: state.materials, courses: state.courses, exams: state.exams, customPages: state.customPages, customLinks: state.customLinks }, null, 2);
-    const blob = new Blob([content], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a"); a.href = url; a.download = "tenaye-platform-export-" + new Date().toISOString().slice(0,10) + ".json";
-    document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("Exported current state!", "success");
+  function downloadBulkTemplate(kind) {
+    if (kind === "json") {
+      const payload = { courses: [DEFAULT_LMS_COURSES[0]], materials: [DEFAULT_MATERIALS[0]], customPages: [], customLinks: [] };
+      downloadFile(JSON.stringify(payload, null, 2), "tenaye-template.json", "application/json");
+    } else {
+      const headers = ["courseId","courseCode","audience","levelEn","levelAm","courseTitleEn","courseTitleAm","courseDescEn","courseDescAm","lessonId","lessonTitleEn","lessonTitleAm","duration","videoUrl","summaryEn","summaryAm","bodyEn","bodyAm","quizQuestionEn","quizQuestionAm","quizOption1En","quizOption2En","quizOption3En","quizOption4En","quizOption1Am","quizOption2Am","quizOption3Am","quizOption4Am","quizCorrectIndex"];
+      const sample = ["course-sample","SMP-101","nurses","Core","መሰረታዊ","Sample Course","ናሙና ኮርስ","Description","መግለጫ","l1","Lesson 1","ትምህርት 1","10 min","","Summary","ማጠቃለያ","<p>Content</p>","<p>ይዘት</p>","Sample question?","ናሙና ጥያቄ?","A","B","C","D","ሀ","ለ","ሐ","መ","1"];
+      downloadFile(csvSerialize([headers, sample]), "tenaye-courses-template.csv", "text/csv");
+    }
+  }
+  function exportCurrentDataAsJSON() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      courses: state.courses, exams: state.exams, materials: state.materials,
+      defaultPages: state.defaultPages,
+      customPages: state.customPages, customLinks: state.customLinks
+    };
+    downloadFile(JSON.stringify(payload, null, 2), `tenaye-backup-${new Date().toISOString().slice(0,10)}.json`, "application/json");
   }
 
   /* ============================================================
-   * 17. CUSTOM PAGE & PRIVACY POLICY VIEWS
+   * 17. CUSTOM PAGE & PRIVACY POLICY
    * ============================================================ */
   function renderCustomPageView(slug) {
     const isAm = state.lang === "am";
     const page = state.customPages.find(p => p.slug === slug);
     if (!page) {
-      return `<section class="max-w-3xl mx-auto px-4 py-16 text-center space-y-4"><div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center text-3xl"><i class="fa-solid fa-file-circle-question"></i></div><h1 class="text-2xl font-extrabold text-slate-900">Page Not Found</h1><p class="text-slate-600 text-sm">No custom page exists at <code class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded">#/page/${escapeHtml(slug)}</code>.</p><button onclick="navigateTo('#/')" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white text-sm font-bold">Return Home</button></section>`;
+      return `
+        <section class="max-w-3xl mx-auto px-4 py-20 text-center">
+          <h1 class="text-2xl font-extrabold">${isAm ? "ገጹ አልተገኘም" : "Page Not Found"}</h1>
+          <button onclick="navigateTo('#/')" class="mt-4 px-5 py-2.5 rounded-xl bg-brand-700 text-white text-sm font-bold">${isAm ? "ወደ መነሻ" : "Return Home"}</button>
+        </section>`;
     }
-    const title = isAm ? (page.titleAm || page.titleEn) : page.titleEn;
-    const body  = isAm ? (page.bodyAm  || page.bodyEn)  : page.bodyEn;
-    return `<section class="bg-gradient-to-br from-brand-50 to-white border-b border-slate-200"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex items-start justify-between flex-wrap gap-3"><div><h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(title)}</h1><p class="text-xs font-mono text-slate-400 mt-2">/page/${escapeHtml(page.slug)}</p></div><button onclick="readCustomPageAloud('${escapeAttr(page.id)}')" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-volume-high"></i><span>${t("listenAudio")}</span></button></div></section><section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"><article class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 prose max-w-none text-slate-700 leading-relaxed ${isAm ? "ethiopic-text" : ""}">${body}</article></section>`;
+    return `
+      <section class="bg-gradient-to-br from-brand-50 to-white border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 class="text-3xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? page.titleAm : page.titleEn)}</h1>
+        </div>
+      </section>
+      <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="prose max-w-none text-slate-700 leading-relaxed ${isAm ? "ethiopic-text" : ""}">${isAm ? page.bodyAm : page.bodyEn}</div>
+        <button onclick="readCustomPageAloud('${escapeAttr(page.id)}')" class="mt-6 px-4 py-2 rounded-xl bg-brand-50 text-brand-700 text-xs font-bold"><i class="fa-solid fa-volume-high mr-1.5"></i>${t("listenAudio")}</button>
+      </section>`;
   }
 
   function renderPrivacyPolicyPage() {
     const isAm = state.lang === "am";
-    return `<section class="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-900 text-white"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-brand-200 text-xs font-bold mb-3"><i class="fa-solid fa-shield-halved"></i><span>${isAm ? "ግላዊነት እና የውሂብ ጥበቃ" : "Privacy & Data Protection"}</span></span><h1 class="text-3xl sm:text-4xl font-extrabold ${isAm ? "ethiopic-text" : ""}">${isAm ? "የግላዊነት ፖሊሲ (Privacy Policy)" : "Privacy Policy"}</h1><p class="text-slate-300 text-sm mt-2">TenayeNewborn (newborns.et) • ${isAm ? "የመጨረሻ ዝመና፡ ታህሳስ 2026" : "Last updated: December 2026"}</p></div></section><section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"><article class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 prose max-w-none text-slate-700 leading-relaxed space-y-5 ${isAm ? "ethiopic-text" : ""}"><div><h3>1. Information We Collect</h3><p>When you browse public educational guides on <strong>newborns.et</strong>, no account is required. If you register for the Learning Management System (LMS), we collect your name, email address, password, course completion records, checklist selections, and quiz/exam scores so your progress can sync across devices via our Google Apps Script & Google Sheets backend.</p></div><div><h3>2. Cookies, Local Storage & Third-Party Advertising (Google AdSense)</h3><p>We use browser <code>localStorage</code> to save your language preference (English/Amharic), danger-sign selections, daily checklist, and LMS session. In addition, we use <strong>Google AdSense</strong> to display advertisements on public educational pages (Home, For Parents, and Nurses &amp; Students).</p></div><div><h3>3. Medical Disclaimer</h3><p>All content on TenayeNewborn (newborns.et) is strictly for educational and informational purposes. It is not a substitute for professional medical advice, diagnosis, or emergency clinical care.</p></div><div><h3>4. Contact &amp; Data Requests</h3><p>To request updates or deletion of your LMS learner account, contact <strong>yaregalsemanew@gmail.com</strong>.</p></div></article></section>`;
+    const pv = state.defaultPages.privacy;
+    return `
+      <section class="bg-gradient-to-br from-brand-50 to-white border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 class="text-3xl font-extrabold text-slate-900 ${isAm ? "ethiopic-text" : ""}">${escapeHtml(isAm ? pv.titleAm : pv.titleEn)}</h1>
+          <p class="text-sm text-slate-500 mt-1">${escapeHtml(isAm ? pv.updatedAm : pv.updatedEn)}</p>
+        </div>
+      </section>
+      <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 text-slate-700 text-sm leading-relaxed ${isAm ? "ethiopic-text" : ""}">
+        ${isAm ? pv.bodyAm : pv.bodyEn}
+      </section>`;
   }
 
   /* ============================================================
-   * 18. BOOTSTRAP
+   * 18. INIT
    * ============================================================ */
   updateStaticTranslations();
   renderApp();
