@@ -1,0 +1,11 @@
+title: "Tenaye Newborn | ጤናዬ የጨቅላ ሕፃናት ጤና ትምህርት እና LMS"
+description: "Accessible, evidence-based newborn health education in Plain English and Amharic for parents, midwives, nurses, and healthcare students."
+url: "https://newborns.et"
+baseurl: ""
+
+author:
+  name: "Yaregal Semanew"
+  email: "yaregalsemanew@gmail.com"
+
+# Intentionally omitted `theme` and `remote_theme` because `index.html`
+# manages its own layout, styling, and scripts.
