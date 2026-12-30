@@ -3535,5 +3535,108 @@
   }
 })();
 </script>
+  <!-- ============================================================
+     FIX PATCH:
+     1) Hide Backend URL input on Admin login screen
+     2) Show reset-code input field in Forgot Password step 2
+     ============================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ---- 1. CSS: hide Backend URL field on admin login ---- */
+  const style = document.createElement('style');
+  style.textContent = `
+    #backend-url,
+    input[id*="backend-url" i],
+    input[id*="backendUrl" i],
+    label:has(#backend-url) { display: none !important; }
+  `;
+  document.head.appendChild(style);
+
+  function hideBackendUrlField() {
+    document.querySelectorAll('#backend-url, input[id*="backend-url" i], input[id*="backendUrl" i]').forEach(el => {
+      el.style.display = 'none';
+      const wrap = el.closest('label') || el.parentElement;
+      if (wrap) wrap.style.display = 'none';
+    });
+    document.querySelectorAll('button[onclick*="saveBackendUrl"]').forEach(btn => {
+      btn.style.display = 'none';
+      const wrap = btn.closest('div');
+      if (wrap) wrap.style.display = 'none';
+    });
+  }
+
+  /* ---- 2. Inject reset-code field when on Forgot Password step 2 ---- */
+  function ensureForgotPasswordCodeField() {
+    if (typeof state === 'undefined') return;
+    if (state.authMode !== 'forgot') return;
+    if (state.forgotStep < 2) return;
+    if (document.getElementById('forgot-code')) return;
+
+    const viewport = document.getElementById('app-viewport');
+    if (!viewport) return;
+
+    // Find whichever button submits the reset form
+    const buttons = Array.from(viewport.querySelectorAll('button'));
+    const submitBtn = buttons.find(btn => {
+      const oc = (btn.getAttribute('onclick') || '').toLowerCase();
+      return oc.includes('verifyresetcode') ||
+             oc.includes('resetpassword') ||
+             oc.includes('submitpassword') ||
+             oc.includes('verifycode');
+    });
+    if (!submitBtn) return;
+
+    // Insert code input right before the submit button
+    const wrap = document.createElement('label');
+    wrap.className = 'block mb-3';
+    wrap.innerHTML = `
+      <span class="block text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1">
+        ${state.lang === 'am' ? 'የማረጋገጫ ኮድ (6 አሃዝ)' : 'Reset Code (6 digits)'}
+      </span>
+      <input id="forgot-code" type="text" inputmode="numeric" maxlength="6"
+             placeholder="${state.lang === 'am' ? 'ለምሳሌ 123456' : 'e.g. 123456'}"
+             class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm
+                    focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white
+                    font-mono tracking-widest text-center text-lg" />
+    `;
+    submitBtn.parentElement.insertBefore(wrap, submitBtn);
+
+    // If the submit handler reads a different id (e.g. forgot-reset-code),
+    // alias so both work
+    document.getElementById('forgot-code').addEventListener('input', function () {
+      const alt = document.getElementById('forgot-reset-code') || document.getElementById('reset-code');
+      if (alt && !alt.value) alt.value = this.value;
+    });
+  }
+
+  /* ---- 3. Run both fixes after every renderApp() ---- */
+  function patchRender() {
+    if (typeof window.renderApp !== 'function') { setTimeout(patchRender, 100); return; }
+    if (window.renderApp._patched) return;
+    const orig = window.renderApp;
+    window.renderApp = function () {
+      const r = orig.apply(this, arguments);
+      setTimeout(() => {
+        try { hideBackendUrlField(); } catch (e) {}
+        try { ensureForgotPasswordCodeField(); } catch (e) {}
+      }, 40);
+      return r;
+    };
+    window.renderApp._patched = true;
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      patchRender();
+      setTimeout(() => { hideBackendUrlField(); ensureForgotPasswordCodeField(); }, 600);
+    });
+  } else {
+    patchRender();
+    setTimeout(() => { hideBackendUrlField(); ensureForgotPasswordCodeField(); }, 600);
+  }
+})();
+</script>
 </body>
 </html>
