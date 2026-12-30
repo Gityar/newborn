@@ -3370,5 +3370,170 @@
     window.addEventListener("keydown", e => { if (e.key === "Escape") closeContentModal(); });
   })();
   </script>
+  <!-- ============================================================
+     EXAM FIX PATCH — add as the LAST <script> block in index.html
+     Fixes: (1) Hide/Show exam toggle, (2) Show Answers button,
+            (3) Exam password protection
+     ============================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 1. Correct handlers (overwrite existing globals) ---------- */
+
+  window.toggleExamVisibility = function (examId) {
+    if (typeof state === 'undefined' || !Array.isArray(state.exams)) return;
+    const exam = state.exams.find(e => e.id === examId);
+    if (!exam) { showToast('Exam not found.', 'error'); return; }
+    exam.visible = !exam.visible;
+    saveExams();
+    renderApp();
+    showToast(exam.visible ? 'Exam is now visible to learners.' : 'Exam hidden from learners.', 'success');
+  };
+
+  window.toggleExamShowAnswers = function () {
+    if (typeof state === 'undefined') return;
+    state.examShowAnswers = !state.examShowAnswers;
+    renderApp();
+  };
+
+  window.requestExamAccess = function (examId) {
+    if (typeof state === 'undefined' || !Array.isArray(state.exams)) return false;
+    const exam = state.exams.find(e => e.id === examId);
+    if (!exam) { showToast('Exam not found.', 'error'); return false; }
+
+    if (exam.visible === false) {
+      showToast('This exam is not currently available.', 'info');
+      return false;
+    }
+
+    const hasPassword = exam.password && String(exam.password).trim() !== '';
+    const unlocked = state.examUnlocked && state.examUnlocked[examId];
+
+    if (hasPassword && !unlocked) {
+      const promptText = state.lang === 'am'
+        ? 'ይህ ፈተና በይለፍ ቃል የተጠበቀ ነው። እባክዎ ይለፍ ቃሉን ያስገቡ፦'
+        : 'This exam is password-protected. Enter the password:';
+      const entered = window.prompt(promptText);
+      if (entered === null) return false;
+      if (String(entered).trim() !== String(exam.password).trim()) {
+        showToast(state.lang === 'am' ? 'የተሳሳተ ይለፍ ቃል።' : 'Incorrect password.', 'error');
+        return false;
+      }
+      if (!state.examUnlocked) state.examUnlocked = {};
+      state.examUnlocked[examId] = true;
+      saveExamUnlocked();
+      showToast(state.lang === 'am' ? 'ፈተናው ተከፍቷል።' : 'Exam unlocked.', 'success');
+    }
+    return true;
+  };
+
+  window.startExam = function (examId) {
+    if (!requestExamAccess(examId)) return;
+    state.activeExamId = examId;
+    state.examCurrentIndex = 0;
+    state.examDraftAnswers = {};
+    state.examResult = null;
+    state.examShowAnswers = false;
+    renderApp();
+  };
+
+  window.saveExamPassword = function (examId, value) {
+    if (typeof state === 'undefined' || !Array.isArray(state.exams)) return;
+    const exam = state.exams.find(e => e.id === examId);
+    if (!exam) return;
+    const old = exam.password || '';
+    exam.password = String(value || '').trim();
+    if (old !== exam.password) {
+      if (state.examUnlocked) delete state.examUnlocked[examId];
+      saveExamUnlocked();
+    }
+    saveExams();
+    showToast('Exam password saved.', 'success');
+  };
+
+  /* ---------- 2. Auto-wire broken buttons after every render ---------- */
+
+  function wireExamUI() {
+    // Hide/Show exam buttons — catch any broken onclick and fix it
+    document.querySelectorAll('button').forEach(btn => {
+      if (btn._examWired) return;
+
+      // Admin "Hide" / "Show" toggle — match by visible label + exam context
+      const txt = (btn.textContent || '').trim().toLowerCase();
+      if (txt === 'hide' || txt === 'show' || txt === 'አደብቅ' || txt === 'አሳይ') {
+        // Find the closest exam id via data attribute or onclick that contains the id
+        const dataId = btn.getAttribute('data-exam-id') || btn.getAttribute('data-id');
+        const oc = btn.getAttribute('onclick') || '';
+        let examId = dataId;
+        if (!examId) {
+          const match = oc.match(/['"]([^'"]+)['"]/);
+          if (match) examId = match[1];
+        }
+        if (examId) {
+          btn._examWired = true;
+          btn.removeAttribute('onclick');
+          btn.addEventListener('click', () => toggleExamVisibility(examId));
+        }
+      }
+
+      // Show Answers / Hide Answers toggle
+      if (txt === 'show answers' || txt === 'hide answers'
+          || txt === 'መልሶችን አሳይ' || txt === 'መልሶችን ደብቅ') {
+        btn._examWired = true;
+        btn.removeAttribute('onclick');
+        btn.addEventListener('click', () => toggleExamShowAnswers());
+      }
+
+      // Start Exam button
+      if (txt === 'start exam' || txt === 'ፈተናውን ጀምር') {
+        const dataId = btn.getAttribute('data-exam-id') || btn.getAttribute('data-id');
+        const oc = btn.getAttribute('onclick') || '';
+        let examId = dataId;
+        if (!examId) {
+          const match = oc.match(/['"]([^'"]+)['"]/);
+          if (match) examId = match[1];
+        }
+        if (examId) {
+          btn._examWired = true;
+          btn.removeAttribute('onclick');
+          btn.addEventListener('click', () => startExam(examId));
+        }
+      }
+    });
+
+    // Admin password fields — save on blur
+    document.querySelectorAll('input[id^="exam-password-"]').forEach(inp => {
+      if (inp._examWired) return;
+      inp._examWired = true;
+      const examId = inp.id.replace('exam-password-', '');
+      inp.addEventListener('blur', () => saveExamPassword(examId, inp.value));
+    });
+  }
+
+  /* ---------- 3. Wrap renderApp so wiring runs after every render ---------- */
+
+  function wrapRender() {
+    if (typeof window.renderApp !== 'function') {
+      setTimeout(wrapRender, 50);
+      return;
+    }
+    if (window.renderApp._wrapped) return;
+    const original = window.renderApp;
+    window.renderApp = function () {
+      original.apply(this, arguments);
+      try { wireExamUI(); } catch (e) { console.warn('Exam UI wire error:', e); }
+    };
+    window.renderApp._wrapped = true;
+    try { wireExamUI(); } catch (e) {}
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', wrapRender);
+  } else {
+    wrapRender();
+  }
+})();
+</script>
 </body>
 </html>
