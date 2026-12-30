@@ -3638,5 +3638,155 @@
   }
 })();
 </script>
+  <!-- ============================================================
+     FORGOT-PASSWORD CODE INPUT PATCH
+     Adds: 6-digit code field + new password field + submit button
+     to the "Check Your Email" step of the forgot-password flow.
+     ============================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Inject the missing fields on forgotStep 2 ---------- */
+  function injectForgotForm() {
+    if (typeof state === 'undefined') return;
+    if (state.authMode !== 'forgot') return;
+    if (Number(state.forgotStep) < 2) return;
+
+    // Already injected? Bail out.
+    if (document.getElementById('forgot-code')) return;
+
+    const viewport = document.getElementById('app-viewport');
+    if (!viewport) return;
+
+    // Look for the "Check Your Email" / "ማረጋገጫ" header to confirm we're on the right screen
+    const text = (viewport.textContent || '');
+    const looksRight = /check your email|check your inbox|ማረጋገጫ|ኢሜይል/i.test(text);
+    if (!looksRight) return;
+
+    const isAm = state.lang === 'am';
+    const email = state.forgotEmail || '';
+
+    // Find the "Back to sign in" / "ግቡ" button so we can insert just above it
+    const allBtns = Array.from(viewport.querySelectorAll('button, a'));
+    const backBtn = allBtns.find(el => {
+      const t = (el.textContent || '').toLowerCase().trim();
+      return t === 'back to sign in' || t === 'back' || t === 'ወደ መግቢያ' || t === 'ተመለስ';
+    });
+
+    const formHtml = `
+      <div id="forgot-form-fields" class="mt-5 pt-5 border-t border-slate-200 space-y-3 text-left">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1">
+            ${isAm ? 'የማረጋገጫ ኮድ (6 አሃዝ)' : 'Reset Code (6 digits)'}
+          </label>
+          <input id="forgot-code" type="text" inputmode="numeric" maxlength="6"
+                 autocomplete="one-time-code" placeholder="${isAm ? '123456' : 'e.g. 123456'}"
+                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-lg font-mono tracking-[0.4em] text-center focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white" />
+          <p class="text-[11px] text-slate-500 mt-1">
+            ${isAm ? 'ከኢሜይልዎ የተላከውን 6 አሃዝ ኮድ ያስገቡ።' : 'Enter the 6-digit code from your email.'}
+          </p>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1">
+            ${isAm ? 'አዲስ የይለፍ ቃል' : 'New Password'}
+          </label>
+          <input id="forgot-new-password" type="password" autocomplete="new-password"
+                 placeholder="${isAm ? 'ቢያንስ 6 ቁምፊዎች' : 'At least 6 characters'}"
+                 class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white" />
+        </div>
+        <button type="button" onclick="submitForgotReset()"
+                class="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-key"></i>
+          ${isAm ? 'ይለፍ ቃል ቀይር' : 'Reset Password'}
+        </button>
+      </div>
+    `;
+
+    if (backBtn && backBtn.parentElement) {
+      backBtn.parentElement.insertAdjacentHTML('beforebegin', formHtml);
+    } else {
+      // Fallback: append to the last card in the viewport
+      const cards = viewport.querySelectorAll('.bg-white, [class*="rounded-3xl"], [class*="rounded-2xl"]');
+      const target = cards.length ? cards[cards.length - 1] : viewport;
+      target.insertAdjacentHTML('beforeend', formHtml);
+    }
+  }
+
+  /* ---------- Submit handler ---------- */
+  window.submitForgotReset = async function () {
+    if (typeof state === 'undefined') return;
+
+    const codeEl = document.getElementById('forgot-code');
+    const passEl = document.getElementById('forgot-new-password');
+    const code = codeEl ? String(codeEl.value || '').trim() : '';
+    const newPassword = passEl ? String(passEl.value || '') : '';
+    const email = String(state.forgotEmail || '').trim().toLowerCase();
+
+    if (!email) {
+      showToast(state.lang === 'am' ? 'ኢሜይል አልተገኘም። እባክዎ እንደገና ይሞክሩ።' : 'Email missing. Please start again.', 'error');
+      state.authMode = 'login'; state.forgotStep = 1; renderApp(); return;
+    }
+    if (!/^\d{6}$/.test(code)) {
+      showToast(state.lang === 'am' ? 'እባክዎ ትክክለኛ 6 አሃዝ ኮድ ያስገቡ።' : 'Please enter the 6-digit code.', 'error');
+      if (codeEl) codeEl.focus();
+      return;
+    }
+    if (newPassword.length < 6) {
+      showToast(state.lang === 'am' ? 'የይለፍ ቃል ቢያንስ 6 ቁምፊዎች መሆን አለበት።' : 'Password must be at least 6 characters.', 'error');
+      if (passEl) passEl.focus();
+      return;
+    }
+
+    showToast(state.lang === 'am' ? 'በማረጋገጥ ላይ…' : 'Verifying…', 'info');
+
+    const payload = {
+      action: 'resetPassword',
+      email,
+      code,
+      newPassword
+    };
+    // Also send the SHA-256 hash (backend accepts either)
+    try { payload.newPasswordHash = sha256Hex(newPassword); } catch (e) {}
+
+    const resp = await callBackendApi(payload);
+
+    if (resp && resp.ok) {
+      showToast(state.lang === 'am'
+        ? 'ይለፍ ቃል ተቀይሯል። እባክዎ ይግቡ።'
+        : 'Password reset. Please sign in.', 'success');
+      state.authMode = 'login';
+      state.forgotStep = 1;
+      state.forgotEmail = '';
+      state.forgotDelivery = null;
+      renderApp();
+    } else {
+      showToast((resp && resp.error) || (state.lang === 'am'
+        ? 'ማረጋገጫ አልተሳካም። ኮዱን ያረጋግጡ።'
+        : 'Reset failed. Check the code.'), 'error');
+    }
+  };
+
+  /* ---------- Auto-inject after every render ---------- */
+  function wrapRender() {
+    if (typeof window.renderApp !== 'function') { setTimeout(wrapRender, 100); return; }
+    if (window.renderApp._fpPatched) return;
+    const original = window.renderApp;
+    window.renderApp = function () {
+      const r = original.apply(this, arguments);
+      setTimeout(() => { try { injectForgotForm(); } catch (e) {} }, 50);
+      return r;
+    };
+    window.renderApp._fpPatched = true;
+    setTimeout(() => { try { injectForgotForm(); } catch (e) {} }, 200);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', wrapRender);
+  } else {
+    wrapRender();
+  }
+})();
+</script>
 </body>
 </html>
